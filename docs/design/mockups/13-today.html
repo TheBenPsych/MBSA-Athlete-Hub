@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MBSA Today</title>
+<meta name="claude:search" content="Design Sheet 13 for MBSA Athlete Hub in black, gold and teal: Today home screen with counts, follow-ups due, programs to re-check, re-tests due, out or limited athletes and new personal bests; settings re-test interval. Sample names are made up.">
+<style>
+:root{color-scheme:dark;--bg:#0B0B0C;--sf:#141416;--sr:#1C1C1F;--bd:#26262B;--ink:#F5F5F4;--mut:#A1A1AA;--acc:#F5B700;--acc2:#2DD4BF;--ok:#4ADE80;--warn:#FB923C;--bad:#F87171;--page:#050506}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 "Segoe UI",Roboto,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1400px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0 0 8px}
+.lead{color:var(--mut);margin:0 0 6px;max-width:66ch}.sample{color:var(--mut);font-size:13px;margin:0 0 22px}
+.row{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+figure{margin:0}.phone{width:min(360px,100%)}.tab{flex:1 1 620px;max-width:900px}
+.dev{background:var(--bg);border:1px solid var(--bd);border-radius:28px;padding:12px;box-shadow:0 20px 50px #0008}
+.scr{background:var(--bg);border-radius:18px;overflow:hidden}
+.bar{padding:12px 16px;border-bottom:1px solid var(--bd);font-weight:600;display:flex;justify-content:space-between}
+.body{padding:14px;display:flex;flex-direction:column;gap:10px}
+.h{font-size:22px;font-weight:700}.m{color:var(--mut);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.tab .stats{grid-template-columns:repeat(4,1fr)}
+.st{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:10px}.st b{display:block;font-size:26px;line-height:1.1}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:12px}
+.ct{font-weight:600;display:flex;justify-content:space-between}.ct a{color:var(--acc);font-size:13px;text-decoration:none}
+.item{display:flex;gap:10px;padding:6px 0;font-size:14px;align-items:flex-start}
+.box{width:18px;height:18px;border:2px solid var(--mut);border-radius:4px;flex:none;margin-top:2px}
+.av{width:30px;height:30px;border-radius:50%;background:var(--sr);display:grid;place-items:center;font-size:11px;color:var(--acc);flex:none}
+.chip{display:inline-block;border:1px solid var(--bd);border-radius:8px;padding:3px 9px;font-size:13px;margin:2px}
+.pb{margin-left:auto;color:var(--acc);font-weight:800}
+.nav{display:flex;justify-content:space-around;border-top:1px solid var(--bd);padding:8px 0;font-size:11px;color:var(--mut)}.nav .on{color:var(--acc)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+figcaption{color:var(--mut);font-size:13px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="band">
+<h1>Today: what needs doing</h1>
+<p class="lead">The app now opens on a Today page: follow-ups due, programs ready to re-check, who is due a re-test, who is hurt, and this week's personal bests.</p>
+<p class="sample">Sample names are made up.</p>
+<div class="row">
+<figure class="phone"><div class="dev"><div class="scr"><div class="bar">MBSA Athlete Hub<span>⚙</span></div><div class="body">
+<div class="h">Today</div><div class="m">Dec 8, 2026</div>
+<div class="stats"><div class="st"><b style="color:var(--bad)">2</b><span class="m">Follow-ups due</span></div><div class="st"><b style="color:var(--acc)">5</b><span class="m">Re-tests due</span></div><div class="st"><b style="color:var(--warn)">1</b><span class="m">Out or limited</span></div><div class="st"><b style="color:var(--ok)">3</b><span class="m">New bests</span></div></div>
+<div class="card"><div class="ct">Follow-ups due<a>See all</a></div>
+<div class="item"><span class="box"></span><div>Jordan Reyes: Send winter schedule<div class="m" style="color:var(--bad)">Dec 6 · 2 days late</div></div></div>
+<div class="item"><span class="box"></span><div>Maya Kim: Offer trial lesson<div class="m" style="color:var(--acc)">Dec 8 · Today</div></div></div></div>
+<div class="card"><div class="ct">Re-tests due</div>
+<div class="item"><span class="av">TB</span><div>Theo Brooks<div class="m">60-yd sprint, 5-10-5, FMS screen<br>Oldest: Oct 13, 2026</div></div></div></div>
+</div><div class="nav"><span class="on">☀ Today</span><span>Athletes</span><span>Testing</span><span>Programs</span><span>Progress</span></div></div></div>
+<figcaption>Phone: Today is the first tab. Settings moved to the gear in the top bar so five tabs fit.</figcaption></figure>
+<figure class="tab"><div class="dev"><div class="scr"><div class="bar">Today</div><div class="body">
+<div class="stats"><div class="st"><b style="color:var(--bad)">2</b><span class="m">Follow-ups due</span></div><div class="st"><b style="color:var(--acc)">5</b><span class="m">Re-tests due</span></div><div class="st"><b style="color:var(--warn)">1</b><span class="m">Out or limited</span></div><div class="st"><b style="color:var(--ok)">3</b><span class="m">New bests</span></div></div>
+<div class="grid">
+<div class="card"><div class="ct">Programs finished: time to re-check</div><div class="item"><div><b>Jordan Reyes</b><div class="m">FMS corrective program · Re-screen (FMS)</div></div></div></div>
+<div class="card"><div class="ct">Out or limited</div><span class="chip">⛔ Theo Brooks · Out</span></div>
+<div class="card" style="grid-column:1/-1"><div class="ct">New personal bests this week</div>
+<div class="item">Maya Kim<span class="m">&nbsp;Exit velocity · Dec 6 (was 70.0 mph)</span><span class="pb">74.0 mph</span></div>
+<div class="item">Sam Rivera<span class="m">&nbsp;60-yd sprint · Dec 5 (was 7.40 s)</span><span class="pb">7.21 s</span></div></div>
+</div>
+<div class="card"><div class="ct">Settings: Re-test reminders</div><span class="chip">4 weeks</span><span class="chip" style="border-color:var(--acc);color:var(--acc)">6 weeks</span><span class="chip">8 weeks</span><span class="chip">12 weeks</span></div>
+</div></div></div><figcaption>Tablet or desktop: the same cards, wider. Re-test timing is set once in Settings.</figcaption></figure>
+</div></div>
+</body>
+</html>

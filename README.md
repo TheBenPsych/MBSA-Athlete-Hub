@@ -4,7 +4,7 @@ The athlete tracking and training program app for **MBSA (Munoz Baseball Softbal
 
 It runs on **Windows computers** and **Android phones/tablets**. All athlete data is saved **on your device**. Nothing is sent to the internet unless you turn on the update check or Sync.
 
-> **Status:** Version 0.11. Athletes, testing and test days, FMS with programs, skill grading with development programs, progress charts, injuries and notes, PIN lock, exports and encrypted Google Drive sync. Client Manager with follow-ups, trackable programs and password-locked backups. See the [roadmap](docs/roadmap.md).
+> **Status:** Version 0.12. Athletes, testing and test days, FMS with programs, skill grading with development programs, progress charts, injuries and notes, PIN lock, exports and encrypted Google Drive sync. Client Manager with follow-ups, trackable programs, password-locked backups and a Today page. See the [roadmap](docs/roadmap.md).
 
 ---
 
@@ -36,17 +36,18 @@ No admin password is needed. To uninstall: **Settings → Apps → Installed app
 
 ## Quick start
 
-1. **Athletes** tab → **Add athlete**. Only first and last name are required.
-2. **Testing** tab → tap a test (for example **30-yd sprint**) → type each athlete's result → **Save**.
-3. Testing day: **Testing** tab → **Fall Combine** (or another battery under Test day) → type everyone's results → **Save all**. Orange notes mean "double-check this number".
-4. **Testing** tab → **FMS movement screen** → pick an athlete → tap a score for each test → **Save and see program**.
-5. Open an athlete to see their best results, personal bests, FMS history and program.
-6. On an athlete's page: **Log injury** to mark them Limited or Out, and **Add** under Coach notes for dated notes.
-7. On an athlete's page: **Grade** under Skill grades to grade skills and get a 4-week development program.
-8. Clients: on an athlete's page, the **Client**, **Follow-ups** and **Contact log** cards. The **Follow-ups** button on the Athletes tab lists everything due.
-9. **Programs** tab → **Start a program** → tap **+** after each session.
-10. **Settings** → **Make a backup** every couple of weeks. Keep the file and its password safe.
-11. Printing and spreadsheets: the PDF button on an athlete's page or FMS result; **Settings** → **Export data** for CSV files.
+1. The app opens on **Today**: what's due and new personal bests. On phones, **Settings** is the gear at the top right.
+2. **Athletes** tab → **Add athlete**. Only first and last name are required.
+3. **Testing** tab → tap a test (for example **30-yd sprint**) → type each athlete's result → **Save**.
+4. Testing day: **Testing** tab → **Fall Combine** (or another battery under Test day) → type everyone's results → **Save all**. Orange notes mean "double-check this number".
+5. **Testing** tab → **FMS movement screen** → pick an athlete → tap a score for each test → **Save and see program**.
+6. Open an athlete to see their best results, personal bests, FMS history and program.
+7. On an athlete's page: **Log injury** to mark them Limited or Out, and **Add** under Coach notes for dated notes.
+8. On an athlete's page: **Grade** under Skill grades to grade skills and get a 4-week development program.
+9. Clients: on an athlete's page, the **Client**, **Follow-ups** and **Contact log** cards. The **Follow-ups** button on the Athletes tab lists everything due.
+10. **Programs** tab → **Start a program** → tap **+** after each session.
+11. **Settings** → **Make a backup** every couple of weeks. Keep the file and its password safe.
+12. Printing and spreadsheets: the PDF button on an athlete's page or FMS result; **Settings** → **Export data** for CSV files.
 
 ## Updating
 
