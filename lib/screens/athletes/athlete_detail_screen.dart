@@ -10,6 +10,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../../util/format.dart';
 import '../../widgets/common.dart';
+import '../care/care_cards.dart';
 import '../testing/fms_entry_screen.dart';
 import '../testing/fms_result_screen.dart';
 import '../testing/test_entry_screen.dart';
@@ -219,6 +220,8 @@ class _Detail extends StatelessWidget {
               ],
             ),
             const SizedBox(height: Space.lg),
+            AvailabilityCard(athlete: a),
+            const SizedBox(height: Space.md),
             StreamBuilder<List<TestResult>>(
               stream: db.watchResultsForAthlete(a.id),
               builder: (context, snap) {
@@ -263,6 +266,8 @@ class _Detail extends StatelessWidget {
                 );
               },
             ),
+            const SizedBox(height: Space.md),
+            CoachNotesCard(athlete: a),
             const SizedBox(height: Space.md),
             SectionCard(
               icon: Icons.contact_phone_outlined,

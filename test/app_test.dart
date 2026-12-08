@@ -157,6 +157,55 @@ void main() {
     await finish(tester);
   });
 
+  testWidgets('log an injury and add a coach note', (tester) async {
+    tester.view.physicalSize = const Size(420, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    Future<void> settle() async {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    await tester.runAsync(
+      () => db.addAthlete(
+        AthletesCompanion.insert(firstName: 'Ava', lastName: 'Lopez'),
+      ),
+    );
+    await tester.pumpWidget(MbsaAthleteHubApp(db: db));
+    await settle();
+
+    // Injury on the profile.
+    await tester.tap(find.text('Ava Lopez'));
+    await settle();
+    await tester.tap(find.byKey(const Key('log-injury')));
+    await settle();
+    await tester.enterText(
+      find.byKey(const Key('injury-body-part')),
+      'Right elbow',
+    );
+    await tester.tap(find.byKey(const Key('injury-save')));
+    await settle();
+    expect(find.text('Right elbow'), findsOneWidget);
+    expect(find.text('Limited'), findsWidgets);
+
+    // Coach note.
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('add-note')),
+      300,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.tap(find.byKey(const Key('add-note')));
+    await settle();
+    await tester.enterText(find.byKey(const Key('note-body')), 'Stay closed');
+    await tester.tap(find.byKey(const Key('note-save')));
+    await settle();
+    expect(find.text('Stay closed'), findsOneWidget);
+    await finish(tester);
+  });
+
   testWidgets('desktop: result box is visible and the whole row is tappable', (
     tester,
   ) async {

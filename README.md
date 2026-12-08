@@ -40,6 +40,8 @@ No admin password is needed. To uninstall: **Settings → Apps → Installed app
 2. **Testing** tab → tap a test (for example **30-yd sprint**) → type each athlete's result → **Save**.
 3. **Testing** tab → **FMS movement screen** → pick an athlete → tap a score for each test → **Save and see program**.
 4. Open an athlete to see their best results, personal bests, FMS history and program.
+5. On an athlete's page: **Log injury** to mark them Limited or Out, and **Add** under Coach notes for dated notes.
+6. Printing and spreadsheets: the PDF button on an athlete's page or FMS result; **Settings** → **Export data** for CSV files.
 
 ## Updating
 
@@ -63,7 +65,8 @@ If you use the **portable** Windows copy, the update button opens the download p
 - The app only goes online for things you switch on: the update check (the request for the latest version number) and **Sync**.
 - **Sync** (optional) keeps a copy in a hidden folder of your own Google Drive, locked with a passphrase only you know, so Google can't read it. Set-up: [docs/google-sync-setup.md](docs/google-sync-setup.md).
 - Android cloud backup is turned off for this app so athletes' info (including minors) is not copied to Google.
-- Backup/restore to a file and a PIN lock come in Phase 6.
+- **PIN lock** (optional): Settings → PIN lock. Write down the recovery code it shows you.
+- Backup/restore to a file comes in a later update.
 
 ## More information
 

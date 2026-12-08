@@ -57,3 +57,4 @@ white background, black text, gold and teal only for small accents, and stat num
 
 - Text contrast on the dark background meets WCAG AA (main text ≈ 18:1, secondary ≈ 7.7:1, gold ≈ 10.9:1, teal ≈ 10.6:1; black on gold ≈ 10.9:1).
 - Never use color alone to show meaning: pair it with an icon or word (for example "Injured").
+- Status colors: green = Available / Cleared, orange = Limited, red = Out. Always shown with a word and an icon.
