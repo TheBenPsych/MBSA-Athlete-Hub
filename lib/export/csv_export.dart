@@ -1,5 +1,7 @@
 import '../care/care.dart';
 import '../config/test_library.dart';
+import '../skills/grading.dart';
+import '../skills/skill_library.dart';
 import '../data/athlete_ext.dart';
 import '../data/database.dart';
 import '../util/format.dart';
@@ -200,6 +202,38 @@ String notesCsv(List<Athlete> athletes, List<CoachNote> rows) {
           byId[r.athleteId]!.lastName,
           noteCategory(r.category).label,
           r.body,
+        ],
+  ]);
+}
+
+String skillGradesCsv(List<Athlete> athletes, List<SkillGrade> rows) {
+  final byId = {for (final a in athletes) a.id: a};
+  return toCsv([
+    [
+      'Date',
+      'First name',
+      'Last name',
+      'Area',
+      'Skill',
+      'Grade',
+      'Scale',
+      'Meaning',
+      'On 20-80',
+      'Note',
+    ],
+    for (final r in rows)
+      if (byId[r.athleteId] != null)
+        [
+          _isoDay(r.gradedOn),
+          byId[r.athleteId]!.firstName,
+          byId[r.athleteId]!.lastName,
+          areaOfSkill(r.skillId)?.name ?? '',
+          skillById(r.skillId)?.name ?? r.skillId,
+          r.value,
+          r.scale,
+          gradeLabel(GradeScale.fromCode(r.scale), r.value),
+          toScout(GradeScale.fromCode(r.scale), r.value).round(),
+          r.note,
         ],
   ]);
 }

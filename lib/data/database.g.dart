@@ -4339,6 +4339,653 @@ class CoachNotesCompanion extends UpdateCompanion<CoachNote> {
   }
 }
 
+class $SkillGradesTable extends SkillGrades
+    with TableInfo<$SkillGradesTable, SkillGrade> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SkillGradesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _syncIdMeta = const VerificationMeta('syncId');
+  @override
+  late final GeneratedColumn<String> syncId = GeneratedColumn<String>(
+    'sync_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: newSyncId,
+  );
+  static const VerificationMeta _changedAtMeta = const VerificationMeta(
+    'changedAt',
+  );
+  @override
+  late final GeneratedColumn<int> changedAt = GeneratedColumn<int>(
+    'changed_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    clientDefault: nowMs,
+  );
+  static const VerificationMeta _deletedMeta = const VerificationMeta(
+    'deleted',
+  );
+  @override
+  late final GeneratedColumn<bool> deleted = GeneratedColumn<bool>(
+    'deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("deleted" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _athleteIdMeta = const VerificationMeta(
+    'athleteId',
+  );
+  @override
+  late final GeneratedColumn<int> athleteId = GeneratedColumn<int>(
+    'athlete_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES athletes (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _gradedOnMeta = const VerificationMeta(
+    'gradedOn',
+  );
+  @override
+  late final GeneratedColumn<DateTime> gradedOn = GeneratedColumn<DateTime>(
+    'graded_on',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sessionIdMeta = const VerificationMeta(
+    'sessionId',
+  );
+  @override
+  late final GeneratedColumn<String> sessionId = GeneratedColumn<String>(
+    'session_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _skillIdMeta = const VerificationMeta(
+    'skillId',
+  );
+  @override
+  late final GeneratedColumn<String> skillId = GeneratedColumn<String>(
+    'skill_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _scaleMeta = const VerificationMeta('scale');
+  @override
+  late final GeneratedColumn<String> scale = GeneratedColumn<String>(
+    'scale',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _valueMeta = const VerificationMeta('value');
+  @override
+  late final GeneratedColumn<int> value = GeneratedColumn<int>(
+    'value',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    syncId,
+    changedAt,
+    deleted,
+    id,
+    athleteId,
+    gradedOn,
+    sessionId,
+    skillId,
+    scale,
+    value,
+    note,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'skill_grades';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SkillGrade> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('sync_id')) {
+      context.handle(
+        _syncIdMeta,
+        syncId.isAcceptableOrUnknown(data['sync_id']!, _syncIdMeta),
+      );
+    }
+    if (data.containsKey('changed_at')) {
+      context.handle(
+        _changedAtMeta,
+        changedAt.isAcceptableOrUnknown(data['changed_at']!, _changedAtMeta),
+      );
+    }
+    if (data.containsKey('deleted')) {
+      context.handle(
+        _deletedMeta,
+        deleted.isAcceptableOrUnknown(data['deleted']!, _deletedMeta),
+      );
+    }
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('athlete_id')) {
+      context.handle(
+        _athleteIdMeta,
+        athleteId.isAcceptableOrUnknown(data['athlete_id']!, _athleteIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_athleteIdMeta);
+    }
+    if (data.containsKey('graded_on')) {
+      context.handle(
+        _gradedOnMeta,
+        gradedOn.isAcceptableOrUnknown(data['graded_on']!, _gradedOnMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_gradedOnMeta);
+    }
+    if (data.containsKey('session_id')) {
+      context.handle(
+        _sessionIdMeta,
+        sessionId.isAcceptableOrUnknown(data['session_id']!, _sessionIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sessionIdMeta);
+    }
+    if (data.containsKey('skill_id')) {
+      context.handle(
+        _skillIdMeta,
+        skillId.isAcceptableOrUnknown(data['skill_id']!, _skillIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_skillIdMeta);
+    }
+    if (data.containsKey('scale')) {
+      context.handle(
+        _scaleMeta,
+        scale.isAcceptableOrUnknown(data['scale']!, _scaleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_scaleMeta);
+    }
+    if (data.containsKey('value')) {
+      context.handle(
+        _valueMeta,
+        value.isAcceptableOrUnknown(data['value']!, _valueMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_valueMeta);
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SkillGrade map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SkillGrade(
+      syncId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sync_id'],
+      )!,
+      changedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}changed_at'],
+      )!,
+      deleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}deleted'],
+      )!,
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      athleteId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}athlete_id'],
+      )!,
+      gradedOn: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}graded_on'],
+      )!,
+      sessionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}session_id'],
+      )!,
+      skillId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}skill_id'],
+      )!,
+      scale: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}scale'],
+      )!,
+      value: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}value'],
+      )!,
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      )!,
+    );
+  }
+
+  @override
+  $SkillGradesTable createAlias(String alias) {
+    return $SkillGradesTable(attachedDatabase, alias);
+  }
+}
+
+class SkillGrade extends DataClass implements Insertable<SkillGrade> {
+  /// Same id on every device. See [newSyncId].
+  final String syncId;
+
+  /// When this record last changed, in milliseconds. The newest change wins.
+  final int changedAt;
+
+  /// Deleted records are kept (hidden) so the delete can reach other devices.
+  final bool deleted;
+  final int id;
+  final int athleteId;
+  final DateTime gradedOn;
+
+  /// Same for every grade of one grading session, on every device.
+  final String sessionId;
+
+  /// Id from lib/skills/skill_library.dart.
+  final String skillId;
+
+  /// "20-80" or "1-5". A grade keeps the scale it was given on.
+  final String scale;
+  final int value;
+  final String note;
+  const SkillGrade({
+    required this.syncId,
+    required this.changedAt,
+    required this.deleted,
+    required this.id,
+    required this.athleteId,
+    required this.gradedOn,
+    required this.sessionId,
+    required this.skillId,
+    required this.scale,
+    required this.value,
+    required this.note,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['sync_id'] = Variable<String>(syncId);
+    map['changed_at'] = Variable<int>(changedAt);
+    map['deleted'] = Variable<bool>(deleted);
+    map['id'] = Variable<int>(id);
+    map['athlete_id'] = Variable<int>(athleteId);
+    map['graded_on'] = Variable<DateTime>(gradedOn);
+    map['session_id'] = Variable<String>(sessionId);
+    map['skill_id'] = Variable<String>(skillId);
+    map['scale'] = Variable<String>(scale);
+    map['value'] = Variable<int>(value);
+    map['note'] = Variable<String>(note);
+    return map;
+  }
+
+  SkillGradesCompanion toCompanion(bool nullToAbsent) {
+    return SkillGradesCompanion(
+      syncId: Value(syncId),
+      changedAt: Value(changedAt),
+      deleted: Value(deleted),
+      id: Value(id),
+      athleteId: Value(athleteId),
+      gradedOn: Value(gradedOn),
+      sessionId: Value(sessionId),
+      skillId: Value(skillId),
+      scale: Value(scale),
+      value: Value(value),
+      note: Value(note),
+    );
+  }
+
+  factory SkillGrade.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SkillGrade(
+      syncId: serializer.fromJson<String>(json['syncId']),
+      changedAt: serializer.fromJson<int>(json['changedAt']),
+      deleted: serializer.fromJson<bool>(json['deleted']),
+      id: serializer.fromJson<int>(json['id']),
+      athleteId: serializer.fromJson<int>(json['athleteId']),
+      gradedOn: serializer.fromJson<DateTime>(json['gradedOn']),
+      sessionId: serializer.fromJson<String>(json['sessionId']),
+      skillId: serializer.fromJson<String>(json['skillId']),
+      scale: serializer.fromJson<String>(json['scale']),
+      value: serializer.fromJson<int>(json['value']),
+      note: serializer.fromJson<String>(json['note']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'syncId': serializer.toJson<String>(syncId),
+      'changedAt': serializer.toJson<int>(changedAt),
+      'deleted': serializer.toJson<bool>(deleted),
+      'id': serializer.toJson<int>(id),
+      'athleteId': serializer.toJson<int>(athleteId),
+      'gradedOn': serializer.toJson<DateTime>(gradedOn),
+      'sessionId': serializer.toJson<String>(sessionId),
+      'skillId': serializer.toJson<String>(skillId),
+      'scale': serializer.toJson<String>(scale),
+      'value': serializer.toJson<int>(value),
+      'note': serializer.toJson<String>(note),
+    };
+  }
+
+  SkillGrade copyWith({
+    String? syncId,
+    int? changedAt,
+    bool? deleted,
+    int? id,
+    int? athleteId,
+    DateTime? gradedOn,
+    String? sessionId,
+    String? skillId,
+    String? scale,
+    int? value,
+    String? note,
+  }) => SkillGrade(
+    syncId: syncId ?? this.syncId,
+    changedAt: changedAt ?? this.changedAt,
+    deleted: deleted ?? this.deleted,
+    id: id ?? this.id,
+    athleteId: athleteId ?? this.athleteId,
+    gradedOn: gradedOn ?? this.gradedOn,
+    sessionId: sessionId ?? this.sessionId,
+    skillId: skillId ?? this.skillId,
+    scale: scale ?? this.scale,
+    value: value ?? this.value,
+    note: note ?? this.note,
+  );
+  SkillGrade copyWithCompanion(SkillGradesCompanion data) {
+    return SkillGrade(
+      syncId: data.syncId.present ? data.syncId.value : this.syncId,
+      changedAt: data.changedAt.present ? data.changedAt.value : this.changedAt,
+      deleted: data.deleted.present ? data.deleted.value : this.deleted,
+      id: data.id.present ? data.id.value : this.id,
+      athleteId: data.athleteId.present ? data.athleteId.value : this.athleteId,
+      gradedOn: data.gradedOn.present ? data.gradedOn.value : this.gradedOn,
+      sessionId: data.sessionId.present ? data.sessionId.value : this.sessionId,
+      skillId: data.skillId.present ? data.skillId.value : this.skillId,
+      scale: data.scale.present ? data.scale.value : this.scale,
+      value: data.value.present ? data.value.value : this.value,
+      note: data.note.present ? data.note.value : this.note,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SkillGrade(')
+          ..write('syncId: $syncId, ')
+          ..write('changedAt: $changedAt, ')
+          ..write('deleted: $deleted, ')
+          ..write('id: $id, ')
+          ..write('athleteId: $athleteId, ')
+          ..write('gradedOn: $gradedOn, ')
+          ..write('sessionId: $sessionId, ')
+          ..write('skillId: $skillId, ')
+          ..write('scale: $scale, ')
+          ..write('value: $value, ')
+          ..write('note: $note')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    syncId,
+    changedAt,
+    deleted,
+    id,
+    athleteId,
+    gradedOn,
+    sessionId,
+    skillId,
+    scale,
+    value,
+    note,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SkillGrade &&
+          other.syncId == this.syncId &&
+          other.changedAt == this.changedAt &&
+          other.deleted == this.deleted &&
+          other.id == this.id &&
+          other.athleteId == this.athleteId &&
+          other.gradedOn == this.gradedOn &&
+          other.sessionId == this.sessionId &&
+          other.skillId == this.skillId &&
+          other.scale == this.scale &&
+          other.value == this.value &&
+          other.note == this.note);
+}
+
+class SkillGradesCompanion extends UpdateCompanion<SkillGrade> {
+  final Value<String> syncId;
+  final Value<int> changedAt;
+  final Value<bool> deleted;
+  final Value<int> id;
+  final Value<int> athleteId;
+  final Value<DateTime> gradedOn;
+  final Value<String> sessionId;
+  final Value<String> skillId;
+  final Value<String> scale;
+  final Value<int> value;
+  final Value<String> note;
+  const SkillGradesCompanion({
+    this.syncId = const Value.absent(),
+    this.changedAt = const Value.absent(),
+    this.deleted = const Value.absent(),
+    this.id = const Value.absent(),
+    this.athleteId = const Value.absent(),
+    this.gradedOn = const Value.absent(),
+    this.sessionId = const Value.absent(),
+    this.skillId = const Value.absent(),
+    this.scale = const Value.absent(),
+    this.value = const Value.absent(),
+    this.note = const Value.absent(),
+  });
+  SkillGradesCompanion.insert({
+    this.syncId = const Value.absent(),
+    this.changedAt = const Value.absent(),
+    this.deleted = const Value.absent(),
+    this.id = const Value.absent(),
+    required int athleteId,
+    required DateTime gradedOn,
+    required String sessionId,
+    required String skillId,
+    required String scale,
+    required int value,
+    this.note = const Value.absent(),
+  }) : athleteId = Value(athleteId),
+       gradedOn = Value(gradedOn),
+       sessionId = Value(sessionId),
+       skillId = Value(skillId),
+       scale = Value(scale),
+       value = Value(value);
+  static Insertable<SkillGrade> custom({
+    Expression<String>? syncId,
+    Expression<int>? changedAt,
+    Expression<bool>? deleted,
+    Expression<int>? id,
+    Expression<int>? athleteId,
+    Expression<DateTime>? gradedOn,
+    Expression<String>? sessionId,
+    Expression<String>? skillId,
+    Expression<String>? scale,
+    Expression<int>? value,
+    Expression<String>? note,
+  }) {
+    return RawValuesInsertable({
+      if (syncId != null) 'sync_id': syncId,
+      if (changedAt != null) 'changed_at': changedAt,
+      if (deleted != null) 'deleted': deleted,
+      if (id != null) 'id': id,
+      if (athleteId != null) 'athlete_id': athleteId,
+      if (gradedOn != null) 'graded_on': gradedOn,
+      if (sessionId != null) 'session_id': sessionId,
+      if (skillId != null) 'skill_id': skillId,
+      if (scale != null) 'scale': scale,
+      if (value != null) 'value': value,
+      if (note != null) 'note': note,
+    });
+  }
+
+  SkillGradesCompanion copyWith({
+    Value<String>? syncId,
+    Value<int>? changedAt,
+    Value<bool>? deleted,
+    Value<int>? id,
+    Value<int>? athleteId,
+    Value<DateTime>? gradedOn,
+    Value<String>? sessionId,
+    Value<String>? skillId,
+    Value<String>? scale,
+    Value<int>? value,
+    Value<String>? note,
+  }) {
+    return SkillGradesCompanion(
+      syncId: syncId ?? this.syncId,
+      changedAt: changedAt ?? this.changedAt,
+      deleted: deleted ?? this.deleted,
+      id: id ?? this.id,
+      athleteId: athleteId ?? this.athleteId,
+      gradedOn: gradedOn ?? this.gradedOn,
+      sessionId: sessionId ?? this.sessionId,
+      skillId: skillId ?? this.skillId,
+      scale: scale ?? this.scale,
+      value: value ?? this.value,
+      note: note ?? this.note,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (syncId.present) {
+      map['sync_id'] = Variable<String>(syncId.value);
+    }
+    if (changedAt.present) {
+      map['changed_at'] = Variable<int>(changedAt.value);
+    }
+    if (deleted.present) {
+      map['deleted'] = Variable<bool>(deleted.value);
+    }
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (athleteId.present) {
+      map['athlete_id'] = Variable<int>(athleteId.value);
+    }
+    if (gradedOn.present) {
+      map['graded_on'] = Variable<DateTime>(gradedOn.value);
+    }
+    if (sessionId.present) {
+      map['session_id'] = Variable<String>(sessionId.value);
+    }
+    if (skillId.present) {
+      map['skill_id'] = Variable<String>(skillId.value);
+    }
+    if (scale.present) {
+      map['scale'] = Variable<String>(scale.value);
+    }
+    if (value.present) {
+      map['value'] = Variable<int>(value.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SkillGradesCompanion(')
+          ..write('syncId: $syncId, ')
+          ..write('changedAt: $changedAt, ')
+          ..write('deleted: $deleted, ')
+          ..write('id: $id, ')
+          ..write('athleteId: $athleteId, ')
+          ..write('gradedOn: $gradedOn, ')
+          ..write('sessionId: $sessionId, ')
+          ..write('skillId: $skillId, ')
+          ..write('scale: $scale, ')
+          ..write('value: $value, ')
+          ..write('note: $note')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -4348,6 +4995,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $FmsScreensTable fmsScreens = $FmsScreensTable(this);
   late final $InjuriesTable injuries = $InjuriesTable(this);
   late final $CoachNotesTable coachNotes = $CoachNotesTable(this);
+  late final $SkillGradesTable skillGrades = $SkillGradesTable(this);
   late final Index athletesSyncId = Index(
     'athletes_sync_id',
     'CREATE UNIQUE INDEX athletes_sync_id ON athletes (sync_id)',
@@ -4368,6 +5016,14 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'coach_notes_sync_id',
     'CREATE UNIQUE INDEX coach_notes_sync_id ON coach_notes (sync_id)',
   );
+  late final Index skillGradesSyncId = Index(
+    'skill_grades_sync_id',
+    'CREATE UNIQUE INDEX skill_grades_sync_id ON skill_grades (sync_id)',
+  );
+  late final Index skillGradesSession = Index(
+    'skill_grades_session',
+    'CREATE INDEX skill_grades_session ON skill_grades (session_id)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -4379,11 +5035,14 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     fmsScreens,
     injuries,
     coachNotes,
+    skillGrades,
     athletesSyncId,
     testResultsSyncId,
     fmsScreensSyncId,
     injuriesSyncId,
     coachNotesSyncId,
+    skillGradesSyncId,
+    skillGradesSession,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -4414,6 +5073,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('coach_notes', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'athletes',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('skill_grades', kind: UpdateKind.delete)],
     ),
   ]);
 }
@@ -4688,6 +5354,24 @@ final class $$AthletesTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<$SkillGradesTable, List<SkillGrade>>
+  _skillGradesRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.skillGrades,
+    aliasName: 'athletes__id__skill_grades__athlete_id',
+  );
+
+  $$SkillGradesTableProcessedTableManager get skillGradesRefs {
+    final manager = $$SkillGradesTableTableManager(
+      $_db,
+      $_db.skillGrades,
+    ).filter((f) => f.athleteId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_skillGradesRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$AthletesTableFilterComposer
@@ -4895,6 +5579,31 @@ class $$AthletesTableFilterComposer
           }) => $$CoachNotesTableFilterComposer(
             $db: $db,
             $table: $db.coachNotes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> skillGradesRefs(
+    Expression<bool> Function($$SkillGradesTableFilterComposer f) f,
+  ) {
+    final $$SkillGradesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.skillGrades,
+      getReferencedColumn: (t) => t.athleteId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SkillGradesTableFilterComposer(
+            $db: $db,
+            $table: $db.skillGrades,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -5197,6 +5906,31 @@ class $$AthletesTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> skillGradesRefs<T extends Object>(
+    Expression<T> Function($$SkillGradesTableAnnotationComposer a) f,
+  ) {
+    final $$SkillGradesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.skillGrades,
+      getReferencedColumn: (t) => t.athleteId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SkillGradesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.skillGrades,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$AthletesTableTableManager
@@ -5217,6 +5951,7 @@ class $$AthletesTableTableManager
             bool fmsScreensRefs,
             bool injuriesRefs,
             bool coachNotesRefs,
+            bool skillGradesRefs,
           })
         > {
   $$AthletesTableTableManager(_$AppDatabase db, $AthletesTable table)
@@ -5336,6 +6071,7 @@ class $$AthletesTableTableManager
                 fmsScreensRefs = false,
                 injuriesRefs = false,
                 coachNotesRefs = false,
+                skillGradesRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -5344,6 +6080,7 @@ class $$AthletesTableTableManager
                     if (fmsScreensRefs) db.fmsScreens,
                     if (injuriesRefs) db.injuries,
                     if (coachNotesRefs) db.coachNotes,
+                    if (skillGradesRefs) db.skillGrades,
                   ],
                   addJoins: null,
                   getPrefetchedDataCallback: (items) async {
@@ -5428,6 +6165,26 @@ class $$AthletesTableTableManager
                           referencedColumn: 'athlete_id',
                           typedResults: items,
                         ),
+                      if (skillGradesRefs)
+                        await $_getPrefetchedDataByColumns<
+                          Athlete,
+                          $AthletesTable,
+                          SkillGrade,
+                          $SkillGradesTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$AthletesTableReferences
+                              ._skillGradesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$AthletesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).skillGradesRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'athlete_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -5453,6 +6210,7 @@ typedef $$AthletesTableProcessedTableManager =
         bool fmsScreensRefs,
         bool injuriesRefs,
         bool coachNotesRefs,
+        bool skillGradesRefs,
       })
     >;
 typedef $$TestResultsTableCreateCompanionBuilder =
@@ -7306,6 +8064,429 @@ typedef $$CoachNotesTableProcessedTableManager =
       CoachNote,
       PrefetchHooks Function({bool athleteId})
     >;
+typedef $$SkillGradesTableCreateCompanionBuilder =
+    SkillGradesCompanion Function({
+      Value<String> syncId,
+      Value<int> changedAt,
+      Value<bool> deleted,
+      Value<int> id,
+      required int athleteId,
+      required DateTime gradedOn,
+      required String sessionId,
+      required String skillId,
+      required String scale,
+      required int value,
+      Value<String> note,
+    });
+typedef $$SkillGradesTableUpdateCompanionBuilder =
+    SkillGradesCompanion Function({
+      Value<String> syncId,
+      Value<int> changedAt,
+      Value<bool> deleted,
+      Value<int> id,
+      Value<int> athleteId,
+      Value<DateTime> gradedOn,
+      Value<String> sessionId,
+      Value<String> skillId,
+      Value<String> scale,
+      Value<int> value,
+      Value<String> note,
+    });
+
+final class $$SkillGradesTableReferences
+    extends BaseReferences<_$AppDatabase, $SkillGradesTable, SkillGrade> {
+  $$SkillGradesTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $AthletesTable _athleteIdTable(_$AppDatabase db) =>
+      db.athletes.createAlias('skill_grades__athlete_id__athletes__id');
+
+  $$AthletesTableProcessedTableManager get athleteId {
+    final $_column = $_itemColumn<int>('athlete_id')!;
+
+    final manager = $$AthletesTableTableManager(
+      $_db,
+      $_db.athletes,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_athleteIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$SkillGradesTableFilterComposer
+    extends Composer<_$AppDatabase, $SkillGradesTable> {
+  $$SkillGradesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get syncId => $composableBuilder(
+    column: $table.syncId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get changedAt => $composableBuilder(
+    column: $table.changedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get gradedOn => $composableBuilder(
+    column: $table.gradedOn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sessionId => $composableBuilder(
+    column: $table.sessionId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get skillId => $composableBuilder(
+    column: $table.skillId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get scale => $composableBuilder(
+    column: $table.scale,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get value => $composableBuilder(
+    column: $table.value,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$AthletesTableFilterComposer get athleteId {
+    final $$AthletesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.athleteId,
+      referencedTable: $db.athletes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AthletesTableFilterComposer(
+            $db: $db,
+            $table: $db.athletes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$SkillGradesTableOrderingComposer
+    extends Composer<_$AppDatabase, $SkillGradesTable> {
+  $$SkillGradesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get syncId => $composableBuilder(
+    column: $table.syncId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get changedAt => $composableBuilder(
+    column: $table.changedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get gradedOn => $composableBuilder(
+    column: $table.gradedOn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sessionId => $composableBuilder(
+    column: $table.sessionId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get skillId => $composableBuilder(
+    column: $table.skillId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get scale => $composableBuilder(
+    column: $table.scale,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get value => $composableBuilder(
+    column: $table.value,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$AthletesTableOrderingComposer get athleteId {
+    final $$AthletesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.athleteId,
+      referencedTable: $db.athletes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AthletesTableOrderingComposer(
+            $db: $db,
+            $table: $db.athletes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$SkillGradesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SkillGradesTable> {
+  $$SkillGradesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get syncId =>
+      $composableBuilder(column: $table.syncId, builder: (column) => column);
+
+  GeneratedColumn<int> get changedAt =>
+      $composableBuilder(column: $table.changedAt, builder: (column) => column);
+
+  GeneratedColumn<bool> get deleted =>
+      $composableBuilder(column: $table.deleted, builder: (column) => column);
+
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get gradedOn =>
+      $composableBuilder(column: $table.gradedOn, builder: (column) => column);
+
+  GeneratedColumn<String> get sessionId =>
+      $composableBuilder(column: $table.sessionId, builder: (column) => column);
+
+  GeneratedColumn<String> get skillId =>
+      $composableBuilder(column: $table.skillId, builder: (column) => column);
+
+  GeneratedColumn<String> get scale =>
+      $composableBuilder(column: $table.scale, builder: (column) => column);
+
+  GeneratedColumn<int> get value =>
+      $composableBuilder(column: $table.value, builder: (column) => column);
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  $$AthletesTableAnnotationComposer get athleteId {
+    final $$AthletesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.athleteId,
+      referencedTable: $db.athletes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AthletesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.athletes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$SkillGradesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SkillGradesTable,
+          SkillGrade,
+          $$SkillGradesTableFilterComposer,
+          $$SkillGradesTableOrderingComposer,
+          $$SkillGradesTableAnnotationComposer,
+          $$SkillGradesTableCreateCompanionBuilder,
+          $$SkillGradesTableUpdateCompanionBuilder,
+          (SkillGrade, $$SkillGradesTableReferences),
+          SkillGrade,
+          PrefetchHooks Function({bool athleteId})
+        > {
+  $$SkillGradesTableTableManager(_$AppDatabase db, $SkillGradesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SkillGradesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SkillGradesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SkillGradesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> syncId = const Value.absent(),
+                Value<int> changedAt = const Value.absent(),
+                Value<bool> deleted = const Value.absent(),
+                Value<int> id = const Value.absent(),
+                Value<int> athleteId = const Value.absent(),
+                Value<DateTime> gradedOn = const Value.absent(),
+                Value<String> sessionId = const Value.absent(),
+                Value<String> skillId = const Value.absent(),
+                Value<String> scale = const Value.absent(),
+                Value<int> value = const Value.absent(),
+                Value<String> note = const Value.absent(),
+              }) => SkillGradesCompanion(
+                syncId: syncId,
+                changedAt: changedAt,
+                deleted: deleted,
+                id: id,
+                athleteId: athleteId,
+                gradedOn: gradedOn,
+                sessionId: sessionId,
+                skillId: skillId,
+                scale: scale,
+                value: value,
+                note: note,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> syncId = const Value.absent(),
+                Value<int> changedAt = const Value.absent(),
+                Value<bool> deleted = const Value.absent(),
+                Value<int> id = const Value.absent(),
+                required int athleteId,
+                required DateTime gradedOn,
+                required String sessionId,
+                required String skillId,
+                required String scale,
+                required int value,
+                Value<String> note = const Value.absent(),
+              }) => SkillGradesCompanion.insert(
+                syncId: syncId,
+                changedAt: changedAt,
+                deleted: deleted,
+                id: id,
+                athleteId: athleteId,
+                gradedOn: gradedOn,
+                sessionId: sessionId,
+                skillId: skillId,
+                scale: scale,
+                value: value,
+                note: note,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SkillGradesTable, SkillGrade>(table),
+                  $$SkillGradesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({athleteId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (athleteId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.athleteId,
+                        referencedTable: $$SkillGradesTableReferences
+                            ._athleteIdTable(db),
+                        referencedColumn: $$SkillGradesTableReferences
+                            ._athleteIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$SkillGradesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SkillGradesTable,
+      SkillGrade,
+      $$SkillGradesTableFilterComposer,
+      $$SkillGradesTableOrderingComposer,
+      $$SkillGradesTableAnnotationComposer,
+      $$SkillGradesTableCreateCompanionBuilder,
+      $$SkillGradesTableUpdateCompanionBuilder,
+      (SkillGrade, $$SkillGradesTableReferences),
+      SkillGrade,
+      PrefetchHooks Function({bool athleteId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -7322,4 +8503,6 @@ class $AppDatabaseManager {
       $$InjuriesTableTableManager(_db, _db.injuries);
   $$CoachNotesTableTableManager get coachNotes =>
       $$CoachNotesTableTableManager(_db, _db.coachNotes);
+  $$SkillGradesTableTableManager get skillGrades =>
+      $$SkillGradesTableTableManager(_db, _db.skillGrades);
 }

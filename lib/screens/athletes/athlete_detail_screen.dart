@@ -11,6 +11,7 @@ import '../../theme/app_theme.dart';
 import '../../util/format.dart';
 import '../../widgets/common.dart';
 import '../care/care_cards.dart';
+import '../skills/skills_card.dart';
 import '../testing/fms_entry_screen.dart';
 import '../testing/fms_result_screen.dart';
 import '../testing/test_entry_screen.dart';
@@ -266,6 +267,8 @@ class _Detail extends StatelessWidget {
                 );
               },
             ),
+            const SizedBox(height: Space.md),
+            SkillsCard(athlete: a),
             const SizedBox(height: Space.md),
             CoachNotesCard(athlete: a),
             const SizedBox(height: Space.md),

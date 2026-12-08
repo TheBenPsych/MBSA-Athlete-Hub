@@ -40,6 +40,7 @@ Checked boxes are done. Updated at the end of every session.
 
 ## Phase 5: Program builder
 - [x] Program from an FMS score (4 weeks: correctives for weakest patterns, lift swaps, re-screen) (v0.2.0)
+- [x] Skill grading (hitting, throwing, fielding, pitching, catching, baserunning; softball slapping and windmill) with a 4-week player development program and before/after (v0.8.0)
 - [ ] Rule-based templates, progression, assign to athletes/groups
 - [ ] Save, edit and print programs; let the coach edit the corrective drill list
 

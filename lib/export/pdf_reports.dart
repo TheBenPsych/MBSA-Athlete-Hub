@@ -8,6 +8,9 @@ import '../data/athlete_ext.dart';
 import '../data/database.dart';
 import '../fms/fms.dart';
 import '../fms/fms_program.dart';
+import '../skills/grading.dart';
+import '../skills/sessions.dart';
+import '../skills/skill_library.dart';
 import '../util/format.dart';
 
 // Print colors: white paper, black ink, small gold and teal accents.
@@ -303,6 +306,108 @@ Future<Uint8List> fmsProgramPdf(Athlete a, FmsScreen screen) async {
           'medical professional.',
           style: pw.TextStyle(fontSize: 8.5, color: _muted),
         ),
+      ],
+    ),
+  );
+  return doc.save();
+}
+
+/// Skill grades and the 4-week development program from one grading.
+Future<Uint8List> skillProgramPdf(
+  Athlete a,
+  SkillGrading now,
+  SkillGrading? before,
+  SkillProgram program,
+) async {
+  final scale = now.scale;
+  final doc = pw.Document(
+    title: '${a.fullName} development program',
+    author: 'MBSA',
+  );
+  String change(String skillId) {
+    if (before == null) return '';
+    final d = skillChange(now.values, before.values, skillId);
+    if (d == null) return '';
+    final v = scale == GradeScale.scout
+        ? d.round().toString()
+        : (d / 15).toStringAsFixed(1);
+    return d > 0 ? '+$v' : v;
+  }
+
+  doc.addPage(
+    pw.MultiPage(
+      pageFormat: PdfPageFormat.letter,
+      margin: const pw.EdgeInsets.all(36),
+      footer: _footer,
+      build: (ctx) => [
+        _header(
+          '${a.fullName}: development program',
+          'Skill grading on ${formatDate(now.gradedOn)}  |  ${scale.label}',
+        ),
+        pw.SizedBox(height: 10),
+        pw.Text(
+          'Overall ${showOnScale(scale, now.average)}'
+          '${before == null ? '' : '  (last grading ${formatDate(before.gradedOn)}: ${showOnScale(scale, before.average)})'}',
+          style: pw.TextStyle(fontSize: 11, color: _ink),
+        ),
+        if (!program.isEmpty) ...[
+          _section('Focus for the next 4 weeks'),
+          for (final g in program.focus)
+            pw.Bullet(
+              text:
+                  '${skillById(g.skillId)!.name}: ${g.value} '
+                  '(${gradeLabel(g.scale, g.value)})',
+              style: _cellStyle,
+            ),
+          if (program.strengths.isNotEmpty)
+            pw.Padding(
+              padding: const pw.EdgeInsets.only(top: 4),
+              child: pw.Text(
+                'Strengths to keep: ${program.strengths.map((g) => skillById(g.skillId)!.name).join(', ')}',
+                style: pw.TextStyle(fontSize: 9.5, color: _muted),
+              ),
+            ),
+          for (final (weeks, phase) in const [
+            ('Weeks 1-2', 'Build the skill'),
+            ('Weeks 3-4', 'Game speed'),
+          ]) ...[
+            _section('$weeks: $phase (3 short sessions a week)'),
+            _table(
+              ['Drill', 'Skill', 'How', 'Done'],
+              [
+                for (final d in program.drills.where((d) => d.weeks == weeks))
+                  [d.drill.name, d.skill.name, d.drill.how, '[  ] [  ] [  ]'],
+              ],
+            ),
+          ],
+          pw.Padding(
+            padding: const pw.EdgeInsets.only(top: 6),
+            child: pw.Text(
+              'Grade again after week 4 to see the change.',
+              style: pw.TextStyle(fontSize: 9.5, color: _muted),
+            ),
+          ),
+        ],
+        _section('All grades'),
+        _table(
+          ['Area', 'Skill', 'Grade', 'Meaning', if (before != null) 'Change'],
+          [
+            for (final g in now.values)
+              if (skillById(g.skillId) != null)
+                [
+                  areaOfSkill(g.skillId)!.name,
+                  skillById(g.skillId)!.name,
+                  '${g.value}',
+                  gradeLabel(g.scale, g.value),
+                  if (before != null) change(g.skillId),
+                ],
+          ],
+          right: {2, if (before != null) 4},
+        ),
+        if (now.note.isNotEmpty) ...[
+          _section('Note'),
+          pw.Text(now.note, style: _cellStyle),
+        ],
       ],
     ),
   );

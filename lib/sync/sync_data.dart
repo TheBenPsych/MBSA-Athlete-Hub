@@ -32,6 +32,7 @@ Future<Map<String, Object?>> exportSnapshot(AppDatabase db) async {
   final screens = await db.select(db.fmsScreens).get();
   final injuries = await db.select(db.injuries).get();
   final notes = await db.select(db.coachNotes).get();
+  final grades = await db.select(db.skillGrades).get();
 
   Map<String, Object?> child(Map<String, dynamic> json, int athleteId) {
     json.remove('id');
@@ -49,6 +50,7 @@ Future<Map<String, Object?>> exportSnapshot(AppDatabase db) async {
     'fmsScreens': [for (final s in screens) child(s.toJson(), s.athleteId)],
     'injuries': [for (final i in injuries) child(i.toJson(), i.athleteId)],
     'coachNotes': [for (final n in notes) child(n.toJson(), n.athleteId)],
+    'skillGrades': [for (final g in grades) child(g.toJson(), g.athleteId)],
   };
 }
 
@@ -202,6 +204,23 @@ Future<MergeResult> mergeSnapshot(
           .into(db.coachNotes)
           .insert(r.toCompanion(true).copyWith(id: const Value.absent())),
       (id, r) => (db.update(db.coachNotes)..where((t) => t.id.equals(id)))
+          .write(r.toCompanion(true).copyWith(id: const Value.absent())),
+      (r) => r.changedAt,
+    );
+
+    await mergeChildren<SkillGrade>(
+      'skillGrades',
+      SkillGrade.fromJson,
+      (r) async {
+        final l = await (db.select(
+          db.skillGrades,
+        )..where((t) => t.syncId.equals(r.syncId))).getSingleOrNull();
+        return l == null ? null : (id: l.id, changedAt: l.changedAt);
+      },
+      (r) => db
+          .into(db.skillGrades)
+          .insert(r.toCompanion(true).copyWith(id: const Value.absent())),
+      (id, r) => (db.update(db.skillGrades)..where((t) => t.id.equals(id)))
           .write(r.toCompanion(true).copyWith(id: const Value.absent())),
       (r) => r.changedAt,
     );

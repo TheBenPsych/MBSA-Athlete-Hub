@@ -222,6 +222,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ('athletes', 'Athletes'),
                     ('results', 'Test results'),
                     ('fms', 'FMS screens'),
+                    ('skills', 'Skill grades'),
                     ('injuries', 'Injuries'),
                     ('notes', 'Coach notes'),
                   ])

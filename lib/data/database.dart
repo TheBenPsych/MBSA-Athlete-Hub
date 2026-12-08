@@ -147,6 +147,28 @@ class CoachNotes extends Table with SyncColumns {
   TextColumn get body => text()();
 }
 
+/// One skill grade from a grading session (see lib/skills/).
+/// All grades given at the same time share a [sessionId].
+@TableIndex(name: 'skill_grades_sync_id', columns: {#syncId}, unique: true)
+@TableIndex(name: 'skill_grades_session', columns: {#sessionId})
+class SkillGrades extends Table with SyncColumns {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get athleteId =>
+      integer().references(Athletes, #id, onDelete: KeyAction.cascade)();
+  DateTimeColumn get gradedOn => dateTime()();
+
+  /// Same for every grade of one grading session, on every device.
+  TextColumn get sessionId => text()();
+
+  /// Id from lib/skills/skill_library.dart.
+  TextColumn get skillId => text()();
+
+  /// "20-80" or "1-5". A grade keeps the scale it was given on.
+  TextColumn get scale => text()();
+  IntColumn get value => integer()();
+  TextColumn get note => text().withDefault(const Constant(''))();
+}
+
 /// The app's local SQLite database. All data stays on this device.
 ///
 /// IMPORTANT: when tables change, bump [schemaVersion] and add a step in
@@ -159,13 +181,14 @@ class CoachNotes extends Table with SyncColumns {
     FmsScreens,
     Injuries,
     CoachNotes,
+    SkillGrades,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -211,6 +234,11 @@ class AppDatabase extends _$AppDatabase {
       if (from < 4) {
         await m.createTable(injuries);
         await m.createTable(coachNotes);
+      }
+      // Version 4 -> 5: skill grades (Ben OK'd new tables 2026-12-08).
+      if (from < 5) {
+        await m.createTable(skillGrades);
+        await m.createIndex(skillGradesSession);
       }
     },
     beforeOpen: (details) async {
@@ -473,6 +501,60 @@ class AppDatabase extends _$AppDatabase {
               (r) => OrderingTerm.desc(r.id),
             ]))
           .watch();
+
+  // ---------------- Skill grades ----------------
+
+  /// Saves one grading session and returns its session id.
+  Future<String> addSkillGrading({
+    required int athleteId,
+    required DateTime gradedOn,
+    required String scale,
+    required Map<String, int> grades,
+    String note = '',
+  }) async {
+    final sessionId = newSyncId();
+    await batch(
+      (b) => b.insertAll(skillGrades, [
+        for (final e in grades.entries)
+          SkillGradesCompanion.insert(
+            athleteId: athleteId,
+            gradedOn: gradedOn,
+            sessionId: sessionId,
+            skillId: e.key,
+            scale: scale,
+            value: e.value,
+            note: Value(note),
+          ),
+      ]),
+    );
+    return sessionId;
+  }
+
+  /// Hides every grade of one session.
+  Future<void> deleteSkillGrading(String sessionId) =>
+      (update(skillGrades)..where((g) => g.sessionId.equals(sessionId))).write(
+        SkillGradesCompanion(
+          deleted: const Value(true),
+          changedAt: Value(nowMs()),
+        ),
+      );
+
+  Stream<List<SkillGrade>> watchSkillGradesForAthlete(int athleteId) =>
+      (select(skillGrades)
+            ..where(
+              (g) => g.athleteId.equals(athleteId) & g.deleted.equals(false),
+            )
+            ..orderBy([
+              (g) => OrderingTerm.desc(g.gradedOn),
+              (g) => OrderingTerm.desc(g.id),
+            ]))
+          .watch();
+
+  Future<List<SkillGrade>> allSkillGrades() =>
+      (select(skillGrades)
+            ..where((g) => g.deleted.equals(false))
+            ..orderBy([(g) => OrderingTerm.asc(g.gradedOn)]))
+          .get();
 
   Future<List<CoachNote>> allCoachNotes() =>
       (select(coachNotes)
