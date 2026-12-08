@@ -13,6 +13,9 @@ TestResult r(int athlete, String test, double v, DateTime d) => TestResult(
   value: v,
   testedOn: d,
   note: '',
+  syncId: 'r$_id',
+  changedAt: 0,
+  deleted: false,
 );
 
 void main() {

@@ -8,6 +8,7 @@ import '../screens/settings_screen.dart';
 import '../screens/testing/testing_screen.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../sync/sync_service.dart';
 import '../update/startup_update_check.dart';
 
 class _Destination {
@@ -41,10 +42,21 @@ class AppShell extends StatefulWidget {
 
 class _AppShellState extends State<AppShell> {
   int _index = 0;
+  late final SyncService _sync = SyncService(widget.db);
+  AppLifecycleListener? _lifecycle;
 
   @override
   void initState() {
     super.initState();
+    // Sync only runs once the coach has set it up in Settings.
+    if (_sync.configured) {
+      _sync.startAutoSync();
+      _lifecycle = AppLifecycleListener(
+        onResume: () {
+          if (_sync.isOn) _sync.syncNow(quiet: true);
+        },
+      );
+    }
     if (widget.checkForUpdates) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) runStartupUpdateCheck(context, widget.db);
@@ -63,8 +75,15 @@ class _AppShellState extends State<AppShell> {
       case 3:
         return const ProgressScreen();
       default:
-        return SettingsScreen(db: widget.db);
+        return SettingsScreen(db: widget.db, sync: _sync);
     }
+  }
+
+  @override
+  void dispose() {
+    _lifecycle?.dispose();
+    _sync.dispose();
+    super.dispose();
   }
 
   @override

@@ -3,6 +3,8 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 import '../config/sports.dart';
 import '../data/database.dart';
+import '../sync/sync_service.dart';
+import '../sync/sync_widgets.dart';
 import '../widgets/common.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -12,9 +14,12 @@ import '../security/pin_settings_card.dart';
 import '../export/export_actions.dart';
 
 class SettingsScreen extends StatefulWidget {
-  const SettingsScreen({super.key, required this.db});
+  const SettingsScreen({super.key, required this.db, this.sync});
 
   final AppDatabase db;
+
+  /// Null in tests that don't need sync.
+  final SyncService? sync;
 
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
@@ -198,6 +203,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ],
               ),
             ),
+            if (widget.sync != null) ...[
+              const SizedBox(height: Space.md),
+              SyncCard(sync: widget.sync!),
+            ],
             const SizedBox(height: Space.md),
             PinSettingsCard(db: widget.db),
             const SizedBox(height: Space.md),
@@ -227,9 +236,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
               icon: Icons.privacy_tip_outlined,
               title: 'Privacy',
               subtitle:
-                  'All athlete data is saved only on this device and is never '
-                  'sent anywhere. The only thing the app sends is the update '
-                  'check, and only if you allow it.',
+                  'All athlete data is saved on this device. Nothing is sent '
+                  'anywhere unless you turn it on: the update check, and Sync, '
+                  'which keeps a passphrase-locked copy in your own Google '
+                  'Drive that Google cannot read.',
             ),
             const SizedBox(height: Space.md),
             SectionCard(

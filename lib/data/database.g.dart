@@ -216,6 +216,43 @@ class $AthletesTable extends Athletes with TableInfo<$AthletesTable, Athlete> {
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
   $AthletesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _syncIdMeta = const VerificationMeta('syncId');
+  @override
+  late final GeneratedColumn<String> syncId = GeneratedColumn<String>(
+    'sync_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: newSyncId,
+  );
+  static const VerificationMeta _changedAtMeta = const VerificationMeta(
+    'changedAt',
+  );
+  @override
+  late final GeneratedColumn<int> changedAt = GeneratedColumn<int>(
+    'changed_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    clientDefault: nowMs,
+  );
+  static const VerificationMeta _deletedMeta = const VerificationMeta(
+    'deleted',
+  );
+  @override
+  late final GeneratedColumn<bool> deleted = GeneratedColumn<bool>(
+    'deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("deleted" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<int> id = GeneratedColumn<int>(
@@ -419,6 +456,9 @@ class $AthletesTable extends Athletes with TableInfo<$AthletesTable, Athlete> {
   );
   @override
   List<GeneratedColumn> get $columns => [
+    syncId,
+    changedAt,
+    deleted,
     id,
     firstName,
     lastName,
@@ -450,6 +490,24 @@ class $AthletesTable extends Athletes with TableInfo<$AthletesTable, Athlete> {
   }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
+    if (data.containsKey('sync_id')) {
+      context.handle(
+        _syncIdMeta,
+        syncId.isAcceptableOrUnknown(data['sync_id']!, _syncIdMeta),
+      );
+    }
+    if (data.containsKey('changed_at')) {
+      context.handle(
+        _changedAtMeta,
+        changedAt.isAcceptableOrUnknown(data['changed_at']!, _changedAtMeta),
+      );
+    }
+    if (data.containsKey('deleted')) {
+      context.handle(
+        _deletedMeta,
+        deleted.isAcceptableOrUnknown(data['deleted']!, _deletedMeta),
+      );
+    }
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     }
@@ -577,6 +635,18 @@ class $AthletesTable extends Athletes with TableInfo<$AthletesTable, Athlete> {
   Athlete map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return Athlete(
+      syncId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sync_id'],
+      )!,
+      changedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}changed_at'],
+      )!,
+      deleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}deleted'],
+      )!,
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}id'],
@@ -659,6 +729,14 @@ class $AthletesTable extends Athletes with TableInfo<$AthletesTable, Athlete> {
 }
 
 class Athlete extends DataClass implements Insertable<Athlete> {
+  /// Same id on every device. See [newSyncId].
+  final String syncId;
+
+  /// When this record last changed, in milliseconds. The newest change wins.
+  final int changedAt;
+
+  /// Deleted records are kept (hidden) so the delete can reach other devices.
+  final bool deleted;
   final int id;
   final String firstName;
   final String lastName;
@@ -684,6 +762,9 @@ class Athlete extends DataClass implements Insertable<Athlete> {
   final bool archived;
   final DateTime createdAt;
   const Athlete({
+    required this.syncId,
+    required this.changedAt,
+    required this.deleted,
     required this.id,
     required this.firstName,
     required this.lastName,
@@ -706,6 +787,9 @@ class Athlete extends DataClass implements Insertable<Athlete> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    map['sync_id'] = Variable<String>(syncId);
+    map['changed_at'] = Variable<int>(changedAt);
+    map['deleted'] = Variable<bool>(deleted);
     map['id'] = Variable<int>(id);
     map['first_name'] = Variable<String>(firstName);
     map['last_name'] = Variable<String>(lastName);
@@ -735,6 +819,9 @@ class Athlete extends DataClass implements Insertable<Athlete> {
 
   AthletesCompanion toCompanion(bool nullToAbsent) {
     return AthletesCompanion(
+      syncId: Value(syncId),
+      changedAt: Value(changedAt),
+      deleted: Value(deleted),
       id: Value(id),
       firstName: Value(firstName),
       lastName: Value(lastName),
@@ -766,6 +853,9 @@ class Athlete extends DataClass implements Insertable<Athlete> {
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return Athlete(
+      syncId: serializer.fromJson<String>(json['syncId']),
+      changedAt: serializer.fromJson<int>(json['changedAt']),
+      deleted: serializer.fromJson<bool>(json['deleted']),
       id: serializer.fromJson<int>(json['id']),
       firstName: serializer.fromJson<String>(json['firstName']),
       lastName: serializer.fromJson<String>(json['lastName']),
@@ -790,6 +880,9 @@ class Athlete extends DataClass implements Insertable<Athlete> {
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
+      'syncId': serializer.toJson<String>(syncId),
+      'changedAt': serializer.toJson<int>(changedAt),
+      'deleted': serializer.toJson<bool>(deleted),
       'id': serializer.toJson<int>(id),
       'firstName': serializer.toJson<String>(firstName),
       'lastName': serializer.toJson<String>(lastName),
@@ -812,6 +905,9 @@ class Athlete extends DataClass implements Insertable<Athlete> {
   }
 
   Athlete copyWith({
+    String? syncId,
+    int? changedAt,
+    bool? deleted,
     int? id,
     String? firstName,
     String? lastName,
@@ -831,6 +927,9 @@ class Athlete extends DataClass implements Insertable<Athlete> {
     bool? archived,
     DateTime? createdAt,
   }) => Athlete(
+    syncId: syncId ?? this.syncId,
+    changedAt: changedAt ?? this.changedAt,
+    deleted: deleted ?? this.deleted,
     id: id ?? this.id,
     firstName: firstName ?? this.firstName,
     lastName: lastName ?? this.lastName,
@@ -852,6 +951,9 @@ class Athlete extends DataClass implements Insertable<Athlete> {
   );
   Athlete copyWithCompanion(AthletesCompanion data) {
     return Athlete(
+      syncId: data.syncId.present ? data.syncId.value : this.syncId,
+      changedAt: data.changedAt.present ? data.changedAt.value : this.changedAt,
+      deleted: data.deleted.present ? data.deleted.value : this.deleted,
       id: data.id.present ? data.id.value : this.id,
       firstName: data.firstName.present ? data.firstName.value : this.firstName,
       lastName: data.lastName.present ? data.lastName.value : this.lastName,
@@ -882,6 +984,9 @@ class Athlete extends DataClass implements Insertable<Athlete> {
   @override
   String toString() {
     return (StringBuffer('Athlete(')
+          ..write('syncId: $syncId, ')
+          ..write('changedAt: $changedAt, ')
+          ..write('deleted: $deleted, ')
           ..write('id: $id, ')
           ..write('firstName: $firstName, ')
           ..write('lastName: $lastName, ')
@@ -905,7 +1010,10 @@ class Athlete extends DataClass implements Insertable<Athlete> {
   }
 
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
+    syncId,
+    changedAt,
+    deleted,
     id,
     firstName,
     lastName,
@@ -924,11 +1032,14 @@ class Athlete extends DataClass implements Insertable<Athlete> {
     notes,
     archived,
     createdAt,
-  );
+  ]);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is Athlete &&
+          other.syncId == this.syncId &&
+          other.changedAt == this.changedAt &&
+          other.deleted == this.deleted &&
           other.id == this.id &&
           other.firstName == this.firstName &&
           other.lastName == this.lastName &&
@@ -950,6 +1061,9 @@ class Athlete extends DataClass implements Insertable<Athlete> {
 }
 
 class AthletesCompanion extends UpdateCompanion<Athlete> {
+  final Value<String> syncId;
+  final Value<int> changedAt;
+  final Value<bool> deleted;
   final Value<int> id;
   final Value<String> firstName;
   final Value<String> lastName;
@@ -969,6 +1083,9 @@ class AthletesCompanion extends UpdateCompanion<Athlete> {
   final Value<bool> archived;
   final Value<DateTime> createdAt;
   const AthletesCompanion({
+    this.syncId = const Value.absent(),
+    this.changedAt = const Value.absent(),
+    this.deleted = const Value.absent(),
     this.id = const Value.absent(),
     this.firstName = const Value.absent(),
     this.lastName = const Value.absent(),
@@ -989,6 +1106,9 @@ class AthletesCompanion extends UpdateCompanion<Athlete> {
     this.createdAt = const Value.absent(),
   });
   AthletesCompanion.insert({
+    this.syncId = const Value.absent(),
+    this.changedAt = const Value.absent(),
+    this.deleted = const Value.absent(),
     this.id = const Value.absent(),
     required String firstName,
     required String lastName,
@@ -1010,6 +1130,9 @@ class AthletesCompanion extends UpdateCompanion<Athlete> {
   }) : firstName = Value(firstName),
        lastName = Value(lastName);
   static Insertable<Athlete> custom({
+    Expression<String>? syncId,
+    Expression<int>? changedAt,
+    Expression<bool>? deleted,
     Expression<int>? id,
     Expression<String>? firstName,
     Expression<String>? lastName,
@@ -1030,6 +1153,9 @@ class AthletesCompanion extends UpdateCompanion<Athlete> {
     Expression<DateTime>? createdAt,
   }) {
     return RawValuesInsertable({
+      if (syncId != null) 'sync_id': syncId,
+      if (changedAt != null) 'changed_at': changedAt,
+      if (deleted != null) 'deleted': deleted,
       if (id != null) 'id': id,
       if (firstName != null) 'first_name': firstName,
       if (lastName != null) 'last_name': lastName,
@@ -1052,6 +1178,9 @@ class AthletesCompanion extends UpdateCompanion<Athlete> {
   }
 
   AthletesCompanion copyWith({
+    Value<String>? syncId,
+    Value<int>? changedAt,
+    Value<bool>? deleted,
     Value<int>? id,
     Value<String>? firstName,
     Value<String>? lastName,
@@ -1072,6 +1201,9 @@ class AthletesCompanion extends UpdateCompanion<Athlete> {
     Value<DateTime>? createdAt,
   }) {
     return AthletesCompanion(
+      syncId: syncId ?? this.syncId,
+      changedAt: changedAt ?? this.changedAt,
+      deleted: deleted ?? this.deleted,
       id: id ?? this.id,
       firstName: firstName ?? this.firstName,
       lastName: lastName ?? this.lastName,
@@ -1096,6 +1228,15 @@ class AthletesCompanion extends UpdateCompanion<Athlete> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (syncId.present) {
+      map['sync_id'] = Variable<String>(syncId.value);
+    }
+    if (changedAt.present) {
+      map['changed_at'] = Variable<int>(changedAt.value);
+    }
+    if (deleted.present) {
+      map['deleted'] = Variable<bool>(deleted.value);
+    }
     if (id.present) {
       map['id'] = Variable<int>(id.value);
     }
@@ -1156,6 +1297,9 @@ class AthletesCompanion extends UpdateCompanion<Athlete> {
   @override
   String toString() {
     return (StringBuffer('AthletesCompanion(')
+          ..write('syncId: $syncId, ')
+          ..write('changedAt: $changedAt, ')
+          ..write('deleted: $deleted, ')
           ..write('id: $id, ')
           ..write('firstName: $firstName, ')
           ..write('lastName: $lastName, ')
@@ -1185,6 +1329,43 @@ class $TestResultsTable extends TestResults
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
   $TestResultsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _syncIdMeta = const VerificationMeta('syncId');
+  @override
+  late final GeneratedColumn<String> syncId = GeneratedColumn<String>(
+    'sync_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: newSyncId,
+  );
+  static const VerificationMeta _changedAtMeta = const VerificationMeta(
+    'changedAt',
+  );
+  @override
+  late final GeneratedColumn<int> changedAt = GeneratedColumn<int>(
+    'changed_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    clientDefault: nowMs,
+  );
+  static const VerificationMeta _deletedMeta = const VerificationMeta(
+    'deleted',
+  );
+  @override
+  late final GeneratedColumn<bool> deleted = GeneratedColumn<bool>(
+    'deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("deleted" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<int> id = GeneratedColumn<int>(
@@ -1253,6 +1434,9 @@ class $TestResultsTable extends TestResults
   );
   @override
   List<GeneratedColumn> get $columns => [
+    syncId,
+    changedAt,
+    deleted,
     id,
     athleteId,
     testId,
@@ -1272,6 +1456,24 @@ class $TestResultsTable extends TestResults
   }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
+    if (data.containsKey('sync_id')) {
+      context.handle(
+        _syncIdMeta,
+        syncId.isAcceptableOrUnknown(data['sync_id']!, _syncIdMeta),
+      );
+    }
+    if (data.containsKey('changed_at')) {
+      context.handle(
+        _changedAtMeta,
+        changedAt.isAcceptableOrUnknown(data['changed_at']!, _changedAtMeta),
+      );
+    }
+    if (data.containsKey('deleted')) {
+      context.handle(
+        _deletedMeta,
+        deleted.isAcceptableOrUnknown(data['deleted']!, _deletedMeta),
+      );
+    }
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     }
@@ -1322,6 +1524,18 @@ class $TestResultsTable extends TestResults
   TestResult map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return TestResult(
+      syncId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sync_id'],
+      )!,
+      changedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}changed_at'],
+      )!,
+      deleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}deleted'],
+      )!,
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}id'],
@@ -1356,6 +1570,14 @@ class $TestResultsTable extends TestResults
 }
 
 class TestResult extends DataClass implements Insertable<TestResult> {
+  /// Same id on every device. See [newSyncId].
+  final String syncId;
+
+  /// When this record last changed, in milliseconds. The newest change wins.
+  final int changedAt;
+
+  /// Deleted records are kept (hidden) so the delete can reach other devices.
+  final bool deleted;
   final int id;
   final int athleteId;
 
@@ -1365,6 +1587,9 @@ class TestResult extends DataClass implements Insertable<TestResult> {
   final DateTime testedOn;
   final String note;
   const TestResult({
+    required this.syncId,
+    required this.changedAt,
+    required this.deleted,
     required this.id,
     required this.athleteId,
     required this.testId,
@@ -1375,6 +1600,9 @@ class TestResult extends DataClass implements Insertable<TestResult> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    map['sync_id'] = Variable<String>(syncId);
+    map['changed_at'] = Variable<int>(changedAt);
+    map['deleted'] = Variable<bool>(deleted);
     map['id'] = Variable<int>(id);
     map['athlete_id'] = Variable<int>(athleteId);
     map['test_id'] = Variable<String>(testId);
@@ -1386,6 +1614,9 @@ class TestResult extends DataClass implements Insertable<TestResult> {
 
   TestResultsCompanion toCompanion(bool nullToAbsent) {
     return TestResultsCompanion(
+      syncId: Value(syncId),
+      changedAt: Value(changedAt),
+      deleted: Value(deleted),
       id: Value(id),
       athleteId: Value(athleteId),
       testId: Value(testId),
@@ -1401,6 +1632,9 @@ class TestResult extends DataClass implements Insertable<TestResult> {
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return TestResult(
+      syncId: serializer.fromJson<String>(json['syncId']),
+      changedAt: serializer.fromJson<int>(json['changedAt']),
+      deleted: serializer.fromJson<bool>(json['deleted']),
       id: serializer.fromJson<int>(json['id']),
       athleteId: serializer.fromJson<int>(json['athleteId']),
       testId: serializer.fromJson<String>(json['testId']),
@@ -1413,6 +1647,9 @@ class TestResult extends DataClass implements Insertable<TestResult> {
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
+      'syncId': serializer.toJson<String>(syncId),
+      'changedAt': serializer.toJson<int>(changedAt),
+      'deleted': serializer.toJson<bool>(deleted),
       'id': serializer.toJson<int>(id),
       'athleteId': serializer.toJson<int>(athleteId),
       'testId': serializer.toJson<String>(testId),
@@ -1423,6 +1660,9 @@ class TestResult extends DataClass implements Insertable<TestResult> {
   }
 
   TestResult copyWith({
+    String? syncId,
+    int? changedAt,
+    bool? deleted,
     int? id,
     int? athleteId,
     String? testId,
@@ -1430,6 +1670,9 @@ class TestResult extends DataClass implements Insertable<TestResult> {
     DateTime? testedOn,
     String? note,
   }) => TestResult(
+    syncId: syncId ?? this.syncId,
+    changedAt: changedAt ?? this.changedAt,
+    deleted: deleted ?? this.deleted,
     id: id ?? this.id,
     athleteId: athleteId ?? this.athleteId,
     testId: testId ?? this.testId,
@@ -1439,6 +1682,9 @@ class TestResult extends DataClass implements Insertable<TestResult> {
   );
   TestResult copyWithCompanion(TestResultsCompanion data) {
     return TestResult(
+      syncId: data.syncId.present ? data.syncId.value : this.syncId,
+      changedAt: data.changedAt.present ? data.changedAt.value : this.changedAt,
+      deleted: data.deleted.present ? data.deleted.value : this.deleted,
       id: data.id.present ? data.id.value : this.id,
       athleteId: data.athleteId.present ? data.athleteId.value : this.athleteId,
       testId: data.testId.present ? data.testId.value : this.testId,
@@ -1451,6 +1697,9 @@ class TestResult extends DataClass implements Insertable<TestResult> {
   @override
   String toString() {
     return (StringBuffer('TestResult(')
+          ..write('syncId: $syncId, ')
+          ..write('changedAt: $changedAt, ')
+          ..write('deleted: $deleted, ')
           ..write('id: $id, ')
           ..write('athleteId: $athleteId, ')
           ..write('testId: $testId, ')
@@ -1462,11 +1711,24 @@ class TestResult extends DataClass implements Insertable<TestResult> {
   }
 
   @override
-  int get hashCode => Object.hash(id, athleteId, testId, value, testedOn, note);
+  int get hashCode => Object.hash(
+    syncId,
+    changedAt,
+    deleted,
+    id,
+    athleteId,
+    testId,
+    value,
+    testedOn,
+    note,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is TestResult &&
+          other.syncId == this.syncId &&
+          other.changedAt == this.changedAt &&
+          other.deleted == this.deleted &&
           other.id == this.id &&
           other.athleteId == this.athleteId &&
           other.testId == this.testId &&
@@ -1476,6 +1738,9 @@ class TestResult extends DataClass implements Insertable<TestResult> {
 }
 
 class TestResultsCompanion extends UpdateCompanion<TestResult> {
+  final Value<String> syncId;
+  final Value<int> changedAt;
+  final Value<bool> deleted;
   final Value<int> id;
   final Value<int> athleteId;
   final Value<String> testId;
@@ -1483,6 +1748,9 @@ class TestResultsCompanion extends UpdateCompanion<TestResult> {
   final Value<DateTime> testedOn;
   final Value<String> note;
   const TestResultsCompanion({
+    this.syncId = const Value.absent(),
+    this.changedAt = const Value.absent(),
+    this.deleted = const Value.absent(),
     this.id = const Value.absent(),
     this.athleteId = const Value.absent(),
     this.testId = const Value.absent(),
@@ -1491,6 +1759,9 @@ class TestResultsCompanion extends UpdateCompanion<TestResult> {
     this.note = const Value.absent(),
   });
   TestResultsCompanion.insert({
+    this.syncId = const Value.absent(),
+    this.changedAt = const Value.absent(),
+    this.deleted = const Value.absent(),
     this.id = const Value.absent(),
     required int athleteId,
     required String testId,
@@ -1502,6 +1773,9 @@ class TestResultsCompanion extends UpdateCompanion<TestResult> {
        value = Value(value),
        testedOn = Value(testedOn);
   static Insertable<TestResult> custom({
+    Expression<String>? syncId,
+    Expression<int>? changedAt,
+    Expression<bool>? deleted,
     Expression<int>? id,
     Expression<int>? athleteId,
     Expression<String>? testId,
@@ -1510,6 +1784,9 @@ class TestResultsCompanion extends UpdateCompanion<TestResult> {
     Expression<String>? note,
   }) {
     return RawValuesInsertable({
+      if (syncId != null) 'sync_id': syncId,
+      if (changedAt != null) 'changed_at': changedAt,
+      if (deleted != null) 'deleted': deleted,
       if (id != null) 'id': id,
       if (athleteId != null) 'athlete_id': athleteId,
       if (testId != null) 'test_id': testId,
@@ -1520,6 +1797,9 @@ class TestResultsCompanion extends UpdateCompanion<TestResult> {
   }
 
   TestResultsCompanion copyWith({
+    Value<String>? syncId,
+    Value<int>? changedAt,
+    Value<bool>? deleted,
     Value<int>? id,
     Value<int>? athleteId,
     Value<String>? testId,
@@ -1528,6 +1808,9 @@ class TestResultsCompanion extends UpdateCompanion<TestResult> {
     Value<String>? note,
   }) {
     return TestResultsCompanion(
+      syncId: syncId ?? this.syncId,
+      changedAt: changedAt ?? this.changedAt,
+      deleted: deleted ?? this.deleted,
       id: id ?? this.id,
       athleteId: athleteId ?? this.athleteId,
       testId: testId ?? this.testId,
@@ -1540,6 +1823,15 @@ class TestResultsCompanion extends UpdateCompanion<TestResult> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (syncId.present) {
+      map['sync_id'] = Variable<String>(syncId.value);
+    }
+    if (changedAt.present) {
+      map['changed_at'] = Variable<int>(changedAt.value);
+    }
+    if (deleted.present) {
+      map['deleted'] = Variable<bool>(deleted.value);
+    }
     if (id.present) {
       map['id'] = Variable<int>(id.value);
     }
@@ -1564,6 +1856,9 @@ class TestResultsCompanion extends UpdateCompanion<TestResult> {
   @override
   String toString() {
     return (StringBuffer('TestResultsCompanion(')
+          ..write('syncId: $syncId, ')
+          ..write('changedAt: $changedAt, ')
+          ..write('deleted: $deleted, ')
           ..write('id: $id, ')
           ..write('athleteId: $athleteId, ')
           ..write('testId: $testId, ')
@@ -1581,6 +1876,43 @@ class $FmsScreensTable extends FmsScreens
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
   $FmsScreensTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _syncIdMeta = const VerificationMeta('syncId');
+  @override
+  late final GeneratedColumn<String> syncId = GeneratedColumn<String>(
+    'sync_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: newSyncId,
+  );
+  static const VerificationMeta _changedAtMeta = const VerificationMeta(
+    'changedAt',
+  );
+  @override
+  late final GeneratedColumn<int> changedAt = GeneratedColumn<int>(
+    'changed_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    clientDefault: nowMs,
+  );
+  static const VerificationMeta _deletedMeta = const VerificationMeta(
+    'deleted',
+  );
+  @override
+  late final GeneratedColumn<bool> deleted = GeneratedColumn<bool>(
+    'deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("deleted" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<int> id = GeneratedColumn<int>(
@@ -1801,6 +2133,9 @@ class $FmsScreensTable extends FmsScreens
   );
   @override
   List<GeneratedColumn> get $columns => [
+    syncId,
+    changedAt,
+    deleted,
     id,
     athleteId,
     screenedOn,
@@ -1833,6 +2168,24 @@ class $FmsScreensTable extends FmsScreens
   }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
+    if (data.containsKey('sync_id')) {
+      context.handle(
+        _syncIdMeta,
+        syncId.isAcceptableOrUnknown(data['sync_id']!, _syncIdMeta),
+      );
+    }
+    if (data.containsKey('changed_at')) {
+      context.handle(
+        _changedAtMeta,
+        changedAt.isAcceptableOrUnknown(data['changed_at']!, _changedAtMeta),
+      );
+    }
+    if (data.containsKey('deleted')) {
+      context.handle(
+        _deletedMeta,
+        deleted.isAcceptableOrUnknown(data['deleted']!, _deletedMeta),
+      );
+    }
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     }
@@ -2017,6 +2370,18 @@ class $FmsScreensTable extends FmsScreens
   FmsScreen map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return FmsScreen(
+      syncId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sync_id'],
+      )!,
+      changedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}changed_at'],
+      )!,
+      deleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}deleted'],
+      )!,
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}id'],
@@ -2103,6 +2468,14 @@ class $FmsScreensTable extends FmsScreens
 }
 
 class FmsScreen extends DataClass implements Insertable<FmsScreen> {
+  /// Same id on every device. See [newSyncId].
+  final String syncId;
+
+  /// When this record last changed, in milliseconds. The newest change wins.
+  final int changedAt;
+
+  /// Deleted records are kept (hidden) so the delete can reach other devices.
+  final bool deleted;
   final int id;
   final int athleteId;
   final DateTime screenedOn;
@@ -2123,6 +2496,9 @@ class FmsScreen extends DataClass implements Insertable<FmsScreen> {
   final bool flexionClearingPain;
   final String notes;
   const FmsScreen({
+    required this.syncId,
+    required this.changedAt,
+    required this.deleted,
     required this.id,
     required this.athleteId,
     required this.screenedOn,
@@ -2146,6 +2522,9 @@ class FmsScreen extends DataClass implements Insertable<FmsScreen> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    map['sync_id'] = Variable<String>(syncId);
+    map['changed_at'] = Variable<int>(changedAt);
+    map['deleted'] = Variable<bool>(deleted);
     map['id'] = Variable<int>(id);
     map['athlete_id'] = Variable<int>(athleteId);
     map['screened_on'] = Variable<DateTime>(screenedOn);
@@ -2170,6 +2549,9 @@ class FmsScreen extends DataClass implements Insertable<FmsScreen> {
 
   FmsScreensCompanion toCompanion(bool nullToAbsent) {
     return FmsScreensCompanion(
+      syncId: Value(syncId),
+      changedAt: Value(changedAt),
+      deleted: Value(deleted),
       id: Value(id),
       athleteId: Value(athleteId),
       screenedOn: Value(screenedOn),
@@ -2198,6 +2580,9 @@ class FmsScreen extends DataClass implements Insertable<FmsScreen> {
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return FmsScreen(
+      syncId: serializer.fromJson<String>(json['syncId']),
+      changedAt: serializer.fromJson<int>(json['changedAt']),
+      deleted: serializer.fromJson<bool>(json['deleted']),
       id: serializer.fromJson<int>(json['id']),
       athleteId: serializer.fromJson<int>(json['athleteId']),
       screenedOn: serializer.fromJson<DateTime>(json['screenedOn']),
@@ -2231,6 +2616,9 @@ class FmsScreen extends DataClass implements Insertable<FmsScreen> {
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
+      'syncId': serializer.toJson<String>(syncId),
+      'changedAt': serializer.toJson<int>(changedAt),
+      'deleted': serializer.toJson<bool>(deleted),
       'id': serializer.toJson<int>(id),
       'athleteId': serializer.toJson<int>(athleteId),
       'screenedOn': serializer.toJson<DateTime>(screenedOn),
@@ -2254,6 +2642,9 @@ class FmsScreen extends DataClass implements Insertable<FmsScreen> {
   }
 
   FmsScreen copyWith({
+    String? syncId,
+    int? changedAt,
+    bool? deleted,
     int? id,
     int? athleteId,
     DateTime? screenedOn,
@@ -2274,6 +2665,9 @@ class FmsScreen extends DataClass implements Insertable<FmsScreen> {
     bool? flexionClearingPain,
     String? notes,
   }) => FmsScreen(
+    syncId: syncId ?? this.syncId,
+    changedAt: changedAt ?? this.changedAt,
+    deleted: deleted ?? this.deleted,
     id: id ?? this.id,
     athleteId: athleteId ?? this.athleteId,
     screenedOn: screenedOn ?? this.screenedOn,
@@ -2296,6 +2690,9 @@ class FmsScreen extends DataClass implements Insertable<FmsScreen> {
   );
   FmsScreen copyWithCompanion(FmsScreensCompanion data) {
     return FmsScreen(
+      syncId: data.syncId.present ? data.syncId.value : this.syncId,
+      changedAt: data.changedAt.present ? data.changedAt.value : this.changedAt,
+      deleted: data.deleted.present ? data.deleted.value : this.deleted,
       id: data.id.present ? data.id.value : this.id,
       athleteId: data.athleteId.present ? data.athleteId.value : this.athleteId,
       screenedOn: data.screenedOn.present
@@ -2347,6 +2744,9 @@ class FmsScreen extends DataClass implements Insertable<FmsScreen> {
   @override
   String toString() {
     return (StringBuffer('FmsScreen(')
+          ..write('syncId: $syncId, ')
+          ..write('changedAt: $changedAt, ')
+          ..write('deleted: $deleted, ')
           ..write('id: $id, ')
           ..write('athleteId: $athleteId, ')
           ..write('screenedOn: $screenedOn, ')
@@ -2371,7 +2771,10 @@ class FmsScreen extends DataClass implements Insertable<FmsScreen> {
   }
 
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
+    syncId,
+    changedAt,
+    deleted,
     id,
     athleteId,
     screenedOn,
@@ -2391,11 +2794,14 @@ class FmsScreen extends DataClass implements Insertable<FmsScreen> {
     extensionClearingPain,
     flexionClearingPain,
     notes,
-  );
+  ]);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is FmsScreen &&
+          other.syncId == this.syncId &&
+          other.changedAt == this.changedAt &&
+          other.deleted == this.deleted &&
           other.id == this.id &&
           other.athleteId == this.athleteId &&
           other.screenedOn == this.screenedOn &&
@@ -2418,6 +2824,9 @@ class FmsScreen extends DataClass implements Insertable<FmsScreen> {
 }
 
 class FmsScreensCompanion extends UpdateCompanion<FmsScreen> {
+  final Value<String> syncId;
+  final Value<int> changedAt;
+  final Value<bool> deleted;
   final Value<int> id;
   final Value<int> athleteId;
   final Value<DateTime> screenedOn;
@@ -2438,6 +2847,9 @@ class FmsScreensCompanion extends UpdateCompanion<FmsScreen> {
   final Value<bool> flexionClearingPain;
   final Value<String> notes;
   const FmsScreensCompanion({
+    this.syncId = const Value.absent(),
+    this.changedAt = const Value.absent(),
+    this.deleted = const Value.absent(),
     this.id = const Value.absent(),
     this.athleteId = const Value.absent(),
     this.screenedOn = const Value.absent(),
@@ -2459,6 +2871,9 @@ class FmsScreensCompanion extends UpdateCompanion<FmsScreen> {
     this.notes = const Value.absent(),
   });
   FmsScreensCompanion.insert({
+    this.syncId = const Value.absent(),
+    this.changedAt = const Value.absent(),
+    this.deleted = const Value.absent(),
     this.id = const Value.absent(),
     required int athleteId,
     required DateTime screenedOn,
@@ -2493,6 +2908,9 @@ class FmsScreensCompanion extends UpdateCompanion<FmsScreen> {
        rotaryStabilityL = Value(rotaryStabilityL),
        rotaryStabilityR = Value(rotaryStabilityR);
   static Insertable<FmsScreen> custom({
+    Expression<String>? syncId,
+    Expression<int>? changedAt,
+    Expression<bool>? deleted,
     Expression<int>? id,
     Expression<int>? athleteId,
     Expression<DateTime>? screenedOn,
@@ -2514,6 +2932,9 @@ class FmsScreensCompanion extends UpdateCompanion<FmsScreen> {
     Expression<String>? notes,
   }) {
     return RawValuesInsertable({
+      if (syncId != null) 'sync_id': syncId,
+      if (changedAt != null) 'changed_at': changedAt,
+      if (deleted != null) 'deleted': deleted,
       if (id != null) 'id': id,
       if (athleteId != null) 'athlete_id': athleteId,
       if (screenedOn != null) 'screened_on': screenedOn,
@@ -2541,6 +2962,9 @@ class FmsScreensCompanion extends UpdateCompanion<FmsScreen> {
   }
 
   FmsScreensCompanion copyWith({
+    Value<String>? syncId,
+    Value<int>? changedAt,
+    Value<bool>? deleted,
     Value<int>? id,
     Value<int>? athleteId,
     Value<DateTime>? screenedOn,
@@ -2562,6 +2986,9 @@ class FmsScreensCompanion extends UpdateCompanion<FmsScreen> {
     Value<String>? notes,
   }) {
     return FmsScreensCompanion(
+      syncId: syncId ?? this.syncId,
+      changedAt: changedAt ?? this.changedAt,
+      deleted: deleted ?? this.deleted,
       id: id ?? this.id,
       athleteId: athleteId ?? this.athleteId,
       screenedOn: screenedOn ?? this.screenedOn,
@@ -2588,6 +3015,15 @@ class FmsScreensCompanion extends UpdateCompanion<FmsScreen> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (syncId.present) {
+      map['sync_id'] = Variable<String>(syncId.value);
+    }
+    if (changedAt.present) {
+      map['changed_at'] = Variable<int>(changedAt.value);
+    }
+    if (deleted.present) {
+      map['deleted'] = Variable<bool>(deleted.value);
+    }
     if (id.present) {
       map['id'] = Variable<int>(id.value);
     }
@@ -2657,6 +3093,9 @@ class FmsScreensCompanion extends UpdateCompanion<FmsScreen> {
   @override
   String toString() {
     return (StringBuffer('FmsScreensCompanion(')
+          ..write('syncId: $syncId, ')
+          ..write('changedAt: $changedAt, ')
+          ..write('deleted: $deleted, ')
           ..write('id: $id, ')
           ..write('athleteId: $athleteId, ')
           ..write('screenedOn: $screenedOn, ')
@@ -2688,6 +3127,18 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $AthletesTable athletes = $AthletesTable(this);
   late final $TestResultsTable testResults = $TestResultsTable(this);
   late final $FmsScreensTable fmsScreens = $FmsScreensTable(this);
+  late final Index athletesSyncId = Index(
+    'athletes_sync_id',
+    'CREATE UNIQUE INDEX athletes_sync_id ON athletes (sync_id)',
+  );
+  late final Index testResultsSyncId = Index(
+    'test_results_sync_id',
+    'CREATE UNIQUE INDEX test_results_sync_id ON test_results (sync_id)',
+  );
+  late final Index fmsScreensSyncId = Index(
+    'fms_screens_sync_id',
+    'CREATE UNIQUE INDEX fms_screens_sync_id ON fms_screens (sync_id)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -2697,6 +3148,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     athletes,
     testResults,
     fmsScreens,
+    athletesSyncId,
+    testResultsSyncId,
+    fmsScreensSyncId,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -2865,6 +3319,9 @@ typedef $$AppSettingsTableProcessedTableManager =
       PrefetchHooks Function()
     >;
 typedef $$AthletesTableCreateCompanionBuilder = AthletesCompanion Function({
+  Value<String> syncId,
+  Value<int> changedAt,
+  Value<bool> deleted,
   Value<int> id,
   required String firstName,
   required String lastName,
@@ -2885,6 +3342,9 @@ typedef $$AthletesTableCreateCompanionBuilder = AthletesCompanion Function({
   Value<DateTime> createdAt,
 });
 typedef $$AthletesTableUpdateCompanionBuilder = AthletesCompanion Function({
+  Value<String> syncId,
+  Value<int> changedAt,
+  Value<bool> deleted,
   Value<int> id,
   Value<String> firstName,
   Value<String> lastName,
@@ -2955,6 +3415,21 @@ class $$AthletesTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnFilters<String> get syncId => $composableBuilder(
+    column: $table.syncId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get changedAt => $composableBuilder(
+    column: $table.changedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -3105,6 +3580,21 @@ class $$AthletesTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnOrderings<String> get syncId => $composableBuilder(
+    column: $table.syncId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get changedAt => $composableBuilder(
+    column: $table.changedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -3205,6 +3695,15 @@ class $$AthletesTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  GeneratedColumn<String> get syncId =>
+      $composableBuilder(column: $table.syncId, builder: (column) => column);
+
+  GeneratedColumn<int> get changedAt =>
+      $composableBuilder(column: $table.changedAt, builder: (column) => column);
+
+  GeneratedColumn<bool> get deleted =>
+      $composableBuilder(column: $table.deleted, builder: (column) => column);
+
   GeneratedColumn<int> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -3344,6 +3843,9 @@ class $$AthletesTableTableManager
               $$AthletesTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
+                Value<String> syncId = const Value.absent(),
+                Value<int> changedAt = const Value.absent(),
+                Value<bool> deleted = const Value.absent(),
                 Value<int> id = const Value.absent(),
                 Value<String> firstName = const Value.absent(),
                 Value<String> lastName = const Value.absent(),
@@ -3363,6 +3865,9 @@ class $$AthletesTableTableManager
                 Value<bool> archived = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
               }) => AthletesCompanion(
+                syncId: syncId,
+                changedAt: changedAt,
+                deleted: deleted,
                 id: id,
                 firstName: firstName,
                 lastName: lastName,
@@ -3384,6 +3889,9 @@ class $$AthletesTableTableManager
               ),
           createCompanionCallback:
               ({
+                Value<String> syncId = const Value.absent(),
+                Value<int> changedAt = const Value.absent(),
+                Value<bool> deleted = const Value.absent(),
                 Value<int> id = const Value.absent(),
                 required String firstName,
                 required String lastName,
@@ -3403,6 +3911,9 @@ class $$AthletesTableTableManager
                 Value<bool> archived = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
               }) => AthletesCompanion.insert(
+                syncId: syncId,
+                changedAt: changedAt,
+                deleted: deleted,
                 id: id,
                 firstName: firstName,
                 lastName: lastName,
@@ -3505,6 +4016,9 @@ typedef $$AthletesTableProcessedTableManager =
     >;
 typedef $$TestResultsTableCreateCompanionBuilder =
     TestResultsCompanion Function({
+      Value<String> syncId,
+      Value<int> changedAt,
+      Value<bool> deleted,
       Value<int> id,
       required int athleteId,
       required String testId,
@@ -3514,6 +4028,9 @@ typedef $$TestResultsTableCreateCompanionBuilder =
     });
 typedef $$TestResultsTableUpdateCompanionBuilder =
     TestResultsCompanion Function({
+      Value<String> syncId,
+      Value<int> changedAt,
+      Value<bool> deleted,
       Value<int> id,
       Value<int> athleteId,
       Value<String> testId,
@@ -3553,6 +4070,21 @@ class $$TestResultsTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnFilters<String> get syncId => $composableBuilder(
+    column: $table.syncId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get changedAt => $composableBuilder(
+    column: $table.changedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -3611,6 +4143,21 @@ class $$TestResultsTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnOrderings<String> get syncId => $composableBuilder(
+    column: $table.syncId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get changedAt => $composableBuilder(
+    column: $table.changedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -3669,6 +4216,15 @@ class $$TestResultsTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  GeneratedColumn<String> get syncId =>
+      $composableBuilder(column: $table.syncId, builder: (column) => column);
+
+  GeneratedColumn<int> get changedAt =>
+      $composableBuilder(column: $table.changedAt, builder: (column) => column);
+
+  GeneratedColumn<bool> get deleted =>
+      $composableBuilder(column: $table.deleted, builder: (column) => column);
+
   GeneratedColumn<int> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -3736,6 +4292,9 @@ class $$TestResultsTableTableManager
               $$TestResultsTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
+                Value<String> syncId = const Value.absent(),
+                Value<int> changedAt = const Value.absent(),
+                Value<bool> deleted = const Value.absent(),
                 Value<int> id = const Value.absent(),
                 Value<int> athleteId = const Value.absent(),
                 Value<String> testId = const Value.absent(),
@@ -3743,6 +4302,9 @@ class $$TestResultsTableTableManager
                 Value<DateTime> testedOn = const Value.absent(),
                 Value<String> note = const Value.absent(),
               }) => TestResultsCompanion(
+                syncId: syncId,
+                changedAt: changedAt,
+                deleted: deleted,
                 id: id,
                 athleteId: athleteId,
                 testId: testId,
@@ -3752,6 +4314,9 @@ class $$TestResultsTableTableManager
               ),
           createCompanionCallback:
               ({
+                Value<String> syncId = const Value.absent(),
+                Value<int> changedAt = const Value.absent(),
+                Value<bool> deleted = const Value.absent(),
                 Value<int> id = const Value.absent(),
                 required int athleteId,
                 required String testId,
@@ -3759,6 +4324,9 @@ class $$TestResultsTableTableManager
                 required DateTime testedOn,
                 Value<String> note = const Value.absent(),
               }) => TestResultsCompanion.insert(
+                syncId: syncId,
+                changedAt: changedAt,
+                deleted: deleted,
                 id: id,
                 athleteId: athleteId,
                 testId: testId,
@@ -3832,6 +4400,9 @@ typedef $$TestResultsTableProcessedTableManager =
       PrefetchHooks Function({bool athleteId})
     >;
 typedef $$FmsScreensTableCreateCompanionBuilder = FmsScreensCompanion Function({
+  Value<String> syncId,
+  Value<int> changedAt,
+  Value<bool> deleted,
   Value<int> id,
   required int athleteId,
   required DateTime screenedOn,
@@ -3853,6 +4424,9 @@ typedef $$FmsScreensTableCreateCompanionBuilder = FmsScreensCompanion Function({
   Value<String> notes,
 });
 typedef $$FmsScreensTableUpdateCompanionBuilder = FmsScreensCompanion Function({
+  Value<String> syncId,
+  Value<int> changedAt,
+  Value<bool> deleted,
   Value<int> id,
   Value<int> athleteId,
   Value<DateTime> screenedOn,
@@ -3905,6 +4479,21 @@ class $$FmsScreensTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnFilters<String> get syncId => $composableBuilder(
+    column: $table.syncId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get changedAt => $composableBuilder(
+    column: $table.changedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -4028,6 +4617,21 @@ class $$FmsScreensTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnOrderings<String> get syncId => $composableBuilder(
+    column: $table.syncId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get changedAt => $composableBuilder(
+    column: $table.changedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -4151,6 +4755,15 @@ class $$FmsScreensTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  GeneratedColumn<String> get syncId =>
+      $composableBuilder(column: $table.syncId, builder: (column) => column);
+
+  GeneratedColumn<int> get changedAt =>
+      $composableBuilder(column: $table.changedAt, builder: (column) => column);
+
+  GeneratedColumn<bool> get deleted =>
+      $composableBuilder(column: $table.deleted, builder: (column) => column);
+
   GeneratedColumn<int> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -4283,6 +4896,9 @@ class $$FmsScreensTableTableManager
               $$FmsScreensTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
+                Value<String> syncId = const Value.absent(),
+                Value<int> changedAt = const Value.absent(),
+                Value<bool> deleted = const Value.absent(),
                 Value<int> id = const Value.absent(),
                 Value<int> athleteId = const Value.absent(),
                 Value<DateTime> screenedOn = const Value.absent(),
@@ -4303,6 +4919,9 @@ class $$FmsScreensTableTableManager
                 Value<bool> flexionClearingPain = const Value.absent(),
                 Value<String> notes = const Value.absent(),
               }) => FmsScreensCompanion(
+                syncId: syncId,
+                changedAt: changedAt,
+                deleted: deleted,
                 id: id,
                 athleteId: athleteId,
                 screenedOn: screenedOn,
@@ -4325,6 +4944,9 @@ class $$FmsScreensTableTableManager
               ),
           createCompanionCallback:
               ({
+                Value<String> syncId = const Value.absent(),
+                Value<int> changedAt = const Value.absent(),
+                Value<bool> deleted = const Value.absent(),
                 Value<int> id = const Value.absent(),
                 required int athleteId,
                 required DateTime screenedOn,
@@ -4345,6 +4967,9 @@ class $$FmsScreensTableTableManager
                 Value<bool> flexionClearingPain = const Value.absent(),
                 Value<String> notes = const Value.absent(),
               }) => FmsScreensCompanion.insert(
+                syncId: syncId,
+                changedAt: changedAt,
+                deleted: deleted,
                 id: id,
                 athleteId: athleteId,
                 screenedOn: screenedOn,
