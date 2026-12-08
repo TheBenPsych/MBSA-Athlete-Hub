@@ -41,6 +41,7 @@ class _AthleteFormScreenState extends State<AthleteFormScreen> {
   final Set<String> _positions = {};
   String? _bats;
   String? _throws;
+  String? _sex;
   List<String> _enabledSports = const ['baseball'];
   bool _saving = false;
 
@@ -56,6 +57,7 @@ class _AthleteFormScreenState extends State<AthleteFormScreen> {
       _positions.addAll(a.positions.split(',').where((p) => p.isNotEmpty));
       _bats = a.bats;
       _throws = a.throws;
+      _sex = a.sex;
     }
     WidgetsBinding.instance.addPostFrameCallback((_) => _loadSports());
   }
@@ -104,6 +106,7 @@ class _AthleteFormScreenState extends State<AthleteFormScreen> {
       positions: Value(positions),
       bats: Value(_bats),
       throws: Value(_throws),
+      sex: Value(_sex),
       team: Value(_team.text.trim()),
       school: Value(_school.text.trim()),
       phone: Value(_phone.text.trim()),
@@ -247,6 +250,17 @@ class _AthleteFormScreenState extends State<AthleteFormScreen> {
                         value: _throws,
                         options: const {'R': 'Right', 'L': 'Left'},
                         onChanged: (v) => setState(() => _throws = v),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: Space.md),
+                  _Row(
+                    children: [
+                      _Choice(
+                        label: 'Sex (for the FMS sheet)',
+                        value: _sex,
+                        options: const {'F': 'Female', 'M': 'Male'},
+                        onChanged: (v) => setState(() => _sex = v),
                       ),
                     ],
                   ),

@@ -3,6 +3,20 @@
 All notable changes to MBSA Athlete Hub. The newest version is at the top.
 The release workflow copies the section for each version into the GitHub Release "What's new".
 
+## [0.8.0] - 2026-12-08
+
+### Added
+- **Skill grading:** on an athlete's page, tap **Grade** under Skill grades. Grade hitting, throwing, fielding, pitching, catching and baserunning, each split into parts like bat path or footwork. Softball adds slapping and windmill pitching. Skip areas that don't apply (pitching and catching are off unless the athlete is a P or C).
+- **Scales:** 15 and older use the 20 to 80 scout scale; younger athletes use 1 to 5 (Beginner to Elite). The app picks by age and you can switch.
+- **Development program:** after saving, the app picks the weakest skills and builds a 4-week plan with two drills each (technique first, then game speed). Print or save it as a PDF.
+- **Before and after:** grade again later to see what went up or down, even if the athlete moved from the 1 to 5 scale to 20 to 80.
+- Settings > Export data can save all skill grades as a spreadsheet.
+- **FMS entry follows the paper score sheet:** right then left raw scores, a live final score per test, the clearing tests where they belong (ankle pain and red/yellow/green mobility under the inline lunge, shoulder clearing per side, extension under the push-up, flexion under rotary stability), a comments box per test, plus tibia height and hand length. The FMS PDF starts with the same score sheet in MBSA colors.
+- **Sex** on the athlete profile (optional), shown on the FMS sheet.
+
+### Changed
+- Your database is upgraded automatically: new skill grades table, and empty new fields on FMS screens and athletes. Every saved screen keeps all its scores.
+
 ## [0.7.0] - 2026-12-08
 
 ### Added

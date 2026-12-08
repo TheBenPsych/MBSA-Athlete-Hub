@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MBSA skill grading</title>
+<meta name="claude:search" content="Design Sheet 09 for MBSA Athlete Hub in black, gold and teal: a phone skill-grading page with 20 to 80 number buttons per skill, and an Android tablet results page with a 4-week development program, focus and strength badges, and grade bars with changes. Sample names are made up.">
+<style>
+/* VOICE: shipped product screens, calm and exact.
+   IDEA: grade on the phone, plan on the tablet.
+   PICTURE: phone grading page beside a landscape tablet results page.
+   COLOUR and TYPE: MBSA black, gold for grades, teal for phases, orange focus, green strengths; system UI font.
+   LAYOUT: title, a wrapping row of two devices, captions. */
+:root{color-scheme:dark;--bg:#0B0B0C;--sf:#141416;--sr:#1C1C1F;--bd:#26262B;--ink:#F5F5F4;--mut:#A1A1AA;--acc:#F5B700;--acc2:#2DD4BF;--ok:#4ADE80;--warn:#FB923C;--bad:#F87171;--on:#0B0B0C;--page:#050506}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 "Segoe UI",Roboto,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1400px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0 0 8px;text-wrap:balance}
+.lead{color:var(--mut);margin:0 0 6px;max-width:66ch}.sample{color:var(--mut);font-size:13px;margin:0 0 22px}
+.row{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+figure{margin:0}figcaption{color:var(--mut);font-size:14px;margin-top:10px;max-width:620px}figcaption b{color:var(--ink);display:block}
+.scroll{overflow-x:auto;max-width:100%}
+.phone{width:310px;height:620px;border-radius:34px;border:10px solid #000;background:var(--bg);overflow:hidden;box-shadow:0 30px 60px -30px #000,0 0 0 1px var(--bd);font-size:12.5px;padding:0 10px}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:12px 4px;font-weight:700;font-size:16px}.bar span{color:var(--acc);font-size:13px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:10px;margin-bottom:8px}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--bd);border-radius:999px;overflow:hidden;margin:4px 0}.seg span{text-align:center;padding:5px}.seg .on{background:rgba(245,183,0,.2);color:var(--acc);font-weight:700}
+.mut{color:var(--mut);font-size:11px}
+.ah{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px}
+.sw{width:30px;height:16px;border-radius:99px;background:var(--acc);position:relative}.sw:after{content:"";position:absolute;right:2px;top:2px;width:12px;height:12px;border-radius:50%;background:var(--on)}
+.sk{margin-top:8px}.sk b{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}.chips i{font-style:normal;width:30px;height:30px;border-radius:8px;background:var(--sr);border:1px solid var(--bd);display:grid;place-items:center;font-weight:700;font-size:11px}.chips i.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.pick{color:var(--acc);font-size:11px;font-weight:600}
+.tab{width:800px;height:500px;border-radius:26px;border:12px solid #000;background:var(--bg);overflow:hidden;box-shadow:0 30px 60px -30px #000,0 0 0 1px var(--bd);font-size:12.5px;padding:12px 16px;display:grid;grid-template-columns:1.25fr 1fr;gap:10px;align-content:start}
+.tab h2{grid-column:1/-1;margin:0;font-size:18px;display:flex;justify-content:space-between}
+.stats{grid-column:1/-1;display:flex;gap:10px}.st{background:var(--sr);border-radius:10px;padding:6px 10px;flex:1}
+.n{font-size:24px;font-weight:800;color:var(--acc);font-variant-numeric:tabular-nums;line-height:1.1}.l{color:var(--mut);font-size:10.5px}
+.pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700;margin:2px 2px 0 0}
+.o{background:rgba(251,146,60,.15);color:var(--warn)}.g{background:rgba(74,222,128,.15);color:var(--ok)}
+.ph{color:var(--acc2);font-weight:700;margin-top:8px}
+.dr{margin-top:4px}.dr b{display:block}.dr span{color:var(--mut);font-size:11px}
+.srow{margin:6px 0}.srow .t{display:flex;justify-content:space-between;align-items:baseline}.srow .v{color:var(--acc);font-weight:800;font-size:15px}
+.up{color:var(--ok);font-size:11px;margin-right:6px}.dn{color:var(--bad);font-size:11px;margin-right:6px}
+.track{height:5px;border-radius:99px;background:var(--sr);overflow:hidden;margin-top:2px}.track i{display:block;height:100%;background:var(--acc)}
+</style>
+</head>
+<body>
+<div class="band">
+  <h1>Design Sheet 09: Skill grading and player development</h1>
+  <p class="lead">Grade the skills that matter, get a 4-week plan for the weakest ones, and grade again to see progress.</p>
+  <p class="sample">Names and numbers are made-up samples.</p>
+  <div class="row">
+    <figure><div class="phone">
+      <div class="bar">← Grade Jordan <span>Save</span></div>
+      <div class="card">
+        <div class="mut">Scale</div>
+        <div class="seg"><span>1 to 5</span><span class="on">20 to 80</span></div>
+        <div class="mut">Age 16: the 20 to 80 scout scale is suggested.</div>
+      </div>
+      <div class="card">
+        <div class="ah">Hitting <span style="display:flex;gap:8px;align-items:center"><span class="mut">2 of 6</span><span class="sw"></span></span></div>
+        <div id="skills"></div>
+      </div>
+    </div><figcaption><b>Grading page (phone)</b>One row of number buttons per skill. Areas that don't apply switch off. Younger athletes see 1 to 5 instead.</figcaption></figure>
+
+    <figure><div class="scroll"><div class="tab">
+      <h2>Jordan: skill grades <span style="color:var(--mut)">⎙ ⋮</span></h2>
+      <div class="stats"><div class="st"><div class="n">48</div><div class="l">Overall (16 skills)</div></div><div class="st"><div class="n">+4</div><div class="l">Since Sep 8, 2026</div></div></div>
+      <div class="card"><b>⚑ Development program</b><div class="mut">4 weeks, 3 short sessions a week. Grade again after week 4.</div>
+        <div style="margin-top:6px"><span class="pill o">Bat path 35</span><span class="pill o">Timing 40</span><span class="pill o">Accuracy 40</span><span class="pill o">Glove work 45</span></div>
+        <div><span class="pill g">Arm strength 60</span><span class="pill g">First step 55</span></div>
+        <div class="ph">Weeks 1-2: Build the skill</div>
+        <div class="dr"><b>Two-tee line (Bat path)</b><span>Hit the first ball over the second tee a bat length in front.</span></div>
+        <div class="dr"><b>Call-out toss (Timing)</b><span>Say "now" when the front foot should land; swing only at strikes.</span></div>
+        <div class="ph">Weeks 3-4: Game speed</div>
+        <div class="dr"><b>Inside-pitch tee (Bat path)</b><span>Ten swings to the pull-side gap without casting.</span></div>
+      </div>
+      <div class="card"><b>Hitting</b> <span class="mut">Average 44 (+5)</span><div id="bars"></div></div>
+    </div></div><figcaption><b>Results and program (Android tablet, landscape)</b>Focus in orange, strengths in green, drills by phase in teal. Each grade has a bar and its change. If the last grading was on 1 to 5, it is converted for the comparison only.</figcaption></figure>
+  </div>
+</div>
+<script>
+{
+const vals=[20,25,30,35,40,45,50,55,60,65,70,75,80];
+const sk=[['Stance and load','Balanced; loads back on time.',50,'Average'],['Bat path','Barrel on plane early, hands inside.',35,'Well below average']];
+document.getElementById('skills').innerHTML=sk.map(s=>'<div class="sk"><b>'+s[0]+'</b><span class="mut">'+s[1]+'</span><div class="chips">'+vals.map(v=>'<i'+(v===s[2]?' class="on"':'')+'>'+v+'</i>').join('')+'</div><div class="pick">'+s[3]+'</div></div>').join('');
+const bars=[['Stance and load',50,5],['Bat path',35,5],['Timing',40,0],['Power (separation)',55,10]];
+document.getElementById('bars').innerHTML=bars.map(b=>'<div class="srow"><div class="t"><span>'+b[0]+'</span><span>'+(b[2]>0?'<span class="up">▲ +'+b[2]+'</span>':'<span class="mut" style="margin-right:6px">same</span>')+'<span class="v">'+b[1]+'</span></span></div><div class="track"><i style="width:'+((b[1]-20)/60*100)+'%"></i></div></div>').join('');
+}
+</script>
+</body>
+</html>

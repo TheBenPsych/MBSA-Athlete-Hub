@@ -125,50 +125,94 @@ class FmsResultScreen extends StatelessWidget {
                       onTap: () => showFmsInfo(context, t),
                       child: Padding(
                         padding: const EdgeInsets.symmetric(vertical: 6),
-                        child: Row(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Padding(
-                              padding: EdgeInsets.only(right: Space.sm),
-                              child: Icon(
-                                Icons.info_outline,
-                                size: 18,
-                                color: AppColors.accentAlt,
-                              ),
+                            Row(
+                              children: [
+                                const Padding(
+                                  padding: EdgeInsets.only(right: Space.sm),
+                                  child: Icon(
+                                    Icons.info_outline,
+                                    size: 18,
+                                    color: AppColors.accentAlt,
+                                  ),
+                                ),
+                                Expanded(child: Text(t.label)),
+                                if (t.bilateral)
+                                  Padding(
+                                    padding: const EdgeInsets.only(
+                                      right: Space.md,
+                                    ),
+                                    child: Text(
+                                      'R ${s.sides(t).$2} · L ${s.sides(t).$1}',
+                                      style: TextStyle(
+                                        color: s.isAsymmetric(t)
+                                            ? AppColors.warning
+                                            : AppColors.textSecondary,
+                                      ),
+                                    ),
+                                  ),
+                                if (s.clearingPain(t))
+                                  const Padding(
+                                    padding: EdgeInsets.only(right: Space.sm),
+                                    child: Pill(
+                                      text: 'clearing pain',
+                                      color: AppColors.danger,
+                                    ),
+                                  ),
+                                SizedBox(
+                                  width: 28,
+                                  child: Text(
+                                    '${s.score(t)}',
+                                    textAlign: TextAlign.end,
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.w800,
+                                      fontSize: 18,
+                                      color: _scoreColor(s.score(t)),
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
-                            Expanded(child: Text(t.label)),
-                            if (t.bilateral)
+                            if (screen.comment(t).isNotEmpty)
                               Padding(
-                                padding: const EdgeInsets.only(right: Space.md),
+                                padding: const EdgeInsets.only(
+                                  left: 26,
+                                  top: 2,
+                                ),
                                 child: Text(
-                                  'L ${s.sides(t).$1} · R ${s.sides(t).$2}',
-                                  style: TextStyle(
-                                    color: s.isAsymmetric(t)
-                                        ? AppColors.warning
-                                        : AppColors.textSecondary,
+                                  screen.comment(t),
+                                  style: const TextStyle(
+                                    color: AppColors.textSecondary,
+                                    fontSize: 13,
                                   ),
                                 ),
                               ),
-                            if (s.clearingPain(t))
-                              const Padding(
-                                padding: EdgeInsets.only(right: Space.sm),
-                                child: Pill(
-                                  text: 'clearing pain',
-                                  color: AppColors.danger,
-                                ),
-                              ),
-                            SizedBox(
-                              width: 28,
-                              child: Text(
-                                '${s.score(t)}',
-                                textAlign: TextAlign.end,
-                                style: TextStyle(
-                                  fontWeight: FontWeight.w800,
-                                  fontSize: 18,
-                                  color: _scoreColor(s.score(t)),
-                                ),
-                              ),
-                            ),
                           ],
+                        ),
+                      ),
+                    ),
+                  if (screen.ankleMobilityL != null ||
+                      screen.ankleMobilityR != null ||
+                      screen.tibiaHeight != null ||
+                      screen.handLength != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: Space.sm),
+                      child: Text(
+                        [
+                          if (screen.ankleMobilityR != null ||
+                              screen.ankleMobilityL != null)
+                            'Ankle mobility: R ${screen.ankleMobilityR ?? '-'}, '
+                                'L ${screen.ankleMobilityL ?? '-'}',
+                          if (screen.tibiaHeight != null)
+                            'Tibia ${screen.tibiaHeight} in',
+                          if (screen.handLength != null)
+                            'Hand ${screen.handLength} in',
+                        ].join(' · '),
+                        style: const TextStyle(
+                          color: AppColors.textSecondary,
+                          fontSize: 13,
                         ),
                       ),
                     ),

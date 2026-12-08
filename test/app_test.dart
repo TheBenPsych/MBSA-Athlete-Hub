@@ -1,3 +1,4 @@
+import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -203,6 +204,55 @@ void main() {
     await tester.tap(find.byKey(const Key('note-save')));
     await settle();
     expect(find.text('Stay closed'), findsOneWidget);
+    await finish(tester);
+  });
+
+  testWidgets('grade skills and see the development program', (tester) async {
+    tester.view.physicalSize = const Size(1280, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    Future<void> settle() async {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    await tester.runAsync(
+      () => db.addAthlete(
+        AthletesCompanion.insert(
+          firstName: 'Ava',
+          lastName: 'Lopez',
+          birthDate: Value(DateTime(2008, 1, 1)),
+        ),
+      ),
+    );
+    await tester.pumpWidget(MbsaAthleteHubApp(db: db));
+    await settle();
+    await tester.tap(find.text('Ava Lopez'));
+    await settle();
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('grade-skills')),
+      300,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.tap(find.byKey(const Key('grade-skills')));
+    await settle();
+    // 18 years old: the 20 to 80 scale is picked.
+    expect(
+      find.textContaining('20 to 80 scout scale is suggested'),
+      findsOneWidget,
+    );
+    await tester.tap(find.byKey(const Key('grade-hit_bat_path-35')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('grade-hit_timing-60')));
+    await tester.pump();
+    await tester.tap(find.text('Save'));
+    await settle();
+    expect(find.text('Development program'), findsOneWidget);
+    expect(find.text('Bat path 35'), findsOneWidget);
+    expect(find.textContaining('Two-tee line'), findsOneWidget);
     await finish(tester);
   });
 

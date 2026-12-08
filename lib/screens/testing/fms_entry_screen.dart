@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/app_scope.dart';
@@ -11,7 +12,9 @@ import '../../widgets/common.dart';
 import 'fms_guide_screen.dart';
 import 'fms_result_screen.dart';
 
-/// Enter a movement screen for one athlete.
+/// Enter a movement screen for one athlete, laid out like the paper score
+/// sheet: each test with its raw score per side, final score, the clearing
+/// tests that belong to it, and a comments box.
 class FmsEntryScreen extends StatefulWidget {
   const FmsEntryScreen({super.key, required this.athlete});
 
@@ -21,6 +24,9 @@ class FmsEntryScreen extends StatefulWidget {
   State<FmsEntryScreen> createState() => _FmsEntryScreenState();
 }
 
+/// Sides in score-sheet order: right first.
+const _sides = [(1, 'R'), (0, 'L')];
+
 class _FmsEntryScreenState extends State<FmsEntryScreen> {
   DateTime _date = dateOnly(DateTime.now());
 
@@ -28,15 +34,27 @@ class _FmsEntryScreenState extends State<FmsEntryScreen> {
   final Map<FmsTest, List<int?>> _scores = {
     for (final t in FmsTest.values) t: [null, null],
   };
-  bool _shoulderPain = false;
+
+  /// Clearing tests; [left, right] where there are two sides.
+  final List<bool> _shoulderPain = [false, false];
+  final List<bool> _anklePain = [false, false];
+  final List<String?> _ankleMobility = [null, null];
   bool _extensionPain = false;
   bool _flexionPain = false;
+
+  final Map<FmsTest, TextEditingController> _comments = {
+    for (final t in FmsTest.values) t: TextEditingController(),
+  };
+  final _tibia = TextEditingController();
+  final _hand = TextEditingController();
   final _notes = TextEditingController();
   bool _saving = false;
 
   @override
   void dispose() {
-    _notes.dispose();
+    for (final c in [..._comments.values, _tibia, _hand, _notes]) {
+      c.dispose();
+    }
     super.dispose();
   }
 
@@ -60,10 +78,23 @@ class _FmsEntryScreenState extends State<FmsEntryScreen> {
       trunkStabilityPushUp: l(FmsTest.trunkStabilityPushUp),
       rotaryStabilityL: l(FmsTest.rotaryStability),
       rotaryStabilityR: r(FmsTest.rotaryStability),
-      shoulderClearingPain: _shoulderPain,
+      shoulderClearingPain: _shoulderPain[0] || _shoulderPain[1],
       extensionClearingPain: _extensionPain,
       flexionClearingPain: _flexionPain,
+      ankleClearingPainL: _anklePain[0],
+      ankleClearingPainR: _anklePain[1],
+      ankleMobilityL: _ankleMobility[0],
+      ankleMobilityR: _ankleMobility[1],
     );
+  }
+
+  /// Final score shown on the card, or null until the raw scores are in.
+  int? _final(FmsTest t, FmsScores s) {
+    final sc = _scores[t]!;
+    if (sc[0] == null || (t.bilateral && sc[1] == null)) {
+      return s.clearingPain(t) ? 0 : null;
+    }
+    return s.score(t);
   }
 
   Future<void> _save() async {
@@ -82,6 +113,13 @@ class _FmsEntryScreenState extends State<FmsEntryScreen> {
         screenedOn: _date,
         s: scores,
         notes: _notes.text.trim(),
+        shoulderClearingPainL: _shoulderPain[0],
+        shoulderClearingPainR: _shoulderPain[1],
+        tibiaHeight: parseNumber(_tibia.text),
+        handLength: parseNumber(_hand.text),
+        comments: {
+          for (final e in _comments.entries) e.key: e.value.text.trim(),
+        },
       ),
     );
     final saved = await db.getFmsScreen(id);
@@ -112,12 +150,184 @@ class _FmsEntryScreenState extends State<FmsEntryScreen> {
     );
   }
 
+  Widget _sideLabel(String name) => SizedBox(
+    width: 28,
+    child: Text(
+      name,
+      style: const TextStyle(
+        color: AppColors.textSecondary,
+        fontWeight: FontWeight.w700,
+      ),
+    ),
+  );
+
+  /// A pain +/- switch for one side (or one switch when [side] is null).
+  Widget _painSwitch({
+    required String keyName,
+    required String label,
+    required bool value,
+    required ValueChanged<bool> onChanged,
+  }) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        _sideLabel(label),
+        Switch(
+          key: ValueKey(keyName),
+          value: value,
+          activeThumbColor: AppColors.danger,
+          onChanged: onChanged,
+        ),
+        SizedBox(
+          width: 52,
+          child: Text(
+            value ? 'Pain +' : 'No pain',
+            style: TextStyle(
+              fontSize: 12,
+              color: value ? AppColors.danger : AppColors.textSecondary,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _clearing(String title, String subtitle, List<Widget> controls) {
+    return Container(
+      margin: const EdgeInsets.only(top: Space.md),
+      padding: const EdgeInsets.only(top: Space.sm),
+      decoration: const BoxDecoration(
+        border: Border(
+          top: BorderSide(color: AppColors.border, style: BorderStyle.solid),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: const TextStyle(
+              color: AppColors.accentAlt,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          Text(
+            subtitle,
+            style: const TextStyle(
+              color: AppColors.textSecondary,
+              fontSize: 12,
+            ),
+          ),
+          const SizedBox(height: Space.xs),
+          Wrap(spacing: Space.lg, runSpacing: Space.xs, children: controls),
+        ],
+      ),
+    );
+  }
+
+  List<Widget> _clearingsFor(FmsTest t) {
+    switch (t) {
+      case FmsTest.inlineLunge:
+        return [
+          _clearing(
+            'Ankle clearing: pain',
+            'Pain is a referral flag; it does not change the lunge score.',
+            [
+              for (final (side, name) in _sides)
+                _painSwitch(
+                  keyName: 'ankle-pain-$side',
+                  label: name,
+                  value: _anklePain[side],
+                  onChanged: (v) => setState(() => _anklePain[side] = v),
+                ),
+            ],
+          ),
+          _clearing(
+            'Ankle clearing: mobility',
+            'Red = limited, yellow = borderline, green = clear.',
+            [
+              for (final (side, name) in _sides)
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    _sideLabel(name),
+                    SegmentedButton<String>(
+                      key: ValueKey('ankle-mobility-$side'),
+                      emptySelectionAllowed: true,
+                      showSelectedIcon: false,
+                      segments: const [
+                        ButtonSegment(value: 'red', label: Text('R')),
+                        ButtonSegment(value: 'yellow', label: Text('Y')),
+                        ButtonSegment(value: 'green', label: Text('G')),
+                      ],
+                      selected: {?_ankleMobility[side]},
+                      style: ButtonStyle(
+                        backgroundColor: WidgetStateProperty.resolveWith(
+                          (states) => states.contains(WidgetState.selected)
+                              ? _rygColor(_ankleMobility[side])
+                                    .withValues(alpha: 0.25)
+                              : null,
+                        ),
+                      ),
+                      onSelectionChanged: (s) => setState(
+                        () => _ankleMobility[side] = s.isEmpty ? null : s.first,
+                      ),
+                    ),
+                  ],
+                ),
+            ],
+          ),
+        ];
+      case FmsTest.shoulderMobility:
+        return [
+          _clearing(
+            'Shoulder clearing',
+            'Pain on either side scores shoulder mobility 0.',
+            [
+              for (final (side, name) in _sides)
+                _painSwitch(
+                  keyName: 'shoulder-pain-$side',
+                  label: name,
+                  value: _shoulderPain[side],
+                  onChanged: (v) => setState(() => _shoulderPain[side] = v),
+                ),
+            ],
+          ),
+        ];
+      case FmsTest.trunkStabilityPushUp:
+        return [
+          _clearing('Extension clearing', 'Pain scores the push-up 0.', [
+            _painSwitch(
+              keyName: 'extension-pain',
+              label: '',
+              value: _extensionPain,
+              onChanged: (v) => setState(() => _extensionPain = v),
+            ),
+          ]),
+        ];
+      case FmsTest.rotaryStability:
+        return [
+          _clearing('Flexion clearing', 'Pain scores rotary stability 0.', [
+            _painSwitch(
+              keyName: 'flexion-pain',
+              label: '',
+              value: _flexionPain,
+              onChanged: (v) => setState(() => _flexionPain = v),
+            ),
+          ]),
+        ];
+      default:
+        return const [];
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    final total = _build().total;
+    final s = _build();
+    final a = widget.athlete;
     return Scaffold(
-      appBar: AppBar(title: Text('FMS · ${widget.athlete.fullName}')),
+      appBar: AppBar(title: Text('FMS · ${a.fullName}')),
       bottomNavigationBar: SafeArea(
         child: Container(
           padding: const EdgeInsets.fromLTRB(
@@ -133,14 +343,16 @@ class _FmsEntryScreenState extends State<FmsEntryScreen> {
           child: Row(
             children: [
               Text(
-                '$total',
+                '${s.total}',
                 style: kStatNumberStyle,
                 key: const ValueKey('fms-total'),
               ),
               const SizedBox(width: Space.sm),
               Expanded(
                 child: Text(
-                  _complete ? 'out of 21' : 'out of 21 · not finished',
+                  _complete
+                      ? 'Total screen score, out of 21'
+                      : 'Total, out of 21 · not finished',
                   style: const TextStyle(color: AppColors.textSecondary),
                 ),
               ),
@@ -156,23 +368,103 @@ class _FmsEntryScreenState extends State<FmsEntryScreen> {
         child: ListView(
           padding: const EdgeInsets.all(Space.lg),
           children: [
-            InkWell(
-              onTap: () async {
-                final d = await pickDay(context, _date);
-                if (d != null) setState(() => _date = d);
-              },
-              child: InputDecorator(
-                decoration: const InputDecoration(
-                  labelText: 'Screen date',
-                  suffixIcon: Icon(Icons.calendar_today_outlined),
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(Space.md),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(a.fullName, style: text.titleMedium),
+                    const SizedBox(height: Space.xs),
+                    Wrap(
+                      spacing: Space.md,
+                      runSpacing: Space.xs,
+                      children: [
+                        Text(
+                          'DOB: ${a.birthDate == null ? 'not set' : formatDate(a.birthDate!)}',
+                          style: const TextStyle(
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
+                        Text(
+                          'Age: ${a.age ?? '-'}',
+                          style: const TextStyle(
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
+                        Text(
+                          'Sex: ${sexLabel(a.sex)}',
+                          style: const TextStyle(
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: Space.md),
+                    InkWell(
+                      onTap: () async {
+                        final d = await pickDay(context, _date);
+                        if (d != null) setState(() => _date = d);
+                      },
+                      child: InputDecorator(
+                        decoration: const InputDecoration(
+                          labelText: 'Screen date',
+                          suffixIcon: Icon(Icons.calendar_today_outlined),
+                        ),
+                        child: Text(formatDate(_date)),
+                      ),
+                    ),
+                    const SizedBox(height: Space.md),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: TextField(
+                            key: const ValueKey('tibia-height'),
+                            controller: _tibia,
+                            keyboardType: const TextInputType.numberWithOptions(
+                              decimal: true,
+                            ),
+                            inputFormatters: [
+                              FilteringTextInputFormatter.allow(
+                                RegExp(r'[0-9.,]'),
+                              ),
+                            ],
+                            decoration: const InputDecoration(
+                              labelText: 'Tibia height (optional)',
+                              suffixText: 'in',
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: Space.md),
+                        Expanded(
+                          child: TextField(
+                            key: const ValueKey('hand-length'),
+                            controller: _hand,
+                            keyboardType: const TextInputType.numberWithOptions(
+                              decimal: true,
+                            ),
+                            inputFormatters: [
+                              FilteringTextInputFormatter.allow(
+                                RegExp(r'[0-9.,]'),
+                              ),
+                            ],
+                            decoration: const InputDecoration(
+                              labelText: 'Hand length (optional)',
+                              suffixText: 'in',
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
-                child: Text(formatDate(_date)),
               ),
             ),
             const SizedBox(height: Space.md),
             const Text(
-              '3 = perfect, 2 = with compensation, 1 = cannot do it, '
-              '0 = pain. Score left and right separately where shown.',
+              'Raw score: 3 = perfect, 2 = with compensation, 1 = cannot do '
+              'it, 0 = pain. The final score is the lower side, or 0 if its '
+              'clearing test is painful.',
               style: TextStyle(color: AppColors.textSecondary),
             ),
             Align(
@@ -187,7 +479,7 @@ class _FmsEntryScreenState extends State<FmsEntryScreen> {
                 label: const Text('How the screen works'),
               ),
             ),
-            const SizedBox(height: Space.md),
+            const SizedBox(height: Space.sm),
             for (final t in FmsTest.values)
               Padding(
                 padding: const EdgeInsets.only(bottom: Space.sm),
@@ -211,30 +503,28 @@ class _FmsEntryScreenState extends State<FmsEntryScreen> {
                               ),
                               onPressed: () => showFmsInfo(context, t),
                             ),
+                            _FinalScore(value: _final(t, s)),
                           ],
                         ),
                         const SizedBox(height: Space.xs),
+                        const Text(
+                          'Raw score',
+                          style: TextStyle(
+                            color: AppColors.textSecondary,
+                            fontSize: 12,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
                         if (t.bilateral)
                           Wrap(
                             spacing: Space.lg,
                             runSpacing: Space.sm,
                             children: [
-                              for (final (side, name) in const [
-                                (0, 'Left'),
-                                (1, 'Right'),
-                              ])
+                              for (final (side, name) in _sides)
                                 Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    SizedBox(
-                                      width: 44,
-                                      child: Text(
-                                        name,
-                                        style: const TextStyle(
-                                          color: AppColors.textSecondary,
-                                        ),
-                                      ),
-                                    ),
+                                    _sideLabel(name),
                                     _scoreButtons(t, side),
                                   ],
                                 ),
@@ -242,54 +532,85 @@ class _FmsEntryScreenState extends State<FmsEntryScreen> {
                           )
                         else
                           _scoreButtons(t, 0),
+                        ..._clearingsFor(t),
+                        const SizedBox(height: Space.md),
+                        TextField(
+                          key: ValueKey('comment-${t.name}'),
+                          controller: _comments[t],
+                          minLines: 1,
+                          maxLines: 3,
+                          textCapitalization: TextCapitalization.sentences,
+                          decoration: const InputDecoration(
+                            labelText: 'Comments',
+                            isDense: true,
+                          ),
+                        ),
                       ],
                     ),
                   ),
                 ),
               ),
             const SizedBox(height: Space.sm),
-            SectionCard(
-              icon: Icons.healing_outlined,
-              title: 'Clearing tests',
-              subtitle:
-                  'Turn on if the test caused pain. Pain scores the '
-                  'matching test 0.',
-              child: Column(
-                children: [
-                  SwitchListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: const Text('Shoulder clearing (impingement)'),
-                    subtitle: const Text('Affects shoulder mobility'),
-                    value: _shoulderPain,
-                    onChanged: (v) => setState(() => _shoulderPain = v),
-                  ),
-                  SwitchListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: const Text('Spinal extension clearing'),
-                    subtitle: const Text('Affects trunk stability push-up'),
-                    value: _extensionPain,
-                    onChanged: (v) => setState(() => _extensionPain = v),
-                  ),
-                  SwitchListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: const Text('Spinal flexion clearing'),
-                    subtitle: const Text('Affects rotary stability'),
-                    value: _flexionPain,
-                    onChanged: (v) => setState(() => _flexionPain = v),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: Space.md),
             TextField(
               controller: _notes,
-              decoration: const InputDecoration(labelText: 'Notes (optional)'),
+              decoration: const InputDecoration(
+                labelText: 'Overall notes (optional)',
+              ),
               minLines: 2,
               maxLines: 5,
             ),
             const SizedBox(height: Space.xl),
           ],
         ),
+      ),
+    );
+  }
+}
+
+Color _rygColor(String? c) => switch (c) {
+  'red' => AppColors.danger,
+  'yellow' => AppColors.accent,
+  'green' => AppColors.success,
+  _ => AppColors.textSecondary,
+};
+
+/// The test's final score in a gold box, like the score sheet's column.
+class _FinalScore extends StatelessWidget {
+  const _FinalScore({required this.value});
+
+  final int? value;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 64,
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      decoration: BoxDecoration(
+        color: AppColors.surfaceRaised,
+        borderRadius: BorderRadius.circular(Radii.sm),
+        border: Border.all(
+          color: value == null ? AppColors.border : AppColors.accent,
+        ),
+      ),
+      child: Column(
+        children: [
+          Text(
+            value?.toString() ?? '-',
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.w800,
+              color: value == 0
+                  ? AppColors.danger
+                  : (value == null
+                        ? AppColors.textSecondary
+                        : AppColors.accent),
+            ),
+          ),
+          const Text(
+            'Final',
+            style: TextStyle(fontSize: 10, color: AppColors.textSecondary),
+          ),
+        ],
       ),
     );
   }

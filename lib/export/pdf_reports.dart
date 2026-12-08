@@ -8,6 +8,9 @@ import '../data/athlete_ext.dart';
 import '../data/database.dart';
 import '../fms/fms.dart';
 import '../fms/fms_program.dart';
+import '../skills/grading.dart';
+import '../skills/sessions.dart';
+import '../skills/skill_library.dart';
 import '../util/format.dart';
 
 // Print colors: white paper, black ink, small gold and teal accents.
@@ -238,6 +241,178 @@ pw.Widget _fmsScoreTable(FmsScores s) => _table(
   right: {1, 2, 3},
 );
 
+String _ryg(String? c) => switch (c) {
+  'red' => 'Red',
+  'yellow' => 'Yellow',
+  'green' => 'Green',
+  _ => '',
+};
+
+String _pain(bool? p) => p == null ? '' : (p ? '+ (pain)' : '-');
+
+/// The screen laid out like the paper score sheet (MBSA styling).
+pw.Widget fmsScoreSheet(Athlete a, FmsScreen screen) {
+  final s = screen.toScores();
+  final head = pw.TextStyle(
+    fontSize: 9,
+    fontWeight: pw.FontWeight.bold,
+    color: PdfColors.white,
+  );
+  final clearStyle = pw.TextStyle(fontSize: 9, color: _teal);
+  pw.Widget cell(String t, {pw.TextStyle? style, bool right = false}) =>
+      pw.Padding(
+        padding: const pw.EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+        child: pw.Text(
+          t,
+          style: style ?? _cellStyle,
+          textAlign: right ? pw.TextAlign.right : pw.TextAlign.left,
+        ),
+      );
+  final rows = <pw.TableRow>[
+    pw.TableRow(
+      decoration: pw.BoxDecoration(color: _band),
+      children: [
+        cell('Screen', style: head),
+        cell('Side', style: head),
+        cell('Raw score', style: head),
+        cell('Final score', style: head),
+        cell('Comments', style: head),
+      ],
+    ),
+  ];
+  void test(FmsTest t) {
+    final (l, r) = s.sides(t);
+    final sides = t.bilateral ? [('R', r), ('L', l)] : [('', l)];
+    for (final (i, (side, raw)) in sides.indexed) {
+      rows.add(
+        pw.TableRow(
+          children: [
+            cell(i == 0 ? t.label : ''),
+            cell(side),
+            cell('$raw', right: true),
+            cell(i == 0 ? '${s.score(t)}' : '', right: true),
+            cell(i == 0 ? screen.comment(t) : ''),
+          ],
+        ),
+      );
+    }
+  }
+
+  void clearing(String name, List<(String, String)> sides) {
+    for (final (i, (side, value)) in sides.indexed) {
+      rows.add(
+        pw.TableRow(
+          children: [
+            cell(i == 0 ? name : '', style: clearStyle),
+            cell(side, style: clearStyle),
+            cell(value, style: clearStyle),
+            cell(''),
+            cell(''),
+          ],
+        ),
+      );
+    }
+  }
+
+  test(FmsTest.deepSquat);
+  test(FmsTest.hurdleStep);
+  test(FmsTest.inlineLunge);
+  clearing('  Ankle clearing: pain +/-', [
+    ('R', _pain(screen.ankleClearingPainR)),
+    ('L', _pain(screen.ankleClearingPainL)),
+  ]);
+  clearing('  Ankle clearing: mobility R-Y-G', [
+    ('R', _ryg(screen.ankleMobilityR)),
+    ('L', _ryg(screen.ankleMobilityL)),
+  ]);
+  test(FmsTest.shoulderMobility);
+  final perSide = screen.shoulderClearingPainL != null;
+  clearing(
+    '  Shoulder clearing +/-',
+    perSide
+        ? [
+            ('R', _pain(screen.shoulderClearingPainR)),
+            ('L', _pain(screen.shoulderClearingPainL)),
+          ]
+        : [('', _pain(screen.shoulderClearingPain))],
+  );
+  test(FmsTest.activeStraightLegRaise);
+  test(FmsTest.trunkStabilityPushUp);
+  clearing('  Extension clearing +/-', [
+    ('', _pain(screen.extensionClearingPain)),
+  ]);
+  test(FmsTest.rotaryStability);
+  clearing('  Flexion clearing +/-', [('', _pain(screen.flexionClearingPain))]);
+  rows.add(
+    pw.TableRow(
+      decoration: pw.BoxDecoration(color: _band),
+      children: [
+        cell('Total screen score', style: head),
+        cell('', style: head),
+        cell('', style: head),
+        cell(
+          '${s.total} / 21',
+          style: head.copyWith(color: PdfColor.fromHex('#F5B700')),
+          right: true,
+        ),
+        cell('', style: head),
+      ],
+    ),
+  );
+
+  String num(double? v) => v == null
+      ? '-'
+      : '${v == v.roundToDouble() ? v.toStringAsFixed(0) : v.toStringAsFixed(1)} in';
+  return pw.Column(
+    crossAxisAlignment: pw.CrossAxisAlignment.start,
+    children: [
+      pw.Wrap(
+        spacing: 18,
+        runSpacing: 4,
+        children: [
+          for (final (k, v) in [
+            ('Name', a.fullName),
+            ('Date', formatDate(screen.screenedOn)),
+            ('DOB', a.birthDate == null ? '-' : formatDate(a.birthDate!)),
+            (
+              'Age',
+              a.birthDate == null
+                  ? '-'
+                  : '${ageOn(a.birthDate!, screen.screenedOn)}',
+            ),
+            ('Sex', a.sex == null ? '-' : sexLabel(a.sex)),
+            ('Tibia height', num(screen.tibiaHeight)),
+            ('Hand length', num(screen.handLength)),
+          ])
+            pw.RichText(
+              text: pw.TextSpan(
+                children: [
+                  pw.TextSpan(
+                    text: '$k: ',
+                    style: pw.TextStyle(fontSize: 9.5, color: _muted),
+                  ),
+                  pw.TextSpan(text: v, style: _cellStyle),
+                ],
+              ),
+            ),
+        ],
+      ),
+      pw.SizedBox(height: 8),
+      pw.Table(
+        border: pw.TableBorder.all(color: _line, width: 0.6),
+        columnWidths: const {
+          0: pw.FlexColumnWidth(3.2),
+          1: pw.FixedColumnWidth(30),
+          2: pw.FixedColumnWidth(60),
+          3: pw.FixedColumnWidth(60),
+          4: pw.FlexColumnWidth(3),
+        },
+        children: rows,
+      ),
+    ],
+  );
+}
+
 /// The 4-week corrective program from one FMS screen.
 Future<Uint8List> fmsProgramPdf(Athlete a, FmsScreen screen) async {
   final s = screen.toScores();
@@ -254,6 +429,14 @@ Future<Uint8List> fmsProgramPdf(Athlete a, FmsScreen screen) async {
           'From FMS screen on ${formatDate(screen.screenedOn)}  |  total ${s.total}/21',
         ),
         pw.SizedBox(height: 10),
+        _section('Score sheet'),
+        fmsScoreSheet(a, screen),
+        if (screen.notes.isNotEmpty)
+          pw.Padding(
+            padding: const pw.EdgeInsets.only(top: 6),
+            child: pw.Text('Notes: ${screen.notes}', style: _cellStyle),
+          ),
+        _section('Program'),
         pw.Text(
           program.summary,
           style: pw.TextStyle(fontSize: 11, color: _ink),
@@ -303,6 +486,108 @@ Future<Uint8List> fmsProgramPdf(Athlete a, FmsScreen screen) async {
           'medical professional.',
           style: pw.TextStyle(fontSize: 8.5, color: _muted),
         ),
+      ],
+    ),
+  );
+  return doc.save();
+}
+
+/// Skill grades and the 4-week development program from one grading.
+Future<Uint8List> skillProgramPdf(
+  Athlete a,
+  SkillGrading now,
+  SkillGrading? before,
+  SkillProgram program,
+) async {
+  final scale = now.scale;
+  final doc = pw.Document(
+    title: '${a.fullName} development program',
+    author: 'MBSA',
+  );
+  String change(String skillId) {
+    if (before == null) return '';
+    final d = skillChange(now.values, before.values, skillId);
+    if (d == null) return '';
+    final v = scale == GradeScale.scout
+        ? d.round().toString()
+        : (d / 15).toStringAsFixed(1);
+    return d > 0 ? '+$v' : v;
+  }
+
+  doc.addPage(
+    pw.MultiPage(
+      pageFormat: PdfPageFormat.letter,
+      margin: const pw.EdgeInsets.all(36),
+      footer: _footer,
+      build: (ctx) => [
+        _header(
+          '${a.fullName}: development program',
+          'Skill grading on ${formatDate(now.gradedOn)}  |  ${scale.label}',
+        ),
+        pw.SizedBox(height: 10),
+        pw.Text(
+          'Overall ${showOnScale(scale, now.average)}'
+          '${before == null ? '' : '  (last grading ${formatDate(before.gradedOn)}: ${showOnScale(scale, before.average)})'}',
+          style: pw.TextStyle(fontSize: 11, color: _ink),
+        ),
+        if (!program.isEmpty) ...[
+          _section('Focus for the next 4 weeks'),
+          for (final g in program.focus)
+            pw.Bullet(
+              text:
+                  '${skillById(g.skillId)!.name}: ${g.value} '
+                  '(${gradeLabel(g.scale, g.value)})',
+              style: _cellStyle,
+            ),
+          if (program.strengths.isNotEmpty)
+            pw.Padding(
+              padding: const pw.EdgeInsets.only(top: 4),
+              child: pw.Text(
+                'Strengths to keep: ${program.strengths.map((g) => skillById(g.skillId)!.name).join(', ')}',
+                style: pw.TextStyle(fontSize: 9.5, color: _muted),
+              ),
+            ),
+          for (final (weeks, phase) in const [
+            ('Weeks 1-2', 'Build the skill'),
+            ('Weeks 3-4', 'Game speed'),
+          ]) ...[
+            _section('$weeks: $phase (3 short sessions a week)'),
+            _table(
+              ['Drill', 'Skill', 'How', 'Done'],
+              [
+                for (final d in program.drills.where((d) => d.weeks == weeks))
+                  [d.drill.name, d.skill.name, d.drill.how, '[  ] [  ] [  ]'],
+              ],
+            ),
+          ],
+          pw.Padding(
+            padding: const pw.EdgeInsets.only(top: 6),
+            child: pw.Text(
+              'Grade again after week 4 to see the change.',
+              style: pw.TextStyle(fontSize: 9.5, color: _muted),
+            ),
+          ),
+        ],
+        _section('All grades'),
+        _table(
+          ['Area', 'Skill', 'Grade', 'Meaning', if (before != null) 'Change'],
+          [
+            for (final g in now.values)
+              if (skillById(g.skillId) != null)
+                [
+                  areaOfSkill(g.skillId)!.name,
+                  skillById(g.skillId)!.name,
+                  '${g.value}',
+                  gradeLabel(g.scale, g.value),
+                  if (before != null) change(g.skillId),
+                ],
+          ],
+          right: {2, if (before != null) 4},
+        ),
+        if (now.note.isNotEmpty) ...[
+          _section('Note'),
+          pw.Text(now.note, style: _cellStyle),
+        ],
       ],
     ),
   );

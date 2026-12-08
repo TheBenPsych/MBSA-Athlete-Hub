@@ -105,6 +105,8 @@ Future<void> exportCsv(
       csv = resultsCsv(athletes, await db.allResults());
     case 'injuries':
       csv = injuriesCsv(athletes, await db.allInjuries());
+    case 'skills':
+      csv = skillGradesCsv(athletes, await db.allSkillGrades());
     case 'notes':
       csv = notesCsv(athletes, await db.allCoachNotes());
     default:

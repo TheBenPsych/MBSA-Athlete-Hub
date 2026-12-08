@@ -49,6 +49,10 @@ class FmsScores {
     this.shoulderClearingPain = false,
     this.extensionClearingPain = false,
     this.flexionClearingPain = false,
+    this.ankleClearingPainL = false,
+    this.ankleClearingPainR = false,
+    this.ankleMobilityL,
+    this.ankleMobilityR,
   });
 
   final int deepSquat;
@@ -72,6 +76,15 @@ class FmsScores {
 
   /// Pain on the spinal flexion clearing test: rotary stability scores 0.
   final bool flexionClearingPain;
+
+  /// Pain on the ankle clearing test (score sheet, under inline lunge).
+  /// It does not change a score; it is a referral flag.
+  final bool ankleClearingPainL;
+  final bool ankleClearingPainR;
+
+  /// Ankle clearing mobility: 'red', 'yellow' or 'green' (null = not done).
+  final String? ankleMobilityL;
+  final String? ankleMobilityR;
 
   /// Left and right raw scores for [t]. One-sided tests return the same
   /// number twice.
@@ -152,6 +165,41 @@ List<FmsFlag> fmsFlags(FmsScores s) {
         '${t.label}: left $l, right $r. Work the weaker side first.',
       ),
     );
+  }
+  for (final (side, pain) in [
+    ('left', s.ankleClearingPainL),
+    ('right', s.ankleClearingPainR),
+  ]) {
+    if (pain) {
+      flags.add(
+        FmsFlag(
+          FlagLevel.stop,
+          'Pain on the $side ankle clearing test. Refer to a medical '
+          'professional before loading lunges, squats or jumps.',
+        ),
+      );
+    }
+  }
+  for (final (side, color) in [
+    ('Left', s.ankleMobilityL),
+    ('Right', s.ankleMobilityR),
+  ]) {
+    if (color == 'red') {
+      flags.add(
+        FmsFlag(
+          FlagLevel.caution,
+          '$side ankle mobility is red (limited). Add ankle mobility work '
+          'before deep squats and lunges.',
+        ),
+      );
+    } else if (color == 'yellow') {
+      flags.add(
+        FmsFlag(
+          FlagLevel.info,
+          '$side ankle mobility is yellow (borderline). Keep an eye on it.',
+        ),
+      );
+    }
   }
   if (s.total <= kFmsLowTotal) {
     flags.add(

@@ -120,6 +120,7 @@ class SyncService extends ChangeNotifier {
             db.fmsScreens,
             db.injuries,
             db.coachNotes,
+            db.skillGrades,
           ]),
         )
         .listen((_) {
@@ -148,7 +149,8 @@ class SyncService extends ChangeNotifier {
           'SELECT MAX(changed_at) FROM test_results UNION ALL '
           'SELECT MAX(changed_at) FROM fms_screens UNION ALL '
           'SELECT MAX(changed_at) FROM injuries UNION ALL '
-          'SELECT MAX(changed_at) FROM coach_notes)',
+          'SELECT MAX(changed_at) FROM coach_notes UNION ALL '
+          'SELECT MAX(changed_at) FROM skill_grades)',
         )
         .getSingle();
     return row.read<int?>('m') ?? 0;

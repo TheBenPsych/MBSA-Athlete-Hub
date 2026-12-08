@@ -67,6 +67,9 @@ class Athletes extends Table with SyncColumns {
   TextColumn get guardianPhone => text().withDefault(const Constant(''))();
   TextColumn get guardianEmail => text().withDefault(const Constant(''))();
   TextColumn get notes => text().withDefault(const Constant(''))();
+
+  /// 'M', 'F' or null (not set). Added in database version 5.
+  TextColumn get sex => text().nullable()();
   BoolColumn get archived => boolean().withDefault(const Constant(false))();
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
 }
@@ -111,6 +114,37 @@ class FmsScreens extends Table with SyncColumns {
   BoolColumn get flexionClearingPain =>
       boolean().withDefault(const Constant(false))();
   TextColumn get notes => text().withDefault(const Constant(''))();
+
+  // Added in database version 5 to match the FMS score sheet (Ben OK'd
+  // 2026-12-08). All empty on screens saved before that.
+
+  /// Inches, measured for the hurdle step and inline lunge set-up.
+  RealColumn get tibiaHeight => real().nullable()();
+
+  /// Inches, used for the shoulder mobility score.
+  RealColumn get handLength => real().nullable()();
+
+  /// Shoulder clearing pain per side. [shoulderClearingPain] stays true if
+  /// either side was painful, so older app versions still score it right.
+  BoolColumn get shoulderClearingPainL => boolean().nullable()();
+  BoolColumn get shoulderClearingPainR => boolean().nullable()();
+  BoolColumn get ankleClearingPainL => boolean().nullable()();
+  BoolColumn get ankleClearingPainR => boolean().nullable()();
+
+  /// 'red', 'yellow' or 'green'.
+  TextColumn get ankleMobilityL => text().nullable()();
+  TextColumn get ankleMobilityR => text().nullable()();
+
+  /// Comments per test, as on the score sheet.
+  TextColumn get commentDeepSquat => text().withDefault(const Constant(''))();
+  TextColumn get commentHurdleStep => text().withDefault(const Constant(''))();
+  TextColumn get commentInlineLunge => text().withDefault(const Constant(''))();
+  TextColumn get commentShoulderMobility =>
+      text().withDefault(const Constant(''))();
+  TextColumn get commentAslr => text().withDefault(const Constant(''))();
+  TextColumn get commentPushUp => text().withDefault(const Constant(''))();
+  TextColumn get commentRotaryStability =>
+      text().withDefault(const Constant(''))();
 }
 
 /// An injury or soreness that may limit training.
@@ -147,6 +181,28 @@ class CoachNotes extends Table with SyncColumns {
   TextColumn get body => text()();
 }
 
+/// One skill grade from a grading session (see lib/skills/).
+/// All grades given at the same time share a [sessionId].
+@TableIndex(name: 'skill_grades_sync_id', columns: {#syncId}, unique: true)
+@TableIndex(name: 'skill_grades_session', columns: {#sessionId})
+class SkillGrades extends Table with SyncColumns {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get athleteId =>
+      integer().references(Athletes, #id, onDelete: KeyAction.cascade)();
+  DateTimeColumn get gradedOn => dateTime()();
+
+  /// Same for every grade of one grading session, on every device.
+  TextColumn get sessionId => text()();
+
+  /// Id from lib/skills/skill_library.dart.
+  TextColumn get skillId => text()();
+
+  /// "20-80" or "1-5". A grade keeps the scale it was given on.
+  TextColumn get scale => text()();
+  IntColumn get value => integer()();
+  TextColumn get note => text().withDefault(const Constant(''))();
+}
+
 /// The app's local SQLite database. All data stays on this device.
 ///
 /// IMPORTANT: when tables change, bump [schemaVersion] and add a step in
@@ -159,13 +215,14 @@ class CoachNotes extends Table with SyncColumns {
     FmsScreens,
     Injuries,
     CoachNotes,
+    SkillGrades,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -211,6 +268,36 @@ class AppDatabase extends _$AppDatabase {
       if (from < 4) {
         await m.createTable(injuries);
         await m.createTable(coachNotes);
+      }
+      // Version 4 -> 5: skill grades (Ben OK'd new tables 2026-12-08).
+      if (from < 5) {
+        await m.createTable(skillGrades);
+        await m.createIndex(skillGradesSession);
+      }
+      // Version 4 -> 5: score-sheet fields on FMS screens and Sex on
+      // athletes (Ben OK'd 2026-12-08). Only adds empty columns. Tables made
+      // in the version 1 -> 2 step above already have them.
+      if (from >= 2 && from < 5) {
+        await m.addColumn(athletes, athletes.sex);
+        for (final c in [
+          fmsScreens.tibiaHeight,
+          fmsScreens.handLength,
+          fmsScreens.shoulderClearingPainL,
+          fmsScreens.shoulderClearingPainR,
+          fmsScreens.ankleClearingPainL,
+          fmsScreens.ankleClearingPainR,
+          fmsScreens.ankleMobilityL,
+          fmsScreens.ankleMobilityR,
+          fmsScreens.commentDeepSquat,
+          fmsScreens.commentHurdleStep,
+          fmsScreens.commentInlineLunge,
+          fmsScreens.commentShoulderMobility,
+          fmsScreens.commentAslr,
+          fmsScreens.commentPushUp,
+          fmsScreens.commentRotaryStability,
+        ]) {
+          await m.addColumn(fmsScreens, c);
+        }
       }
     },
     beforeOpen: (details) async {
@@ -474,6 +561,60 @@ class AppDatabase extends _$AppDatabase {
             ]))
           .watch();
 
+  // ---------------- Skill grades ----------------
+
+  /// Saves one grading session and returns its session id.
+  Future<String> addSkillGrading({
+    required int athleteId,
+    required DateTime gradedOn,
+    required String scale,
+    required Map<String, int> grades,
+    String note = '',
+  }) async {
+    final sessionId = newSyncId();
+    await batch(
+      (b) => b.insertAll(skillGrades, [
+        for (final e in grades.entries)
+          SkillGradesCompanion.insert(
+            athleteId: athleteId,
+            gradedOn: gradedOn,
+            sessionId: sessionId,
+            skillId: e.key,
+            scale: scale,
+            value: e.value,
+            note: Value(note),
+          ),
+      ]),
+    );
+    return sessionId;
+  }
+
+  /// Hides every grade of one session.
+  Future<void> deleteSkillGrading(String sessionId) =>
+      (update(skillGrades)..where((g) => g.sessionId.equals(sessionId))).write(
+        SkillGradesCompanion(
+          deleted: const Value(true),
+          changedAt: Value(nowMs()),
+        ),
+      );
+
+  Stream<List<SkillGrade>> watchSkillGradesForAthlete(int athleteId) =>
+      (select(skillGrades)
+            ..where(
+              (g) => g.athleteId.equals(athleteId) & g.deleted.equals(false),
+            )
+            ..orderBy([
+              (g) => OrderingTerm.desc(g.gradedOn),
+              (g) => OrderingTerm.desc(g.id),
+            ]))
+          .watch();
+
+  Future<List<SkillGrade>> allSkillGrades() =>
+      (select(skillGrades)
+            ..where((g) => g.deleted.equals(false))
+            ..orderBy([(g) => OrderingTerm.asc(g.gradedOn)]))
+          .get();
+
   Future<List<CoachNote>> allCoachNotes() =>
       (select(coachNotes)
             ..where((r) => r.deleted.equals(false))
@@ -496,10 +637,28 @@ extension FmsScreenScores on FmsScreen {
     trunkStabilityPushUp: trunkStabilityPushUp,
     rotaryStabilityL: rotaryStabilityL,
     rotaryStabilityR: rotaryStabilityR,
-    shoulderClearingPain: shoulderClearingPain,
+    shoulderClearingPain:
+        shoulderClearingPain ||
+        (shoulderClearingPainL ?? false) ||
+        (shoulderClearingPainR ?? false),
     extensionClearingPain: extensionClearingPain,
     flexionClearingPain: flexionClearingPain,
+    ankleClearingPainL: ankleClearingPainL ?? false,
+    ankleClearingPainR: ankleClearingPainR ?? false,
+    ankleMobilityL: ankleMobilityL,
+    ankleMobilityR: ankleMobilityR,
   );
+
+  /// Comment for [t] from the score sheet ('' if none).
+  String comment(FmsTest t) => switch (t) {
+    FmsTest.deepSquat => commentDeepSquat,
+    FmsTest.hurdleStep => commentHurdleStep,
+    FmsTest.inlineLunge => commentInlineLunge,
+    FmsTest.shoulderMobility => commentShoulderMobility,
+    FmsTest.activeStraightLegRaise => commentAslr,
+    FmsTest.trunkStabilityPushUp => commentPushUp,
+    FmsTest.rotaryStability => commentRotaryStability,
+  };
 }
 
 FmsScreensCompanion fmsCompanion({
@@ -507,6 +666,11 @@ FmsScreensCompanion fmsCompanion({
   required DateTime screenedOn,
   required FmsScores s,
   String notes = '',
+  bool? shoulderClearingPainL,
+  bool? shoulderClearingPainR,
+  double? tibiaHeight,
+  double? handLength,
+  Map<FmsTest, String> comments = const {},
 }) => FmsScreensCompanion.insert(
   athleteId: athleteId,
   screenedOn: screenedOn,
@@ -522,8 +686,27 @@ FmsScreensCompanion fmsCompanion({
   trunkStabilityPushUp: s.trunkStabilityPushUp,
   rotaryStabilityL: s.rotaryStabilityL,
   rotaryStabilityR: s.rotaryStabilityR,
-  shoulderClearingPain: Value(s.shoulderClearingPain),
+  shoulderClearingPain: Value(
+    s.shoulderClearingPain ||
+        (shoulderClearingPainL ?? false) ||
+        (shoulderClearingPainR ?? false),
+  ),
   extensionClearingPain: Value(s.extensionClearingPain),
   flexionClearingPain: Value(s.flexionClearingPain),
   notes: Value(notes),
+  tibiaHeight: Value(tibiaHeight),
+  handLength: Value(handLength),
+  shoulderClearingPainL: Value(shoulderClearingPainL),
+  shoulderClearingPainR: Value(shoulderClearingPainR),
+  ankleClearingPainL: Value(s.ankleClearingPainL),
+  ankleClearingPainR: Value(s.ankleClearingPainR),
+  ankleMobilityL: Value(s.ankleMobilityL),
+  ankleMobilityR: Value(s.ankleMobilityR),
+  commentDeepSquat: Value(comments[FmsTest.deepSquat] ?? ''),
+  commentHurdleStep: Value(comments[FmsTest.hurdleStep] ?? ''),
+  commentInlineLunge: Value(comments[FmsTest.inlineLunge] ?? ''),
+  commentShoulderMobility: Value(comments[FmsTest.shoulderMobility] ?? ''),
+  commentAslr: Value(comments[FmsTest.activeStraightLegRaise] ?? ''),
+  commentPushUp: Value(comments[FmsTest.trunkStabilityPushUp] ?? ''),
+  commentRotaryStability: Value(comments[FmsTest.rotaryStability] ?? ''),
 );
