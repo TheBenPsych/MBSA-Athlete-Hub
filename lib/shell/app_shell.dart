@@ -1,0 +1,217 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../data/database.dart';
+import '../screens/athletes_screen.dart';
+import '../screens/programs_screen.dart';
+import '../screens/progress_screen.dart';
+import '../screens/settings_screen.dart';
+import '../screens/testing_screen.dart';
+import '../theme/app_colors.dart';
+import '../theme/app_theme.dart';
+
+class _Destination {
+  const _Destination(this.label, this.icon, this.selectedIcon);
+  final String label;
+  final IconData icon;
+  final IconData selectedIcon;
+}
+
+const _destinations = [
+  _Destination('Athletes', Icons.groups_outlined, Icons.groups),
+  _Destination('Testing', Icons.timer_outlined, Icons.timer),
+  _Destination('Programs', Icons.fitness_center_outlined, Icons.fitness_center),
+  _Destination('Progress', Icons.show_chart_outlined, Icons.show_chart),
+  _Destination('Settings', Icons.settings_outlined, Icons.settings),
+];
+
+/// Main frame of the app: side menu on desktop, bottom tabs on phones.
+class AppShell extends StatefulWidget {
+  const AppShell({super.key, required this.db});
+
+  final AppDatabase db;
+
+  @override
+  State<AppShell> createState() => _AppShellState();
+}
+
+class _AppShellState extends State<AppShell> {
+  int _index = 0;
+
+  Widget _page() {
+    switch (_index) {
+      case 0:
+        return const AthletesScreen();
+      case 1:
+        return const TestingScreen();
+      case 2:
+        return const ProgramsScreen();
+      case 3:
+        return const ProgressScreen();
+      default:
+        return SettingsScreen(db: widget.db);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final width = MediaQuery.sizeOf(context).width;
+    final isDesktop = width >= kDesktopBreakpoint;
+    final isWide = width >= kWideDesktopBreakpoint;
+
+    if (isDesktop) {
+      return Scaffold(
+        body: Row(
+          children: [
+            NavigationRail(
+              selectedIndex: _index,
+              onDestinationSelected: (i) => setState(() => _index = i),
+              extended: isWide,
+              minExtendedWidth: 232,
+              labelType: isWide
+                  ? NavigationRailLabelType.none
+                  : NavigationRailLabelType.all,
+              groupAlignment: -0.85,
+              leading: Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  Space.sm,
+                  Space.lg,
+                  Space.sm,
+                  Space.lg,
+                ),
+                child: _Logo(showName: isWide),
+              ),
+              destinations: [
+                for (final d in _destinations)
+                  NavigationRailDestination(
+                    icon: Icon(d.icon),
+                    selectedIcon: Icon(d.selectedIcon),
+                    label: Text(d.label),
+                    padding: const EdgeInsets.symmetric(vertical: Space.xs),
+                  ),
+              ],
+            ),
+            const VerticalDivider(width: 1),
+            Expanded(child: SafeArea(child: _page())),
+          ],
+        ),
+      );
+    }
+
+    return Scaffold(
+      appBar: AppBar(
+        titleSpacing: Space.md,
+        title: const Row(
+          children: [
+            _Badge(size: 32),
+            SizedBox(width: Space.sm + 4),
+            Text('MBSA Athlete Hub'),
+          ],
+        ),
+      ),
+      body: SafeArea(bottom: false, child: _page()),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _index,
+        onDestinationSelected: (i) => setState(() => _index = i),
+        labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+        destinations: [
+          for (final d in _destinations)
+            NavigationDestination(
+              icon: Icon(d.icon),
+              selectedIcon: Icon(d.selectedIcon),
+              label: d.label,
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The gold "MB" square used as the app mark.
+class _Badge extends StatelessWidget {
+  const _Badge({this.size = 44});
+
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: size,
+      height: size,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: AppColors.accent,
+        borderRadius: BorderRadius.circular(size * 0.28),
+      ),
+      child: Text(
+        'MB',
+        style: TextStyle(
+          color: AppColors.onAccent,
+          fontWeight: FontWeight.w900,
+          fontSize: size * 0.4,
+          letterSpacing: -0.5,
+        ),
+      ),
+    );
+  }
+}
+
+class _Logo extends StatelessWidget {
+  const _Logo({required this.showName});
+
+  final bool showName;
+
+  @override
+  Widget build(BuildContext context) {
+    if (showName) {
+      return const SizedBox(
+        width: 200,
+        child: Row(
+          children: [
+            _Badge(),
+            SizedBox(width: Space.sm + 4),
+            Flexible(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'MBSA',
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: AppColors.textPrimary,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  Text(
+                    'Athlete Hub',
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: AppColors.accentAlt,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+    return const Column(
+      children: [
+        _Badge(),
+        SizedBox(height: Space.xs + 2),
+        Text(
+          'MBSA',
+          style: TextStyle(
+            color: AppColors.textSecondary,
+            fontSize: 11,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 1.2,
+          ),
+        ),
+      ],
+    );
+  }
+}
