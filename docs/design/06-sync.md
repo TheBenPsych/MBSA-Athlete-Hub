@@ -1,8 +1,8 @@
-# Design Sheet 05: Sync between computer and phone
+# Design Sheet 06: Sync between computer and phone
 
 **Purpose:** Keep the same athletes, test results and FMS screens on the coach's computer and phone, privately.
 
-**Mockup:** [`mockups/05-sync.html`](mockups/05-sync.html) (also as a live preview: https://claude.ai/artifact/VHaEMYH52yRbgeLtqK2uYG)
+**Mockup:** [`mockups/06-sync.html`](mockups/06-sync.html) (also as a live preview: https://claude.ai/artifact/VHaEMYH52yRbgeLtqK2uYG)
 
 ## How it works (plain English)
 - Every device keeps its own full copy of the data, so the app still works offline.
@@ -40,4 +40,4 @@ Same card and dialogs; dialogs at most 520 px wide on desktop and full width on 
 - The passphrase never leaves the device. The key made from it is saved only on the device (like the athlete data itself).
 - Nothing is sent until the coach sets up sync.
 
-**Status:** Built in v0.4.0. Needs the one-time Google setup ([google-sync-setup.md](../google-sync-setup.md)) before it can be switched on.
+**Status:** Built in v0.5.0. Needs the one-time Google setup ([google-sync-setup.md](../google-sync-setup.md)) before it can be switched on.

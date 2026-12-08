@@ -255,6 +255,16 @@ class AppDatabase extends _$AppDatabase {
     testResults,
   )..where((r) => r.testId.equals(testId) & r.deleted.equals(false))).get();
 
+  /// Every result for every test, oldest first. Used by Progress.
+  Stream<List<TestResult>> watchAllResults() =>
+      (select(testResults)
+            ..where((r) => r.deleted.equals(false))
+            ..orderBy([
+              (r) => OrderingTerm.asc(r.testedOn),
+              (r) => OrderingTerm.asc(r.id),
+            ]))
+          .watch();
+
   /// Hides the result. It is kept as "deleted" so sync can pass the delete on.
   Future<void> deleteTestResult(int id) =>
       (update(testResults)..where((r) => r.id.equals(id))).write(

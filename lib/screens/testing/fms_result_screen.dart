@@ -10,6 +10,7 @@ import '../../theme/app_theme.dart';
 import '../../util/format.dart';
 import '../../widgets/common.dart';
 import '../athletes/athlete_detail_screen.dart' show confirmDelete;
+import 'fms_guide_screen.dart';
 
 /// Scores, flags and the corrective program for one screen.
 class FmsResultScreen extends StatelessWidget {
@@ -102,47 +103,59 @@ class FmsResultScreen extends StatelessWidget {
             SectionCard(
               icon: Icons.format_list_numbered,
               title: 'Scores',
+              subtitle: 'Tap a test to see what it checks and how to fix it.',
               child: Column(
                 children: [
                   for (final t in FmsTest.values)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 6),
-                      child: Row(
-                        children: [
-                          Expanded(child: Text(t.label)),
-                          if (t.bilateral)
-                            Padding(
-                              padding: const EdgeInsets.only(right: Space.md),
+                    InkWell(
+                      onTap: () => showFmsInfo(context, t),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 6),
+                        child: Row(
+                          children: [
+                            const Padding(
+                              padding: EdgeInsets.only(right: Space.sm),
+                              child: Icon(
+                                Icons.info_outline,
+                                size: 18,
+                                color: AppColors.accentAlt,
+                              ),
+                            ),
+                            Expanded(child: Text(t.label)),
+                            if (t.bilateral)
+                              Padding(
+                                padding: const EdgeInsets.only(right: Space.md),
+                                child: Text(
+                                  'L ${s.sides(t).$1} · R ${s.sides(t).$2}',
+                                  style: TextStyle(
+                                    color: s.isAsymmetric(t)
+                                        ? AppColors.warning
+                                        : AppColors.textSecondary,
+                                  ),
+                                ),
+                              ),
+                            if (s.clearingPain(t))
+                              const Padding(
+                                padding: EdgeInsets.only(right: Space.sm),
+                                child: Pill(
+                                  text: 'clearing pain',
+                                  color: AppColors.danger,
+                                ),
+                              ),
+                            SizedBox(
+                              width: 28,
                               child: Text(
-                                'L ${s.sides(t).$1} · R ${s.sides(t).$2}',
+                                '${s.score(t)}',
+                                textAlign: TextAlign.end,
                                 style: TextStyle(
-                                  color: s.isAsymmetric(t)
-                                      ? AppColors.warning
-                                      : AppColors.textSecondary,
+                                  fontWeight: FontWeight.w800,
+                                  fontSize: 18,
+                                  color: _scoreColor(s.score(t)),
                                 ),
                               ),
                             ),
-                          if (s.clearingPain(t))
-                            const Padding(
-                              padding: EdgeInsets.only(right: Space.sm),
-                              child: Pill(
-                                text: 'clearing pain',
-                                color: AppColors.danger,
-                              ),
-                            ),
-                          SizedBox(
-                            width: 28,
-                            child: Text(
-                              '${s.score(t)}',
-                              textAlign: TextAlign.end,
-                              style: TextStyle(
-                                fontWeight: FontWeight.w800,
-                                fontSize: 18,
-                                color: _scoreColor(s.score(t)),
-                              ),
-                            ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                 ],

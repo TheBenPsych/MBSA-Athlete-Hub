@@ -28,8 +28,14 @@ Checked boxes are done. Updated at the end of every session.
 - [ ] Attendance, injuries/availability, dated coach notes
 - [ ] Custom tests added by the coach
 
-## Phase 4: Progress charts + comparisons
-- [ ] Charts over time, athlete vs athlete, team vs team, before/after testing
+## Phase 4: Progress charts + comparisons (v0.4.0)
+- [x] Design Sheet 05: Progress and FMS guide
+- [x] Line chart of a test over time per athlete, personal bests marked
+- [x] Compare athletes on a test (ranked bars, filter by age group/team)
+- [x] Before/after between two test days (per athlete, group average, number improved)
+- [x] FMS guide: info card on every test + full guide page
+- [ ] Team vs team averages
+- [ ] Overlay two athletes on one chart
 
 ## Phase 5: Program builder
 - [x] Program from an FMS score (4 weeks: correctives for weakest patterns, lift swaps, re-screen) (v0.2.0)
@@ -53,8 +59,8 @@ For the owner to run the business side, built on the existing athlete records.
 
 ## Phase 7: Sync between desktop and phone
 - [x] Pick List of sync options (picked: own Google Drive, encrypted)
-- [x] Design Sheet 05: Sync
-- [x] Database version 3 with sync fields, encrypted Google Drive sync, Settings card (v0.4.0)
+- [x] Design Sheet 06: Sync
+- [x] Database version 3 with sync fields, encrypted Google Drive sync, Settings card (v0.5.0)
 - [ ] Ben: one-time Google setup ([google-sync-setup.md](google-sync-setup.md)), then a build with Sync switched on
 - [ ] Android signing key (needed for sync on the phone)
 
