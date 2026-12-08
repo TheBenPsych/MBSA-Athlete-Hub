@@ -59,7 +59,7 @@ For the owner to run the business side, built on the existing athlete records.
 - [x] Client status: lead, current, paused, former (Archive kept; an empty status follows it)
 - [x] Contacts per client: parents, guardians, athlete, coach, other (more than one)
 - [x] Follow-ups: due date, reason, done box; Follow-ups page grouped Overdue / Today / Next 7 days / Later
-- [ ] Follow-ups on a Today home screen (next batches)
+- [x] Follow-ups on the Today home screen (v0.12.0)
 - [x] Contact log (calls, texts, emails, in person)
 - [x] Client list filters (status, follow-up due)
 - [x] Export client list and contact log (CSV)
@@ -72,6 +72,7 @@ For the owner to run the business side, built on the existing athlete records.
 - [ ] Android signing key (needed for sync on the phone)
 
 ## Extras
+- [x] Today home screen: follow-ups, re-tests due, programs to re-check, out/limited, new personal bests; re-test time in Settings (v0.12.0)
 - [x] Built-in updater: asks once, checks GitHub Releases at start-up, "Check for updates now" in Settings, download and install (v0.3.0)
 
 ## Phase 8: Polish

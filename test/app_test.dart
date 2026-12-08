@@ -39,6 +39,13 @@ void main() {
       () => Future<void>.delayed(const Duration(milliseconds: 100)),
     );
     await tester.pump();
+    // The app opens on Today.
+    expect(find.text('All clear'), findsOneWidget);
+    await tester.tap(find.text('Athletes'));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 100)),
+    );
+    await tester.pumpAndSettle();
     expect(find.text('No athletes yet'), findsOneWidget);
 
     await tester.tap(find.text('Programs'));
@@ -92,7 +99,7 @@ void main() {
     );
 
     await tester.pump();
-    await tester.tap(find.text('Settings'));
+    await tester.tap(find.byTooltip('Settings'));
     await tester.pump();
     // Let the real database finish loading the saved settings.
     await tester.runAsync(
@@ -126,6 +133,8 @@ void main() {
     await settle();
 
     // Add athlete
+    await tester.tap(find.text('Athletes'));
+    await settle();
     await tester.tap(find.text('Add athlete').first);
     await settle();
     await tester.enterText(
@@ -184,6 +193,8 @@ void main() {
     await settle();
 
     // Injury on the profile.
+    await tester.tap(find.text('Athletes'));
+    await settle();
     await tester.tap(find.text('Ava Lopez'));
     await settle();
     await tester.tap(find.byKey(const Key('log-injury')));
@@ -234,6 +245,8 @@ void main() {
       ),
     );
     await tester.pumpWidget(MbsaAthleteHubApp(db: db));
+    await settle();
+    await tester.tap(find.text('Athletes'));
     await settle();
     await tester.tap(find.text('Ava Lopez'));
     await settle();
@@ -404,6 +417,11 @@ void main() {
       ),
     );
     await tester.pumpWidget(MbsaAthleteHubApp(db: db, checkForUpdates: false));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 100)),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Athletes'));
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 100)),
     );

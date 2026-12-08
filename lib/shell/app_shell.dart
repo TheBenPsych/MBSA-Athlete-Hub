@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/database.dart';
 import '../screens/athletes/athletes_screen.dart';
+import '../screens/today/today_screen.dart';
 import '../screens/programs/programs_screen.dart';
 import '../screens/progress/progress_screen.dart';
 import '../screens/settings_screen.dart';
@@ -19,6 +20,7 @@ class _Destination {
 }
 
 const _destinations = [
+  _Destination('Today', Icons.wb_sunny_outlined, Icons.wb_sunny),
   _Destination('Athletes', Icons.groups_outlined, Icons.groups),
   _Destination('Testing', Icons.timer_outlined, Icons.timer),
   _Destination('Programs', Icons.fitness_center_outlined, Icons.fitness_center),
@@ -67,12 +69,14 @@ class _AppShellState extends State<AppShell> {
   Widget _page() {
     switch (_index) {
       case 0:
-        return const AthletesScreen();
+        return const TodayScreen();
       case 1:
-        return const TestingScreen();
+        return const AthletesScreen();
       case 2:
-        return const ProgramsScreen();
+        return const TestingScreen();
       case 3:
+        return const ProgramsScreen();
+      case 4:
         return const ProgressScreen();
       default:
         return SettingsScreen(db: widget.db, sync: _sync);
@@ -138,17 +142,34 @@ class _AppShellState extends State<AppShell> {
           children: [
             _Badge(size: 32),
             SizedBox(width: Space.sm + 4),
-            Text('MBSA Athlete Hub'),
+            Flexible(
+              child: Text('MBSA Athlete Hub', overflow: TextOverflow.ellipsis),
+            ),
           ],
         ),
+        actions: [
+          IconButton(
+            tooltip: 'Settings',
+            icon: const Icon(Icons.settings_outlined),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => Scaffold(
+                  appBar: AppBar(title: const Text('Settings')),
+                  body: SettingsScreen(db: widget.db, sync: _sync),
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
       body: SafeArea(bottom: false, child: _page()),
       bottomNavigationBar: NavigationBar(
-        selectedIndex: _index,
+        // Settings is in the top bar on phones, so the bar has 5 tabs.
+        selectedIndex: _index.clamp(0, _destinations.length - 2),
         onDestinationSelected: (i) => setState(() => _index = i),
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
         destinations: [
-          for (final d in _destinations)
+          for (final d in _destinations.take(_destinations.length - 1))
             NavigationDestination(
               icon: Icon(d.icon),
               selectedIcon: Icon(d.selectedIcon),

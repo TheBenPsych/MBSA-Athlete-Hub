@@ -224,6 +224,8 @@ void main() {
     await tester.pumpWidget(MbsaAthleteHubApp(db: db));
     await settle();
 
+    await tester.tap(find.text('Athletes'));
+    await settle();
     await tester.tap(find.text('Ava Lopez'));
     await settle();
     await tester.scrollUntilVisible(

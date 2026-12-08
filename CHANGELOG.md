@@ -3,6 +3,15 @@
 All notable changes to MBSA Athlete Hub. The newest version is at the top.
 The release workflow copies the section for each version into the GitHub Release "What's new".
 
+## [0.12.0] - 2026-12-08
+
+### Added
+- **Today page:** the app now opens on a Today page. It shows the follow-ups due, programs ready to re-check, athletes due for a re-test, who is out or limited, and this week's new personal bests. Tap anything to open it.
+- **Re-test reminders:** pick 4, 6, 8 or 12 weeks in Settings. Tests, FMS screens and skill gradings older than that show up on Today. Former and paused clients are left out.
+
+### Changed
+- On phones, **Settings** is now the gear button at the top right, so the five main tabs fit at the bottom.
+
 ## [0.11.0] - 2026-12-08
 
 ### Added
