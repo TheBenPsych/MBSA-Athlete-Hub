@@ -4,7 +4,7 @@ The athlete tracking and training program app for **MBSA (Munoz Baseball Softbal
 
 It runs on **Windows computers** and **Android phones/tablets**. All athlete data is saved **on your device**. Nothing is sent to the internet unless you turn on the update check or Sync.
 
-> **Status:** Version 0.2. Add athletes, record tests (30-yd, 5-10-5, exit velo and more), run an FMS screen and get a 4-week corrective program. Progress charts, full program builder and backups are coming. See the [roadmap](docs/roadmap.md).
+> **Status:** Version 0.9. Athletes, testing and test days, FMS with programs, skill grading with development programs, progress charts, injuries and notes, PIN lock, exports and encrypted Google Drive sync. Client Manager and backups are coming next. See the [roadmap](docs/roadmap.md).
 
 ---
 
@@ -38,11 +38,12 @@ No admin password is needed. To uninstall: **Settings → Apps → Installed app
 
 1. **Athletes** tab → **Add athlete**. Only first and last name are required.
 2. **Testing** tab → tap a test (for example **30-yd sprint**) → type each athlete's result → **Save**.
-3. **Testing** tab → **FMS movement screen** → pick an athlete → tap a score for each test → **Save and see program**.
-4. Open an athlete to see their best results, personal bests, FMS history and program.
-5. On an athlete's page: **Log injury** to mark them Limited or Out, and **Add** under Coach notes for dated notes.
-6. On an athlete's page: **Grade** under Skill grades to grade skills and get a 4-week development program.
-7. Printing and spreadsheets: the PDF button on an athlete's page or FMS result; **Settings** → **Export data** for CSV files.
+3. Testing day: **Testing** tab → **Fall Combine** (or another battery under Test day) → type everyone's results → **Save all**. Orange notes mean "double-check this number".
+4. **Testing** tab → **FMS movement screen** → pick an athlete → tap a score for each test → **Save and see program**.
+5. Open an athlete to see their best results, personal bests, FMS history and program.
+6. On an athlete's page: **Log injury** to mark them Limited or Out, and **Add** under Coach notes for dated notes.
+7. On an athlete's page: **Grade** under Skill grades to grade skills and get a 4-week development program.
+8. Printing and spreadsheets: the PDF button on an athlete's page or FMS result; **Settings** → **Export data** for CSV files.
 
 ## Updating
 

@@ -27,6 +27,7 @@ Checked boxes are done. Updated at the end of every session.
 - [x] FMS screen entry (7 tests 0–3, left/right, clearing tests, total /21, pain/asymmetry/low-total flags)
 - [x] Injuries/availability and dated coach notes (v0.7.0)
 - ~~Attendance~~ removed: Ben said it is not needed (2026-12-08)
+- [x] Test day: batteries (Fall Combine and others, plus your own), one-screen entry, typo checks, stopwatch (v0.9.0)
 - [ ] Custom tests added by the coach
 
 ## Phase 4: Progress charts + comparisons (v0.4.0)

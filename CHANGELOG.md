@@ -3,6 +3,15 @@
 All notable changes to MBSA Athlete Hub. The newest version is at the top.
 The release workflow copies the section for each version into the GitHub Release "What's new".
 
+## [0.9.0] - 2026-12-08
+
+### Added
+- **Test day:** on the Testing tab, pick a battery such as **Fall Combine** (60-yd, 5-10-5, home to 1st, exit velo, infield and outfield velo, vertical, broad jump) and type every athlete's results on one screen. Other presets: Speed day, Hitting, Arm strength, Weight room, Measurements.
+- **Your own batteries:** tap **+ New**, name it and tick the tests. Edit or delete it later with the pencil button.
+- **Typo checks:** an orange note appears when a number looks wrong (for example 870 mph) or is a big jump from the athlete's best. You can still save; the app lists them first so you can double-check.
+- **Stopwatch:** tap a time box, press **Start**, then **Stop** to fill it in.
+- Single-test entry gets the same typo checks.
+
 ## [0.8.0] - 2026-12-08
 
 ### Added

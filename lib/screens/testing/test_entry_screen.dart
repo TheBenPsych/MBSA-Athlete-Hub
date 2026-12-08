@@ -6,10 +6,12 @@ import '../../config/test_library.dart';
 import '../../data/app_scope.dart';
 import '../../data/athlete_ext.dart';
 import '../../data/database.dart';
+import '../../testday/test_day.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../../util/format.dart';
 import '../../widgets/common.dart';
+import 'typo_dialog.dart';
 
 /// Enter one test's results for many athletes (or one, with [athleteId]).
 class TestEntryScreen extends StatefulWidget {
@@ -86,11 +88,18 @@ class _TestEntryScreenState extends State<TestEntryScreen> {
     return null;
   }
 
+  /// A gentle "is this a typo?" note; it never blocks saving.
+  String? _warn(int athleteId, String raw) {
+    if (raw.trim().isEmpty || _error(raw) != null) return null;
+    return typoWarning(t, parseNumber(raw)!, best: _bestBefore[athleteId]);
+  }
+
   Future<void> _save() async {
     final athletes = _athletes ?? const <Athlete>[];
     final rows = <TestResultsCompanion>[];
     var bad = 0;
     var pbs = 0;
+    final warnings = <String>[];
     for (final a in athletes) {
       final raw = _values[a.id]!.text;
       if (raw.trim().isEmpty) continue;
@@ -99,6 +108,8 @@ class _TestEntryScreenState extends State<TestEntryScreen> {
         continue;
       }
       final v = parseNumber(raw)!;
+      final w = _warn(a.id, raw);
+      if (w != null) warnings.add('${a.fullName}, ${t.format(v)}: $w');
       final prev = _bestBefore[a.id];
       if (prev != null && !isBodyMeasurement(t) && t.isBetter(v, prev)) pbs++;
       rows.add(
@@ -123,6 +134,10 @@ class _TestEntryScreenState extends State<TestEntryScreen> {
         const SnackBar(content: Text('Enter at least one result.')),
       );
       return;
+    }
+    if (warnings.isNotEmpty) {
+      final ok = await confirmTypoWarnings(context, warnings);
+      if (!ok || !mounted) return;
     }
     setState(() => _saving = true);
     await AppScope.of(context).addTestResults(rows);
@@ -293,6 +308,12 @@ class _TestEntryScreenState extends State<TestEntryScreen> {
                                         ),
                                         suffixText: t.unit,
                                         errorText: _error(v.text),
+                                        helperText: _warn(a.id, v.text),
+                                        helperMaxLines: 4,
+                                        helperStyle: const TextStyle(
+                                          color: AppColors.warning,
+                                          fontSize: 11,
+                                        ),
                                         isDense: true,
                                         filled: true,
                                         fillColor: AppColors.surfaceRaised,

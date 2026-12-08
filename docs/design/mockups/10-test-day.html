@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MBSA test day</title>
+<meta name="claude:search" content="Design Sheet 10 for MBSA Athlete Hub in black, gold and teal: Testing page with test day batteries like Fall Combine, and a tablet entry page with every athlete and test on one screen, typo warnings in orange and a stopwatch bar. Sample names are made up.">
+<style>
+:root{color-scheme:dark;--bg:#0B0B0C;--sf:#141416;--sr:#1C1C1F;--bd:#26262B;--ink:#F5F5F4;--mut:#A1A1AA;--acc:#F5B700;--acc2:#2DD4BF;--warn:#FB923C;--page:#050506}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 "Segoe UI",Roboto,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1400px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0 0 8px}
+.lead{color:var(--mut);margin:0 0 6px;max-width:66ch}.sample{color:var(--mut);font-size:13px;margin:0 0 22px}
+.row{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.dev{background:var(--bg);border:1px solid var(--bd);border-radius:28px;padding:14px;box-shadow:0 20px 50px #0008}
+.phone{width:min(360px,100%)}.tab{flex:1 1 640px;max-width:900px}
+.scr{background:var(--bg);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--bd);font-weight:600}
+.bar .act{color:var(--acc);font-weight:600}
+.body{padding:16px;display:flex;flex-direction:column;gap:10px}
+.sec{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:13px;font-weight:700;margin-top:6px}
+.sec .ic{color:var(--acc2)}.sec .new{margin-left:auto;color:var(--acc);font-weight:600}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:12px}
+.card b{display:block;font-size:15px}.card small{color:var(--mut);font-size:12px}
+.card.yours small::after{content:" · yours"}
+.list .item{display:flex;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--bd);font-size:14px}
+.list .item span{color:var(--mut);font-size:12px}
+.ath{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:12px}
+.who{display:flex;align-items:center;gap:8px;font-weight:600;margin-bottom:8px}
+.av{width:30px;height:30px;border-radius:50%;background:var(--sr);display:grid;place-items:center;font-size:12px;color:var(--acc)}
+.cells{display:flex;flex-wrap:wrap;gap:8px}
+.cell{width:150px;background:var(--sr);border:1px solid var(--bd);border-radius:8px;padding:6px 10px}
+.cell label{display:block;font-size:11px;color:var(--mut)}
+.cell .v{color:var(--acc);font-weight:700}.cell .v small{color:var(--mut);font-weight:400}
+.cell .ph{color:var(--mut);font-weight:400}
+.cell.focus{border:2px solid var(--acc)}.cell.warn{border-color:var(--warn)}
+.cell .w{color:var(--warn);font-size:11px;line-height:1.3;margin-top:2px}
+.watch{display:flex;align-items:center;gap:12px;padding:10px 16px;border-top:1px solid var(--bd);background:var(--sf)}
+.watch .t{font-size:26px;font-weight:800;color:var(--acc);width:84px}
+.btn{border-radius:12px;padding:10px 18px;font-weight:600}
+.tonal{background:#2DD4BF26;color:var(--acc2)}.fill{background:var(--acc);color:var(--on,#0B0B0C);margin-left:auto}
+.cnt{color:var(--mut);font-size:13px}
+figcaption{color:var(--mut);font-size:13px;margin-top:10px;max-width:60ch}
+</style>
+</head>
+<body>
+<div class="band">
+<h1>Test day: many tests, one screen</h1>
+<p class="lead">Pick a battery like Fall Combine, type every athlete's results in one place, and let the app catch typos before they are saved.</p>
+<p class="sample">Sample names and numbers are made up.</p>
+<div class="row">
+<figure style="margin:0" class="phone"><div class="dev"><div class="scr">
+<div class="bar">Testing</div>
+<div class="body">
+<div class="card"><b>FMS movement screen</b><small>Score the 7 tests and get a program</small></div>
+<div class="sec"><span class="ic">◷</span>Test day (several tests at once)<span class="new">+ New</span></div>
+<div class="cards">
+<div class="card"><b>Fall Combine</b><small>8 tests</small></div>
+<div class="card"><b>Speed day</b><small>4 tests</small></div>
+<div class="card"><b>Hitting</b><small>2 tests</small></div>
+<div class="card"><b>Arm strength</b><small>4 tests</small></div>
+<div class="card"><b>Weight room</b><small>4 tests</small></div>
+<div class="card yours"><b>Spring check</b><small>3 tests</small></div>
+</div>
+<div class="sec"><span class="ic">➜</span>Speed</div>
+<div class="card list" style="padding:0"><div class="item">30-yd sprint<span>Lower is better · s</span></div><div class="item">60-yd sprint<span>Lower is better · s</span></div></div>
+</div></div></div>
+<figcaption>Phone, Testing tab. Presets are built in; your own batteries show "yours" and an edit button.</figcaption></figure>
+
+<figure style="margin:0" class="tab"><div class="dev"><div class="scr">
+<div class="bar">Fall Combine<span class="act">Save</span></div>
+<div class="body">
+<div class="cnt">60-yd sprint · 5-10-5 · Home to 1st · Exit velocity · Infield velo · Outfield velo · Vertical · Broad jump</div>
+<div class="ath"><div class="who"><span class="av">JR</span>Jordan Reyes</div>
+<div class="cells">
+<div class="cell"><label>60-yd sprint</label><span class="v">7.12 <small>s</small></span></div>
+<div class="cell focus"><label>5-10-5</label><span class="v">4.38 <small>s</small></span></div>
+<div class="cell"><label>Home to 1st</label><span class="ph">Best 4.31 s</span></div>
+<div class="cell warn"><label>Exit velocity</label><span class="v">870 <small>mph</small></span><div class="w">Unusual for Exit velocity (usually 30 to 120 mph). Is this right?</div></div>
+</div></div>
+<div class="ath"><div class="who"><span class="av">MK</span>Maya Kim</div>
+<div class="cells">
+<div class="cell warn"><label>60-yd sprint</label><span class="v">6.10 <small>s</small></span><div class="w">Big jump from their best (7.40 s). Is this right?</div></div>
+<div class="cell"><label>5-10-5</label><span class="ph">0.00</span></div>
+<div class="cell"><label>Home to 1st</label><span class="ph">0.00</span></div>
+<div class="cell"><label>Exit velocity</label><span class="v">74 <small>mph</small></span></div>
+</div></div>
+</div>
+<div class="watch"><span>⏱</span><span class="t">4.38</span><span class="btn tonal">Start</span><span class="cnt">5 entered</span><span class="btn fill">Save all</span></div>
+</div></div>
+<figcaption>Android tablet, battery entry. Enter or Tab jumps to the next box. Tap a time box, Start, then Stop fills it in. Orange notes never block saving; a check list appears first.</figcaption></figure>
+</div>
+</div>
+</body>
+</html>
