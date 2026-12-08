@@ -4,7 +4,7 @@ publish_to: 'none'
 
 # App version. Bump this for every release: MAJOR.MINOR.PATCH+BUILD
 # The release workflow publishes a new GitHub Release whenever this changes.
-version: 0.2.0+2
+version: 0.3.0+3
 
 environment:
   sdk: ^3.14.2
@@ -18,6 +18,7 @@ dependencies:
   drift_flutter: ^0.3.1
   path_provider: ^2.1.6
   package_info_plus: ^10.2.2
+  crypto: ^3.0.6
 
 dev_dependencies:
   flutter_test:

@@ -3,6 +3,21 @@
 All notable changes to MBSA Athlete Hub. The newest version is at the top.
 The release workflow copies the section for each version into the GitHub Release "What's new".
 
+## [0.3.0] - 2026-12-08
+
+### Added
+- **Built-in updater:** the app can now update itself. The first time it opens it asks whether to check for updates automatically. If you say yes, it checks GitHub each time it opens and shows **What's new** when a new version is out.
+- **Settings › App updates:** a switch for automatic checks and a **Check for updates now** button that always works.
+- **Download and install** from inside the app, with a progress bar. On Windows the app closes, installs the update and opens again. On Android, Android's own install screen appears.
+- Every download's fingerprint (SHA-256) is checked before it is installed.
+
+### Privacy
+- The update check only asks GitHub for the latest version number. No athlete data, names or account details are sent, and nothing is sent unless you allow it.
+
+### Note
+- This is the last version you install by hand: from 0.3.0 on, updates come through the app.
+- Android: updating over an older version only works once the Android signing key is set up. Until then Android may say "App not installed".
+
 ## [0.2.0] - 2026-12-08
 
 ### Added

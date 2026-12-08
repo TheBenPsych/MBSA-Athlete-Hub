@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MBSA app updates</title>
+<meta name="claude:search" content="Design Sheet mockup for the built-in updater in MBSA Athlete Hub, in the Dugout Dark style. Shows the one-time start-up question, the App updates card in Settings with a switch and a Check for updates now button, and the What's new dialog with a download progress bar. Click the buttons to try the flow.">
+<style>
+/* VOICE: a shipped product mock-up, calm and exact.
+   IDEA: the three real screens of the updater, in order, as the coach meets them.
+   PICTURE: three phone-width frames side by side, all clickable.
+   COLOUR and TYPE: MBSA gold, teal and black from lib/theme/app_colors.dart; system UI font.
+   LAYOUT: title, the three frames, then notes on desktop vs phone and privacy. */
+:root{color-scheme:dark;--bg:#0B0B0C;--sf:#141416;--sr:#1C1C1F;--bd:#26262B;--ink:#F5F5F4;--mut:#A1A1AA;--acc:#F5B700;--acc2:#2DD4BF;--soft:rgba(45,212,191,.15);--on:#0B0B0C;--ok:#4ADE80;--bad:#F87171;--page:#050506}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 "Segoe UI",Roboto,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0 0 8px;text-wrap:balance}
+h2{font-size:20px;margin:0 0 8px}
+.lead{color:var(--mut);margin:0 0 28px;max-width:66ch}
+.stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
+.step{font-size:13px;color:var(--acc2);font-weight:700;margin:0 0 8px}
+.frame{background:var(--bg);border:1px solid var(--bd);border-radius:20px;min-height:560px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--bd);font-weight:600}
+.logo{width:30px;height:30px;border-radius:8px;background:var(--acc);color:var(--on);font-weight:900;font-size:12px;display:grid;place-items:center}
+.body{padding:16px;flex:1;display:flex;flex-direction:column;gap:12px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:16px}
+.ch{display:flex;gap:12px;align-items:flex-start}
+.tile{width:40px;height:40px;border-radius:10px;background:var(--soft);color:var(--acc2);display:grid;place-items:center;flex:none}
+.tile svg,.dlg .ic svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+.ct{font-weight:600}.cs{color:var(--mut);font-size:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.row small{display:block;color:var(--mut);font-size:13px}
+.sw{all:unset;cursor:pointer;width:52px;height:32px;border-radius:16px;background:var(--sr);border:2px solid var(--bd);position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:6px;left:6px;width:16px;height:16px;border-radius:50%;background:var(--mut);transition:.2s}
+.sw[aria-checked=true]{background:var(--acc2);border-color:var(--acc2)}
+.sw[aria-checked=true]::after{left:26px;width:20px;height:20px;top:4px;background:var(--on)}
+.btn{all:unset;cursor:pointer;min-height:44px;padding:0 18px;border-radius:22px;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+.btn:focus-visible,.sw:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+.out{border:1px solid var(--bd);color:var(--acc2)}
+.fill{background:var(--acc);color:var(--on)}
+.txt{color:var(--acc2)}
+.btn[disabled]{opacity:.45;cursor:default}
+.meta{color:var(--mut);font-size:13px}
+.ghost{opacity:.35}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px}
+.dlg{background:var(--sr);border-radius:24px;padding:22px;width:100%;max-height:100%;overflow:auto}
+.dlg .ic{display:flex;justify-content:center;margin-bottom:10px}
+.dlg h3{margin:0 0 10px;font-size:20px;text-align:center;text-wrap:balance}
+.dlg p{margin:0 0 10px;font-size:14px;color:var(--ink)}
+.dlg .mut{color:var(--mut)}
+.acts{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:12px}
+.nh{color:var(--acc2);font-size:13px;font-weight:600;margin:8px 0 4px}
+ul{margin:0;padding-left:18px;font-size:14px}
+.bar{height:6px;border-radius:3px;background:var(--bd);overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;width:0;background:var(--acc2)}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:36px}
+.notes p,.notes li{color:var(--mut);font-size:15px}
+.done{color:var(--ok);font-size:14px}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.frame{max-width:420px}.notes{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.sw::after{transition:none}}
+</style>
+</head>
+<body>
+<div class="band">
+<h1>App updates: the app gets new versions by itself</h1>
+<p class="lead">Design Sheet 04. The app asks once, then checks GitHub for a newer version each time it opens. A manual button in Settings works any time. Try the buttons below.</p>
+
+<div class="stage">
+  <div>
+    <p class="step">1 · First time the app opens</p>
+    <div class="frame">
+      <div class="top"><span class="logo">MB</span>MBSA Athlete Hub</div>
+      <div class="body ghost"><div class="card"><div class="ct">Athletes</div><div class="cs">24 active</div></div><div class="card"><div class="ct">Testing</div><div class="cs">Last test day: Dec 6</div></div></div>
+      <div class="scrim" id="ask">
+        <div class="dlg" role="dialog" aria-labelledby="askT">
+          <div class="ic" style="color:var(--acc2)"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg></div>
+          <h3 id="askT">Check for updates automatically?</h3>
+          <p>When the app opens, it can ask GitHub (where MBSA Athlete Hub is published) if a newer version is out.</p>
+          <p>Only the request for the latest version is sent. No athlete data, names or account details ever leave this device.</p>
+          <p class="mut">You can change this any time in Settings, and you can always check by hand.</p>
+          <div class="acts"><button class="btn txt" data-ans="off">No thanks</button><button class="btn fill" data-ans="on">Yes, check</button></div>
+        </div>
+      </div>
+      <p class="meta" id="askDone" hidden style="padding:16px"></p>
+    </div>
+  </div>
+
+  <div>
+    <p class="step">2 · Settings › App updates</p>
+    <div class="frame">
+      <div class="top"><span class="logo">MB</span>Settings</div>
+      <div class="body">
+        <div class="card">
+          <div class="ch"><span class="tile"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg></span>
+          <div><div class="ct">App updates</div><div class="cs">Get new versions from GitHub, where MBSA Athlete Hub is published. Only the version check is sent: no athlete data.</div></div></div>
+          <div class="row"><div>Check for updates automatically<small>Once each time the app opens</small></div><button class="sw" role="switch" aria-checked="true" id="sw" aria-label="Check for updates automatically"></button></div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+            <button class="btn out" id="check">↻ Check for updates now</button>
+            <span class="meta" id="last">Last checked 2026-12-08 09:12</span>
+          </div>
+          <p class="cs" id="status" style="margin:10px 0 0"></p>
+        </div>
+        <div class="card"><div class="ct">Privacy</div><div class="cs">All athlete data is saved only on this device and is never sent anywhere. The only thing the app sends is the update check, and only if you allow it.</div></div>
+        <div class="card"><div class="ct">About</div><div class="cs">MBSA Athlete Hub, version 0.3.0 (build 3)</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <p class="step">3 · A new version is out</p>
+    <div class="frame">
+      <div class="top"><span class="logo">MB</span>MBSA Athlete Hub</div>
+      <div class="body ghost"><div class="card"><div class="ct">Athletes</div></div></div>
+      <div class="scrim">
+        <div class="dlg" role="dialog" aria-labelledby="newT">
+          <div class="ic" style="color:var(--acc)"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg></div>
+          <h3 id="newT">Version 0.4.0 is ready</h3>
+          <p class="mut">You have 0.3.0. Your athletes and results are kept when you update.</p>
+          <div class="ct">What's new</div>
+          <div class="nh">Added</div>
+          <ul><li>Progress charts for every test</li><li>Compare two athletes side by side</li></ul>
+          <div class="nh">Fixed</div>
+          <ul><li>Group test entry keeps your place when you scroll</li></ul>
+          <div class="bar" id="bar" hidden><i id="fill"></i></div>
+          <p class="meta" id="pct" hidden style="margin-top:6px"></p>
+          <div class="acts"><button class="btn txt" id="later">Later</button><button class="btn fill" id="go">⬇ Download and install</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="notes">
+  <div>
+    <h2>Desktop vs phone</h2>
+    <ul>
+      <li><b>Windows (installed):</b> the app downloads the new Setup file, closes, installs quietly and opens again by itself.</li>
+      <li><b>Windows portable copy:</b> the button says <b>Open download page</b> and opens the release page instead.</li>
+      <li><b>Android:</b> after the download, Android shows its own "Do you want to install this update?" screen. The first time, Android asks you to allow "Install unknown apps" for MBSA Athlete Hub.</li>
+      <li>Dialogs are centered on desktop (max 520 px wide) and fill the width on phones.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Buttons and rules</h2>
+    <ul>
+      <li><b>Yes, check / No thanks:</b> asked once; saved in Settings.</li>
+      <li><b>Switch:</b> turns the start-up check on or off.</li>
+      <li><b>Check for updates now:</b> always works, even with the switch off.</li>
+      <li><b>Later:</b> closes; you'll be asked again next time the app opens.</li>
+      <li><b>Download and install:</b> shows progress; <b>Cancel</b> stops it. The file's fingerprint is checked before installing.</li>
+      <li>Start-up checks stay quiet when there is no internet. A manual check says what went wrong.</li>
+    </ul>
+  </div>
+</div>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+document.querySelectorAll('[data-ans]').forEach(b=>b.addEventListener('click',()=>{
+  const on=b.dataset.ans==='on';
+  $('ask').hidden=true;
+  $('askDone').hidden=false;
+  $('askDone').textContent=on?'Saved: the app will check for updates each time it opens.':'Saved: no automatic checks. You can still check in Settings.';
+  $('sw').setAttribute('aria-checked',String(on));
+}));
+$('sw').addEventListener('click',()=>{const s=$('sw');s.setAttribute('aria-checked',String(s.getAttribute('aria-checked')!=='true'))});
+$('check').addEventListener('click',()=>{
+  const b=$('check');b.disabled=true;b.textContent='Checking…';$('status').textContent='';
+  setTimeout(()=>{b.disabled=false;b.textContent='↻ Check for updates now';
+    const d=new Date(),p=n=>String(n).padStart(2,'0');
+    $('last').textContent=`Last checked ${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+    $('status').textContent='Version 0.4.0 is available.';},900);
+});
+let timer=null;
+$('go').addEventListener('click',()=>{
+  let v=0;$('bar').hidden=false;$('pct').hidden=false;$('go').disabled=true;$('later').textContent='Cancel';
+  timer=setInterval(()=>{v=Math.min(100,v+7);$('fill').style.width=v+'%';$('pct').textContent='Downloading… '+v+'%';
+    if(v>=100){clearInterval(timer);timer=null;$('pct').textContent='Starting the installer…';$('pct').className='done';}},120);
+});
+$('later').addEventListener('click',()=>{
+  if(timer){clearInterval(timer);timer=null;}
+  $('bar').hidden=true;$('pct').hidden=true;$('pct').className='meta';$('fill').style.width='0';$('go').disabled=false;$('later').textContent='Later';
+});
+}
+</script>
+</body>
+</html>

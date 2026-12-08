@@ -4,7 +4,10 @@ import 'package:package_info_plus/package_info_plus.dart';
 import '../config/sports.dart';
 import '../data/database.dart';
 import '../widgets/common.dart';
+import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../update/update_dialogs.dart';
+import '../update/updater.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key, required this.db});
@@ -18,6 +21,11 @@ class SettingsScreen extends StatefulWidget {
 class _SettingsScreenState extends State<SettingsScreen> {
   List<String>? _enabled;
   String _version = '';
+  late final Updater _updater = Updater(widget.db);
+  bool _autoUpdate = false;
+  DateTime? _lastCheck;
+  bool _checking = false;
+  String? _updateStatus;
 
   @override
   void initState() {
@@ -27,6 +35,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Future<void> _load() async {
     final enabled = await widget.db.getEnabledSportIds();
+    final auto = await _updater.autoCheckSetting();
+    final last = await _updater.lastCheck();
     String version = '';
     try {
       final info = await PackageInfo.fromPlatform();
@@ -38,7 +48,49 @@ class _SettingsScreenState extends State<SettingsScreen> {
     setState(() {
       _enabled = enabled;
       _version = version;
+      _autoUpdate = auto ?? false;
+      _lastCheck = last;
     });
+  }
+
+  Future<void> _setAutoUpdate(bool on) async {
+    await _updater.setAutoCheck(on);
+    if (mounted) setState(() => _autoUpdate = on);
+  }
+
+  Future<void> _checkNow() async {
+    setState(() {
+      _checking = true;
+      _updateStatus = null;
+    });
+    final check = await _updater.check();
+    final last = await _updater.lastCheck();
+    if (!mounted) return;
+    setState(() {
+      _checking = false;
+      _lastCheck = last;
+      if (check.error != null) {
+        _updateStatus = check.error;
+      } else if (check.hasUpdate) {
+        _updateStatus = 'Version ${check.release!.version} is available.';
+      } else {
+        _updateStatus =
+            'You have the latest version '
+            '(${check.currentVersion}).';
+      }
+    });
+    if (check.hasUpdate && mounted) {
+      await showUpdateDialog(context, _updater, check);
+    }
+  }
+
+  String _lastCheckText() {
+    final last = _lastCheck;
+    if (last == null) return 'Never checked';
+    final l = last.toLocal();
+    String two(int n) => n.toString().padLeft(2, '0');
+    return 'Last checked ${l.year}-${two(l.month)}-${two(l.day)} '
+        '${two(l.hour)}:${two(l.minute)}';
   }
 
   Future<void> _toggle(String id, bool on) async {
@@ -90,12 +142,68 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ),
             ),
             const SizedBox(height: Space.md),
+            SectionCard(
+              icon: Icons.system_update_alt,
+              title: 'App updates',
+              subtitle:
+                  'Get new versions from GitHub, where MBSA Athlete Hub is '
+                  'published. Only the version check is sent: no athlete data.',
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SwitchListTile(
+                    key: const ValueKey('auto-update-switch'),
+                    contentPadding: EdgeInsets.zero,
+                    title: const Text('Check for updates automatically'),
+                    subtitle: const Text('Once each time the app opens'),
+                    value: _autoUpdate,
+                    onChanged: _setAutoUpdate,
+                  ),
+                  const SizedBox(height: Space.sm),
+                  Wrap(
+                    spacing: Space.md,
+                    runSpacing: Space.sm,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      OutlinedButton.icon(
+                        key: const ValueKey('check-updates-now'),
+                        onPressed: _checking ? null : _checkNow,
+                        icon: _checking
+                            ? const SizedBox(
+                                width: 16,
+                                height: 16,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              )
+                            : const Icon(Icons.refresh),
+                        label: Text(
+                          _checking ? 'Checking…' : 'Check for updates now',
+                        ),
+                      ),
+                      Text(
+                        _lastCheckText(),
+                        style: text.bodySmall?.copyWith(
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                    ],
+                  ),
+                  if (_updateStatus != null) ...[
+                    const SizedBox(height: Space.sm),
+                    Text(_updateStatus!, key: const ValueKey('update-status')),
+                  ],
+                ],
+              ),
+            ),
+            const SizedBox(height: Space.md),
             const SectionCard(
               icon: Icons.lock_outline,
               title: 'Privacy',
               subtitle:
-                  'All athlete data is saved only on this device. '
-                  'Nothing is sent anywhere. PIN lock arrives in Phase 6.',
+                  'All athlete data is saved only on this device and is never '
+                  'sent anywhere. The only thing the app sends is the update '
+                  'check, and only if you allow it. PIN lock arrives in Phase 6.',
             ),
             const SizedBox(height: Space.md),
             SectionCard(

@@ -43,13 +43,24 @@ No admin password is needed. To uninstall: **Settings → Apps → Installed app
 
 ## Updating
 
-Download and install the newest file the same way. Your data stays in place.
+**From version 0.3.0 on, the app updates itself.**
 
-> **Early versions only:** until the Android signing key is set up, Android may say "App not installed" when updating. If so, uninstall the old version first. (There is no athlete data to lose yet.)
+1. The first time the app opens it asks **Check for updates automatically?** Tap **Yes, check** (you can change this later).
+2. When a new version is out, a box shows **What's new**. Tap **Download and install**.
+   - **Windows:** the app closes, installs the update and opens again by itself.
+   - **Android:** tap **Install** on Android's screen. The first time, Android asks you to allow **Install unknown apps** for MBSA Athlete Hub: turn it on, go back, and tap **Download and install** again.
+3. To check any time: **Settings** → **App updates** → **Check for updates now**.
+
+Only the version check goes online, never athlete data. Your data stays in place when you update.
+
+If you use the **portable** Windows copy, the update button opens the download page instead: download the new zip and unzip it over the old folder.
+
+> **Android, until the signing key is set up:** Android may say "App not installed" when updating. Do **not** uninstall to get around it, because uninstalling deletes the athletes saved on that phone. Set up the signing key first ([docs/android-signing.md](docs/android-signing.md)).
 
 ## Your data and privacy
 
 - Data is stored on the device in a local database. No account, no cloud, no tracking.
+- The only thing the app sends online is the optional update check (the request for the latest version number), and only if you allow it.
 - Android cloud backup is turned off for this app so athletes' info (including minors) is not copied to Google.
 - Backup/restore to a file and a PIN lock come in Phase 6.
 
