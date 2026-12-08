@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/database.dart';
 import '../screens/athletes/athletes_screen.dart';
 import '../screens/programs_screen.dart';
-import '../screens/progress_screen.dart';
+import '../screens/progress/progress_screen.dart';
 import '../screens/settings_screen.dart';
 import '../screens/testing/testing_screen.dart';
 import '../theme/app_colors.dart';

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MBSA progress and FMS guide</title>
+<meta name="claude:search" content="Design Sheet 05 for MBSA Athlete Hub in black, gold and teal. Three phone screens: a progress line chart of one athlete's 30-yard sprint with personal bests in gold, a ranked comparison of athletes with bars, and the FMS info sheet that explains a movement screen test in plain language. Sample data is made up.">
+<style>
+/* VOICE: shipped product screens, calm and exact.
+   IDEA: three phones in a row, like a flow.
+   PICTURE: the phones with a real line chart, bars and the explainer sheet.
+   COLOUR and TYPE: MBSA black, gold #F5B700, teal #2DD4BF; system UI font.
+   LAYOUT: title, scroller of phones with captions. */
+:root{color-scheme:dark;--bg:#0B0B0C;--sf:#141416;--sr:#1C1C1F;--bd:#26262B;--ink:#F5F5F4;--mut:#A1A1AA;--acc:#F5B700;--acc2:#2DD4BF;--soft:rgba(45,212,191,.15);--on:#0B0B0C;--ok:#4ADE80;--warn:#FB923C;--bad:#F87171;--page:#050506}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 "Segoe UI",Roboto,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1300px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0 0 8px;text-wrap:balance}
+.lead{color:var(--mut);margin:0 0 6px;max-width:66ch}.sample{color:var(--mut);font-size:13px;margin:0 0 22px}
+.flow{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 20px}
+.flow>figure{margin:0;flex:none;scroll-snap-align:start}
+figcaption{color:var(--mut);font-size:14px;margin-top:10px;max-width:300px}figcaption b{color:var(--ink);display:block}
+.phone{width:300px;height:620px;border-radius:36px;border:10px solid #000;background:var(--bg);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 60px -30px #000,0 0 0 1px var(--bd);font-size:13.5px;position:relative}
+.top{padding:16px 14px 8px;font-weight:700;font-size:17px;display:flex;gap:10px;align-items:center}
+.body{flex:1;overflow:auto;padding:0 12px 12px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--bd);border-radius:999px;overflow:hidden;margin-bottom:10px;font-size:12px;text-align:center}
+.seg span{padding:7px 0;color:var(--mut)}.seg .on{background:rgba(245,183,0,.18);color:var(--acc);font-weight:700}
+.dd{border:1px solid var(--bd);border-radius:10px;padding:8px 10px;margin-bottom:8px;display:flex;justify-content:space-between}.dd small{color:var(--mut);display:block;font-size:11px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:12px;margin-bottom:8px}
+.stats{display:flex;gap:16px;margin-bottom:8px}.n{font-size:22px;font-weight:800;color:var(--acc);font-variant-numeric:tabular-nums;line-height:1.1}.n.g{color:var(--ok)}.l{color:var(--mut);font-size:11px}
+svg text{fill:var(--mut);font-size:10px}
+.rk{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:12.5px}.rk i{font-style:normal;width:16px;color:var(--mut);font-weight:800}.rk i.g{color:var(--acc)}.rk .nm{width:84px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rk .bar{flex:1;height:18px}.rk .bar b{display:block;height:100%;border-radius:5px;background:rgba(45,212,191,.55)}.rk .bar b.g{background:var(--acc)}.rk .v{width:38px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:6px;margin-bottom:8px}.chip{border:1px solid var(--bd);border-radius:8px;padding:3px 9px;font-size:12px;color:var(--mut)}.chip.on{border-color:var(--acc);color:var(--acc);background:rgba(245,183,0,.12)}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.sheet{position:absolute;left:0;right:0;bottom:0;height:82%;background:var(--sf);border-radius:22px 22px 0 0;border-top:1px solid var(--bd);padding:8px 14px 14px;overflow:auto}
+.handle{width:36px;height:4px;border-radius:2px;background:var(--bd);margin:4px auto 12px}
+.hd{display:flex;gap:10px;align-items:center;font-weight:700;font-size:17px;margin-bottom:10px}.tile{width:32px;height:32px;border-radius:9px;background:var(--soft);display:grid;place-items:center;color:var(--acc2)}
+.ob{display:inline-block;border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;margin-bottom:4px}
+h4{color:var(--acc2);margin:12px 0 3px;font-size:13px}
+.sl{display:flex;gap:8px;margin:3px 0}.sl b{width:14px;flex:none}.c3{color:var(--ok)}.c2{color:var(--ink)}.c1{color:var(--warn)}.c0{color:var(--bad)}
+.ex{display:flex;justify-content:space-between;gap:8px;margin:2px 0}.ex em{font-style:normal;color:var(--acc);font-weight:600;white-space:nowrap}
+.bg{opacity:.5;padding:0 12px}
+</style>
+</head>
+<body>
+<div class="band">
+  <h1>Design Sheet 05: progress charts and the FMS guide</h1>
+  <p class="lead">See who is getting better at a glance, and explain every FMS test in plain words for coaches, parents and players.</p>
+  <p class="sample">Names and numbers are made-up samples.</p>
+  <div class="flow">
+
+  <figure><div class="phone">
+    <div class="top">Progress</div>
+    <div class="body">
+      <div class="seg"><span class="on">Athlete</span><span>Compare</span><span>Before/after</span></div>
+      <div class="dd"><div><small>Test</small>30-yd sprint (s)</div>▾</div>
+      <div class="dd"><div><small>Athlete</small>Ava Lopez</div>▾</div>
+      <div class="card">
+        <div class="stats"><div><div class="n">3.98</div><div class="l">Best (s)</div></div><div><div class="n">3.98</div><div class="l">Latest · Dec 7</div></div><div><div class="n g">+7.4%</div><div class="l">Since Aug 3</div></div></div>
+        <svg id="chart" viewBox="0 0 260 170" width="100%" role="img" aria-label="Line chart of 30-yard sprint times falling from 4.30 to 3.98 seconds"></svg>
+        <div class="l" style="margin-top:4px">Lower is better. Gold dots are personal bests.</div>
+      </div>
+    </div>
+  </div><figcaption><b>Athlete over time</b>Best, latest and % change on top, then the line. Tap a dot for its date and value.</figcaption></figure>
+
+  <figure><div class="phone">
+    <div class="top">Progress</div>
+    <div class="body">
+      <div class="seg"><span>Athlete</span><span class="on">Compare</span><span>Before/after</span></div>
+      <div class="dd"><div><small>Test</small>Exit velocity (mph)</div>▾</div>
+      <div class="chips"><span class="chip on">14U ▾</span><span class="chip">Team ▾</span></div>
+      <div class="card"><div class="l" style="margin-bottom:6px">Best result per athlete · higher is better</div><div id="rank"></div></div>
+    </div>
+  </div><figcaption><b>Compare athletes</b>Ranked bars. The leader is gold. Filter by age group or team.</figcaption></figure>
+
+  <figure><div class="phone">
+    <div class="top">FMS · Ava Lopez</div>
+    <div class="bg"><div class="card">Deep squat</div><div class="card">Hurdle step</div></div>
+    <div class="dim"></div>
+    <div class="sheet">
+      <div class="handle"></div>
+      <div class="hd"><span class="tile">ⓘ</span>Active straight leg raise</div>
+      <span class="ob">Open the full FMS guide</span>
+      <h4>What it checks</h4>How high one leg can lift while the other stays flat: hamstring flexibility and core control together.
+      <h4>How to score it</h4>
+      <div class="sl"><b class="c3">3</b>Raised ankle passes the middle of the down thigh.</div>
+      <div class="sl"><b class="c2">2</b>Ankle lands between mid-thigh and the knee.</div>
+      <div class="sl"><b class="c1">1</b>Ankle stays below the knee.</div>
+      <div class="sl"><b class="c0">0</b>Pain. Stop and refer out.</div>
+      <h4>Why it matters for players</h4>Sprinting, fielding ground balls and a long stride need hamstrings that lengthen while the core holds the pelvis still.
+      <h4>Corrective drills if it scores low</h4>
+      <div class="ex">Active leg lowering with strap<em>2 x 8 each</em></div>
+      <div class="ex">Supine hamstring floss<em>2 x 10 each</em></div>
+    </div>
+  </div><figcaption><b>FMS info card</b>Every test has an ⓘ. The sheet explains it in plain words and links to the full guide.</figcaption></figure>
+
+  </div>
+</div>
+<script>
+{
+const pts=[[0,4.30,0],[28,4.21,1],[63,4.24,0],[91,4.08,1],[126,3.98,1]];
+const W=260,H=170,L=36,B=22,T=10,R=8;
+const xs=d=>L+d/126*(W-L-R), ys=v=>T+(v-3.92)/(4.36-3.92)*(H-T-B);
+let g='';
+[4.0,4.1,4.2,4.3].forEach(v=>{g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+ys(v)+'" y2="'+ys(v)+'" stroke="#26262B"/><text x="4" y="'+(ys(v)+3)+'">'+v.toFixed(2)+'</text>'});
+const line=pts.map(p=>xs(p[0])+','+ys(p[1])).join(' ');
+g+='<polygon points="'+xs(0)+','+(H-B)+' '+line+' '+xs(126)+','+(H-B)+'" fill="rgba(45,212,191,.08)"/>';
+g+='<polyline points="'+line+'" fill="none" stroke="#2DD4BF" stroke-width="2.5"/>';
+pts.forEach(p=>{g+='<circle cx="'+xs(p[0])+'" cy="'+ys(p[1])+'" r="'+(p[2]?5.5:4)+'" fill="'+(p[2]?'#F5B700':'#2DD4BF')+'" stroke="#0B0B0C" stroke-width="2"/>'});
+g+='<text x="'+L+'" y="'+(H-6)+'">Aug 3, 2026</text><text x="'+(W-R)+'" y="'+(H-6)+'" text-anchor="end">Dec 7, 2026</text>';
+document.getElementById('chart').innerHTML=g;
+const rk=[['Marcus Bell',78.2],['Ava Lopez',74.6],['Jordan Reyes',71.0],['Eli Carter',69.3],['Noah Diaz',66.8],['Liam Ortiz',63.5]];
+const mx=78.2,mn=63.5;
+document.getElementById('rank').innerHTML=rk.map((r,i)=>'<div class="rk"><i class="'+(i?'':'g')+'">'+(i+1)+'</i><span class="nm">'+r[0]+'</span><span class="bar"><b class="'+(i?'':'g')+'" style="width:'+(25+75*(r[1]-mn)/(mx-mn)).toFixed(0)+'%"></b></span><span class="v">'+r[1].toFixed(1)+'</span></div>').join('');
+}
+</script>
+</body>
+</html>

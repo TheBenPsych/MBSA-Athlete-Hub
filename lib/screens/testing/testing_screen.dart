@@ -5,6 +5,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
 import 'fms_entry_screen.dart';
+import 'fms_guide_screen.dart';
 import 'test_entry_screen.dart';
 import 'test_picker.dart';
 
@@ -77,6 +78,16 @@ class TestingScreen extends StatelessWidget {
                   ],
                 ),
               ),
+            ),
+          ),
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton.icon(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const FmsGuideScreen()),
+              ),
+              icon: const Icon(Icons.menu_book_outlined),
+              label: const Text('FMS guide: what each test means'),
             ),
           ),
           for (final cat in TestCategory.values) ...[

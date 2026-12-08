@@ -3,6 +3,15 @@
 All notable changes to MBSA Athlete Hub. The newest version is at the top.
 The release workflow copies the section for each version into the GitHub Release "What's new".
 
+## [0.4.0] - 2026-12-08
+
+### Added
+- **Progress tab** with three views:
+  - **Athlete:** a line chart of any test over time. Gold dots mark personal bests. Shows best, latest and % change since the first test.
+  - **Compare:** every athlete ranked on a test with bars, filtered by age group or team.
+  - **Before/after:** pick two test days and see each athlete's change, the group's average change and how many improved.
+- **FMS guide:** an ⓘ button on every FMS test explains what it checks, how to do it, how to score it, why it matters for players, and the corrective drills. A full **FMS guide** page is linked from the Testing tab, the FMS entry screen and the FMS results.
+
 ## [0.3.0] - 2026-12-08
 
 ### Added

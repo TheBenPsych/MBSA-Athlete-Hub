@@ -2,7 +2,9 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mbsa_athlete_hub/app.dart';
+import 'package:mbsa_athlete_hub/data/app_scope.dart';
 import 'package:mbsa_athlete_hub/data/database.dart';
+import 'package:mbsa_athlete_hub/screens/testing/fms_entry_screen.dart';
 
 void main() {
   late AppDatabase db;
@@ -121,6 +123,85 @@ void main() {
     await settle();
     final saved = await tester.runAsync(() => db.resultsForTest('sprint_30yd'));
     expect(saved!.single.value, 4.05);
+    await finish(tester);
+  });
+
+  testWidgets('progress shows chart, ranking and before/after', (tester) async {
+    tester.view.physicalSize = const Size(500, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    Future<void> settle() async {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    await tester.runAsync(() async {
+      final a = await db.addAthlete(
+        AthletesCompanion.insert(firstName: 'Ava', lastName: 'Lopez'),
+      );
+      final b = await db.addAthlete(
+        AthletesCompanion.insert(firstName: 'Ben', lastName: 'Ruiz'),
+      );
+      await db.addTestResults([
+        for (final (id, day, v) in [
+          (a, 1, 4.3),
+          (a, 20, 4.1),
+          (b, 1, 4.0),
+          (b, 20, 3.9),
+        ])
+          TestResultsCompanion.insert(
+            athleteId: id,
+            testId: 'sprint_30yd',
+            value: v,
+            testedOn: DateTime(2026, 11, day),
+          ),
+      ]);
+    });
+
+    await tester.pumpWidget(MbsaAthleteHubApp(db: db));
+    await settle();
+    await tester.tap(find.text('Progress'));
+    await settle();
+    expect(find.textContaining('Gold dots are personal bests'), findsOneWidget);
+
+    await tester.tap(find.text('Compare'));
+    await settle();
+    expect(find.text('Ben Ruiz'), findsOneWidget);
+
+    await tester.tap(find.text('Before/after'));
+    await settle();
+    expect(find.text('2/2'), findsOneWidget);
+    await finish(tester);
+  });
+
+  testWidgets('FMS info card explains a test', (tester) async {
+    tester.view.physicalSize = const Size(500, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    final athlete = await tester.runAsync(() async {
+      final id = await db.addAthlete(
+        AthletesCompanion.insert(firstName: 'Ava', lastName: 'Lopez'),
+      );
+      return (await db.activeAthletes()).firstWhere((a) => a.id == id);
+    });
+    await tester.pumpWidget(
+      AppScope(
+        db: db,
+        child: MaterialApp(home: FmsEntryScreen(athlete: athlete!)),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('info-deepSquat')));
+    await tester.pumpAndSettle();
+    expect(find.text('What it checks'), findsOneWidget);
+    expect(find.text('Open the full FMS guide'), findsOneWidget);
+    await tester.tap(find.text('Open the full FMS guide'));
+    await tester.pumpAndSettle();
+    expect(find.text('How the movement screen works'), findsOneWidget);
     await finish(tester);
   });
 }
