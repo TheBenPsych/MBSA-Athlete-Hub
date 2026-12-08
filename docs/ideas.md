@@ -18,7 +18,7 @@ Researched 2026-12-08. This is a list of ideas, not promises. Nothing here gets 
 | [BridgeAthletic](https://bridgeathletic.com/llms.txt) | Programs for pro and college teams | Loads set as a % of each athlete's max that update by themselves, a tablet view to run a live session, exercise swaps (easier/harder) |
 | [Volt Athletics](https://voltathletics.com/strength-coaches) | Programs that build themselves | Auto-built sport programs, estimated maxes, a readiness survey (sleep, soreness, energy), CSV export |
 | [CoachNow](https://coachnow.com/video) | Video coaching | Side-by-side video ("Versus"), drawing angles and lines on video, slow motion, voice-over |
-| Driveline TRAQ | Baseball training system | Throwing and hitting reports, daily workouts, progress over time |
+| [Driveline TRAQ](https://sourceforge.net/app/traq-driveline-baseball/iphone/) | Baseball training system | Throwing and hitting reports, daily workouts, progress over time |
 | [Blast Motion](https://blastmotion.com/?p=1079) | Bat swing sensor | Player and team reports, red bars where a player is below target, CSV/Excel export |
 | Rapsodo / HitTrax | Pitch and hit tracking | Player "report cards" with big key numbers, data you can export |
 | [Diamond Kinetics](https://diamondkinetics.com/membership) | Swing sensor for youth | Games, challenges, XP points and leaderboards that keep kids coming back |
