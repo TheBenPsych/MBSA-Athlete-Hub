@@ -8,6 +8,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../../util/format.dart';
 import '../../widgets/common.dart';
+import 'fms_guide_screen.dart';
 import 'fms_result_screen.dart';
 
 /// Enter a movement screen for one athlete.
@@ -174,6 +175,18 @@ class _FmsEntryScreenState extends State<FmsEntryScreen> {
               '0 = pain. Score left and right separately where shown.',
               style: TextStyle(color: AppColors.textSecondary),
             ),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const FmsGuideScreen(),
+                  ),
+                ),
+                icon: const Icon(Icons.menu_book_outlined),
+                label: const Text('How the screen works'),
+              ),
+            ),
             const SizedBox(height: Space.md),
             for (final t in FmsTest.values)
               Padding(
@@ -184,8 +197,23 @@ class _FmsEntryScreenState extends State<FmsEntryScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(t.label, style: text.titleMedium),
-                        const SizedBox(height: Space.sm),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(t.label, style: text.titleMedium),
+                            ),
+                            IconButton(
+                              key: ValueKey('info-${t.name}'),
+                              tooltip: 'What is this test?',
+                              icon: const Icon(
+                                Icons.info_outline,
+                                color: AppColors.accentAlt,
+                              ),
+                              onPressed: () => showFmsInfo(context, t),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: Space.xs),
                         if (t.bilateral)
                           Wrap(
                             spacing: Space.lg,

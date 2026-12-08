@@ -192,6 +192,14 @@ class AppDatabase extends _$AppDatabase {
   Future<List<TestResult>> resultsForTest(String testId) =>
       (select(testResults)..where((r) => r.testId.equals(testId))).get();
 
+  /// Every result for every test, oldest first. Used by Progress.
+  Stream<List<TestResult>> watchAllResults() =>
+      (select(testResults)..orderBy([
+            (r) => OrderingTerm.asc(r.testedOn),
+            (r) => OrderingTerm.asc(r.id),
+          ]))
+          .watch();
+
   Future<void> deleteTestResult(int id) =>
       (delete(testResults)..where((r) => r.id.equals(id))).go();
 
