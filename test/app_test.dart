@@ -144,6 +144,11 @@ void main() {
     // Record a test from the Testing tab
     await tester.tap(find.text('Testing'));
     await settle();
+    await tester.scrollUntilVisible(
+      find.text('30-yd sprint'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.tap(find.text('30-yd sprint'));
     await settle();
     final athletes = await tester.runAsync(db.activeAthletes);
@@ -279,6 +284,11 @@ void main() {
     await settle();
     await tester.tap(find.text('Testing'));
     await settle();
+    await tester.scrollUntilVisible(
+      find.text('30-yd sprint'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.tap(find.text('30-yd sprint'));
     await settle();
 

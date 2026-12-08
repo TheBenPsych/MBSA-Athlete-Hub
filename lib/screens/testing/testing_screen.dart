@@ -4,6 +4,7 @@ import '../../config/test_library.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
+import 'battery_section.dart';
 import 'fms_entry_screen.dart';
 import 'fms_guide_screen.dart';
 import 'test_entry_screen.dart';
@@ -90,6 +91,7 @@ class TestingScreen extends StatelessWidget {
               label: const Text('FMS guide: what each test means'),
             ),
           ),
+          const BatterySection(),
           for (final cat in TestCategory.values) ...[
             Padding(
               padding: const EdgeInsets.fromLTRB(
