@@ -8,7 +8,10 @@ You will end up with 3 values to paste into GitHub Secrets. They are not passwor
 your Google account, and the repository code never contains them.
 
 ## Part A: Register the app with Google (computer, any browser)
-1. Open **https://console.cloud.google.com/projectcreate** and sign in with the Google account whose Drive you want to use.
+**Who does what:** Ben does Parts A to C once, with his own Google account. This only registers the app.
+The data goes to whichever Google account signs in **inside the app** (the owner's), so the owner never needs this console.
+
+1. Open **https://console.cloud.google.com/projectcreate** and sign in with your own Google account.
    - If asked, accept the Terms of Service.
    - **Project name:** `MBSA Athlete Hub`. Click **Create**. Wait a few seconds until the bell icon says it's done.
 2. Make sure the new project is selected (its name is shown at the top left). Open
@@ -21,7 +24,7 @@ your Google account, and the repository code never contains them.
 4. Open **https://console.cloud.google.com/auth/scopes** and click **Add or remove scopes**.
    - In the filter box type `drive.appdata`, tick the row `.../auth/drive.appdata`, click **Update**, then **Save** at the bottom.
 5. Open **https://console.cloud.google.com/auth/audience** and click **Publish app**, then **Confirm**.
-   (Without this, Google signs you out of sync every 7 days. The only permission is the app's own hidden folder, so Google doesn't need to review it.)
+   (This is not an app store: nothing is listed anywhere. It lets any Google account, like the owner's, sign in, and stops Google from signing you out of sync every 7 days. The only permission is the app's own hidden folder, so Google doesn't need to review it.)
 
 ## Part B: Make the Windows and Android sign-in ids
 6. Open **https://console.cloud.google.com/auth/clients** and click **Create client**.
@@ -40,7 +43,7 @@ your Google account, and the repository code never contains them.
    - `GOOGLE_WEB_CLIENT_ID`: the Client ID from step 7
 10. Delete the note with the values. Tell Claude **"Google secrets added"**. Claude then publishes a new version with Sync switched on.
 
-## Then, in the app
+## Then, in the app (whoever's Drive should hold the data signs in here)
 - **Computer first:** Settings › Sync between devices › **Set up sync** › **Sign in with Google**. Your browser opens; pick your account and click **Continue**/**Allow**. Come back to the app and choose a sync passphrase. **Write it down.**
 - **Phone:** same steps, then type the same passphrase. Everything from the computer appears on the phone, and from then on changes go both ways.
 - If Google shows "Google hasn't verified this app", click **Advanced**, then **Go to MBSA Athlete Hub**. That is your own app; it is safe.
