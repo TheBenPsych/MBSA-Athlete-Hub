@@ -33,6 +33,9 @@ Future<Map<String, Object?>> exportSnapshot(AppDatabase db) async {
   final injuries = await db.select(db.injuries).get();
   final notes = await db.select(db.coachNotes).get();
   final grades = await db.select(db.skillGrades).get();
+  final contacts = await db.select(db.clientContacts).get();
+  final followUps = await db.select(db.followUps).get();
+  final logs = await db.select(db.contactLogs).get();
 
   Map<String, Object?> child(Map<String, dynamic> json, int athleteId) {
     json.remove('id');
@@ -51,6 +54,11 @@ Future<Map<String, Object?>> exportSnapshot(AppDatabase db) async {
     'injuries': [for (final i in injuries) child(i.toJson(), i.athleteId)],
     'coachNotes': [for (final n in notes) child(n.toJson(), n.athleteId)],
     'skillGrades': [for (final g in grades) child(g.toJson(), g.athleteId)],
+    'clientContacts': [
+      for (final c in contacts) child(c.toJson(), c.athleteId),
+    ],
+    'followUps': [for (final f in followUps) child(f.toJson(), f.athleteId)],
+    'contactLogs': [for (final l in logs) child(l.toJson(), l.athleteId)],
   };
 }
 
@@ -221,6 +229,59 @@ Future<MergeResult> mergeSnapshot(
           .into(db.skillGrades)
           .insert(r.toCompanion(true).copyWith(id: const Value.absent())),
       (id, r) => (db.update(db.skillGrades)..where((t) => t.id.equals(id)))
+          .write(r.toCompanion(true).copyWith(id: const Value.absent())),
+      (r) => r.changedAt,
+    );
+
+    // Added in app version 0.10 (database version 6).
+    await mergeChildren<ClientContact>(
+      'clientContacts',
+      ClientContact.fromJson,
+      (r) async {
+        final l = await (db.select(
+          db.clientContacts,
+        )..where((t) => t.syncId.equals(r.syncId))).getSingleOrNull();
+        return l == null ? null : (id: l.id, changedAt: l.changedAt);
+      },
+      (r) => db
+          .into(db.clientContacts)
+          .insert(r.toCompanion(true).copyWith(id: const Value.absent())),
+      (id, r) => (db.update(db.clientContacts)..where((t) => t.id.equals(id)))
+          .write(r.toCompanion(true).copyWith(id: const Value.absent())),
+      (r) => r.changedAt,
+    );
+
+    await mergeChildren<FollowUp>(
+      'followUps',
+      FollowUp.fromJson,
+      (r) async {
+        final l = await (db.select(
+          db.followUps,
+        )..where((t) => t.syncId.equals(r.syncId))).getSingleOrNull();
+        return l == null ? null : (id: l.id, changedAt: l.changedAt);
+      },
+      (r) => db
+          .into(db.followUps)
+          .insert(r.toCompanion(true).copyWith(id: const Value.absent())),
+      (id, r) => (db.update(db.followUps)..where((t) => t.id.equals(id))).write(
+        r.toCompanion(true).copyWith(id: const Value.absent()),
+      ),
+      (r) => r.changedAt,
+    );
+
+    await mergeChildren<ContactLog>(
+      'contactLogs',
+      ContactLog.fromJson,
+      (r) async {
+        final l = await (db.select(
+          db.contactLogs,
+        )..where((t) => t.syncId.equals(r.syncId))).getSingleOrNull();
+        return l == null ? null : (id: l.id, changedAt: l.changedAt);
+      },
+      (r) => db
+          .into(db.contactLogs)
+          .insert(r.toCompanion(true).copyWith(id: const Value.absent())),
+      (id, r) => (db.update(db.contactLogs)..where((t) => t.id.equals(id)))
           .write(r.toCompanion(true).copyWith(id: const Value.absent())),
       (r) => r.changedAt,
     );

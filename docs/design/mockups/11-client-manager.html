@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MBSA client manager</title>
+<meta name="claude:search" content="Design Sheet 11 for MBSA Athlete Hub in black, gold and teal: athletes list with status filter and follow-ups due button, a profile with client status, contacts, follow-ups and contact log, and the all-clients follow-ups list. Sample names are made up.">
+<style>
+:root{color-scheme:dark;--bg:#0B0B0C;--sf:#141416;--sr:#1C1C1F;--bd:#26262B;--ink:#F5F5F4;--mut:#A1A1AA;--acc:#F5B700;--acc2:#2DD4BF;--ok:#4ADE80;--warn:#FB923C;--bad:#F87171;--page:#050506}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 "Segoe UI",Roboto,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1400px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0 0 8px}
+.lead{color:var(--mut);margin:0 0 6px;max-width:66ch}.sample{color:var(--mut);font-size:13px;margin:0 0 22px}
+.row{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+figure{margin:0;width:min(340px,100%)}
+.dev{background:var(--bg);border:1px solid var(--bd);border-radius:28px;padding:12px;box-shadow:0 20px 50px #0008}
+.scr{background:var(--bg);border-radius:18px;overflow:hidden}
+.bar{padding:14px 16px;border-bottom:1px solid var(--bd);font-weight:600}
+.body{padding:14px;display:flex;flex-direction:column;gap:10px}
+.h{font-size:22px;font-weight:700;display:flex;justify-content:space-between;align-items:end}.h small{font-size:13px;color:var(--mut);font-weight:400}
+.ob{border:1px solid var(--bd);border-radius:12px;padding:8px 12px;font-size:14px;display:flex;gap:8px;align-items:center}.ob .d{color:var(--bad)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{border:1px solid var(--bd);border-radius:8px;padding:4px 10px;font-size:13px}.chip.on{border-color:var(--acc);color:var(--acc)}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:12px}
+.li{display:flex;align-items:center;gap:10px}
+.av{width:36px;height:36px;border-radius:50%;background:var(--sr);display:grid;place-items:center;font-size:12px;color:var(--acc);flex:none}
+.li b{flex:1;font-size:15px}
+.pill{font-size:11px;border-radius:6px;padding:2px 7px;font-weight:600}
+.lead-p{background:#2DD4BF26;color:var(--acc2)}.pause{background:#FB923C26;color:var(--warn)}.cur{background:#4ADE8026;color:var(--ok)}.out{background:#F8717126;color:var(--bad)}
+.cal{color:var(--bad)}
+.ct{display:flex;justify-content:space-between;align-items:center;font-weight:600}.ct .btn{background:#2DD4BF26;color:var(--acc2);border-radius:10px;padding:4px 10px;font-size:13px}
+.sub{color:var(--mut);font-size:12px}
+.st{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.st span{border:1px solid var(--bd);border-radius:8px;padding:4px 9px;font-size:13px}.st .sel{border-color:var(--ok);color:var(--ok);background:#4ADE8018}
+.item{display:flex;gap:10px;padding:6px 0;font-size:14px}.item .ic{color:var(--acc2)}
+.box{width:18px;height:18px;border:2px solid var(--mut);border-radius:4px;flex:none;margin-top:2px}
+.over{color:var(--bad)}.today{color:var(--acc)}.week{color:var(--acc2)}
+.grp{font-weight:700;font-size:13px;margin-top:4px}
+figcaption{color:var(--mut);font-size:13px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="band">
+<h1>Client Manager</h1>
+<p class="lead">Each athlete is also a client: a status, the people to call, follow-ups with due dates, and a log of every conversation.</p>
+<p class="sample">Sample names are made up.</p>
+<div class="row">
+<figure><div class="dev"><div class="scr"><div class="bar">Athletes</div><div class="body">
+<div class="h">Athletes<small>42 active</small></div>
+<div class="ob"><span class="d">▣</span>Follow-ups: 3 clients due</div>
+<div class="chips"><span class="chip">Age group</span><span class="chip on">Status: Lead</span><span class="chip">Follow-up due</span><span class="chip">Archived</span></div>
+<div class="card li"><span class="av">JR</span><b>Jordan Reyes</b><span class="cal">▣</span><span class="pill lead-p">Lead</span></div>
+<div class="card li"><span class="av">MK</span><b>Maya Kim</b><span class="pill lead-p">Lead</span></div>
+<div class="card li"><span class="av">TB</span><b>Theo Brooks</b><span class="cal">▣</span><span class="pill lead-p">Lead</span><span class="pill out">Out</span></div>
+</div></div></div><figcaption>Athletes list: filter by status or "Follow-up due". Lead and Paused show a badge; a red calendar means a follow-up is due.</figcaption></figure>
+
+<figure><div class="dev"><div class="scr"><div class="bar">Jordan Reyes</div><div class="body">
+<div class="card"><div class="ct">Client<span class="btn">+ Contact</span></div>
+<div class="st"><span>Lead</span><span class="sel">Current</span><span>Paused</span><span>Former</span></div>
+<div class="item"><span class="ic">⛨</span><div>Ana Reyes<div class="sub">Guardian (profile) · 555-0142</div></div></div>
+<div class="item"><span class="ic">☺</span><div>Luis Reyes<div class="sub">Parent · 555-0187 · best after 5 pm</div></div></div></div>
+<div class="card"><div class="ct">Follow-ups<span class="btn">+ Add</span></div>
+<div class="item"><span class="box"></span><div>Send winter schedule<div class="sub over">Dec 6 · 2 days late</div></div></div>
+<div class="item"><span class="box"></span><div>Re-test 60-yd<div class="sub week">Dec 14 · In 6 days</div></div></div></div>
+<div class="card"><div class="ct">Contact log<span class="btn">+ Log</span></div>
+<div class="item"><span class="ic">✆</span><div>Wants 2 lessons a week in January<div class="sub">Dec 3 · Call · with Mom</div></div></div></div>
+</div></div></div><figcaption>Profile: tap a status to change it (empty status follows Archive). Contacts, follow-ups with a done box, and the contact log.</figcaption></figure>
+
+<figure><div class="dev"><div class="scr"><div class="bar">Follow-ups</div><div class="body">
+<div class="grp over">Overdue (1)</div>
+<div class="card"><div class="item"><span class="box"></span><div>Jordan Reyes: Send winter schedule<div class="sub over">Dec 6 · 2 days late</div></div></div></div>
+<div class="grp today">Today (2)</div>
+<div class="card"><div class="item"><span class="box"></span><div>Theo Brooks: Check elbow progress<div class="sub today">Dec 8 · Today</div></div></div>
+<div class="item"><span class="box"></span><div>Maya Kim: Offer trial lesson<div class="sub today">Dec 8 · Today</div></div></div></div>
+<div class="grp week">Next 7 days (1)</div>
+<div class="card"><div class="item"><span class="box"></span><div>Jordan Reyes: Re-test 60-yd<div class="sub week">Dec 14 · In 6 days</div></div></div></div>
+</div></div></div><figcaption>All clients' follow-ups, overdue first. Tick to mark done.</figcaption></figure>
+</div>
+</div>
+</body>
+</html>

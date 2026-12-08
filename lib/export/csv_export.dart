@@ -1,4 +1,5 @@
 import '../care/care.dart';
+import '../clients/clients.dart';
 import '../config/test_library.dart';
 import '../skills/grading.dart';
 import '../skills/skill_library.dart';
@@ -243,3 +244,79 @@ String exportFileName(String what, String ext) =>
 
 /// Today's date for headers.
 String todayLabel() => formatDate(DateTime.now());
+
+/// One row per client with status, contacts, next follow-up and last contact.
+String clientsCsv(
+  List<Athlete> athletes,
+  List<ClientContact> contacts,
+  List<FollowUp> followUps,
+  List<ContactLog> logs,
+) {
+  final next = nextFollowUpByAthlete(followUps);
+  final lastContact = <int, DateTime>{};
+  for (final l in logs) {
+    final cur = lastContact[l.athleteId];
+    if (cur == null || l.loggedOn.isAfter(cur)) {
+      lastContact[l.athleteId] = l.loggedOn;
+    }
+  }
+  return toCsv([
+    [
+      'First name',
+      'Last name',
+      'Status',
+      'Team',
+      'Athlete phone',
+      'Athlete email',
+      'Guardian',
+      'Guardian phone',
+      'Guardian email',
+      'Other contacts',
+      'Next follow-up',
+      'Follow-up reason',
+      'Last contact',
+    ],
+    for (final a in athletes)
+      [
+        a.firstName,
+        a.lastName,
+        clientStatusOption(clientStatusOf(a)).label,
+        a.team,
+        a.phone,
+        a.email,
+        a.guardianName,
+        a.guardianPhone,
+        a.guardianEmail,
+        [
+          for (final c in contacts)
+            if (c.athleteId == a.id)
+              [
+                c.name,
+                '(${contactRelation(c.relation).label})',
+                if (c.phone.isNotEmpty) c.phone,
+                if (c.email.isNotEmpty) c.email,
+              ].join(' '),
+        ].join('; '),
+        _isoDay(next[a.id]?.dueOn),
+        next[a.id]?.reason ?? '',
+        _isoDay(lastContact[a.id]),
+      ],
+  ]);
+}
+
+String contactLogCsv(List<Athlete> athletes, List<ContactLog> rows) {
+  final byId = {for (final a in athletes) a.id: a};
+  return toCsv([
+    ['Date', 'First name', 'Last name', 'How', 'With', 'Summary'],
+    for (final r in rows)
+      if (byId[r.athleteId] != null)
+        [
+          _isoDay(r.loggedOn),
+          byId[r.athleteId]!.firstName,
+          byId[r.athleteId]!.lastName,
+          contactMethod(r.method).label,
+          r.withWhom,
+          r.summary,
+        ],
+  ]);
+}

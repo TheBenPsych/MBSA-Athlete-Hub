@@ -8,8 +8,17 @@ import 'package:mbsa_athlete_hub/data/database.dart';
 import 'package:mbsa_athlete_hub/sync/sync_data.dart';
 import 'package:sqlite3/sqlite3.dart';
 
-/// Undo what database version 5 added, to fake an older database.
+/// Undo what database version 6 added (Client Manager).
+void dropVersion6(Database raw) {
+  raw.execute('DROP TABLE client_contacts;');
+  raw.execute('DROP TABLE follow_ups;');
+  raw.execute('DROP TABLE contact_logs;');
+  raw.execute('ALTER TABLE athletes DROP COLUMN client_status;');
+}
+
+/// Undo what database versions 5 and 6 added, to fake an older database.
 void dropVersion5(Database raw) {
+  dropVersion6(raw);
   raw.execute('DROP TABLE skill_grades;');
   raw.execute('ALTER TABLE athletes DROP COLUMN sex;');
   for (final c in const [

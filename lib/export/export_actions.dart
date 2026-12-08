@@ -109,6 +109,15 @@ Future<void> exportCsv(
       csv = skillGradesCsv(athletes, await db.allSkillGrades());
     case 'notes':
       csv = notesCsv(athletes, await db.allCoachNotes());
+    case 'clients':
+      csv = clientsCsv(
+        athletes,
+        await db.allContacts(),
+        await db.allFollowUps(),
+        await db.allContactLogs(),
+      );
+    case 'contact_log':
+      csv = contactLogCsv(athletes, await db.allContactLogs());
     default:
       csv = fmsCsv(athletes, await db.allFmsScreens());
   }
