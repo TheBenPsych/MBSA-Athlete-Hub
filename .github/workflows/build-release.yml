@@ -51,7 +51,19 @@ jobs:
           flutter-version: '3.50.2'
           cache: true
       - run: flutter pub get
-      - run: flutter build windows --release
+      - name: Build app
+        # Google sign-in ids for Sync come from GitHub Secrets (see
+        # docs/google-sync-setup.md). Without them the app builds fine and
+        # the Sync card says it is not switched on yet.
+        shell: pwsh
+        env:
+          GOOGLE_DESKTOP_CLIENT_ID: ${{ secrets.GOOGLE_DESKTOP_CLIENT_ID }}
+          GOOGLE_DESKTOP_CLIENT_SECRET: ${{ secrets.GOOGLE_DESKTOP_CLIENT_SECRET }}
+        run: |
+          flutter build windows --release `
+            "--dart-define=GOOGLE_DESKTOP_CLIENT_ID=$env:GOOGLE_DESKTOP_CLIENT_ID" `
+            "--dart-define=GOOGLE_DESKTOP_CLIENT_SECRET=$env:GOOGLE_DESKTOP_CLIENT_SECRET"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Install Inno Setup
         shell: pwsh
         run: |
@@ -108,8 +120,15 @@ jobs:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          GOOGLE_WEB_CLIENT_ID: ${{ secrets.GOOGLE_WEB_CLIENT_ID }}
         run: |
-          flutter build apk --release
+          # Google sign-in on Android only works with the release signing key,
+          # so Sync is switched on only when both are set up.
+          DEFINES=""
+          if [ -n "$ANDROID_KEYSTORE_PATH" ] && [ -n "$GOOGLE_WEB_CLIENT_ID" ]; then
+            DEFINES="--dart-define=GOOGLE_WEB_CLIENT_ID=$GOOGLE_WEB_CLIENT_ID"
+          fi
+          flutter build apk --release $DEFINES
           mkdir -p dist
           cp build/app/outputs/flutter-apk/app-release.apk "dist/MBSA-Athlete-Hub-${{ needs.version.outputs.version }}.apk"
       - uses: actions/upload-artifact@v4

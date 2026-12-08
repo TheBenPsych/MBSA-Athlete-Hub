@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MBSA sync screens</title>
+<meta name="claude:search" content="Design Sheet mockup for syncing athlete data between a computer and a phone in MBSA Athlete Hub, in the Dugout Dark style. Shows the Sync card in Settings, the Google sign-in explanation, the passphrase dialog and the synced state. Click the buttons to walk through set-up.">
+<style>
+/* VOICE: a shipped product mock-up, calm and exact.
+   IDEA: the four real moments of setting up sync, in order, as the coach meets them.
+   PICTURE: four phone-width frames side by side, all clickable.
+   COLOUR and TYPE: MBSA gold, teal and black from lib/theme/app_colors.dart; system UI font.
+   LAYOUT: title, the four frames, then notes on desktop vs phone and privacy. */
+
+:root{color-scheme:dark;--bg:#0B0B0C;--sf:#141416;--sr:#1C1C1F;--bd:#26262B;--ink:#F5F5F4;--mut:#A1A1AA;--acc:#F5B700;--acc2:#2DD4BF;--soft:rgba(45,212,191,.15);--on:#0B0B0C;--ok:#4ADE80;--bad:#F87171;--page:#050506}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 "Segoe UI",Roboto,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0 0 8px;text-wrap:balance}
+h2{font-size:20px;margin:0 0 8px}
+.lead{color:var(--mut);margin:0 0 28px;max-width:66ch}
+.stage{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;align-items:start}
+.step{font-size:13px;color:var(--acc2);font-weight:700;margin:0 0 8px}
+.frame{background:var(--bg);border:1px solid var(--bd);border-radius:20px;min-height:560px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--bd);font-weight:600}
+.logo{width:30px;height:30px;border-radius:8px;background:var(--acc);color:var(--on);font-weight:900;font-size:12px;display:grid;place-items:center}
+.body{padding:16px;flex:1;display:flex;flex-direction:column;gap:12px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:16px}
+.ch{display:flex;gap:12px;align-items:flex-start}
+.tile{width:40px;height:40px;border-radius:10px;background:var(--soft);color:var(--acc2);display:grid;place-items:center;flex:none}
+.tile svg,.dlg .ic svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+.ct{font-weight:600}.cs{color:var(--mut);font-size:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.row small{display:block;color:var(--mut);font-size:13px}
+.sw{all:unset;cursor:pointer;width:52px;height:32px;border-radius:16px;background:var(--sr);border:2px solid var(--bd);position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:6px;left:6px;width:16px;height:16px;border-radius:50%;background:var(--mut);transition:.2s}
+.sw[aria-checked=true]{background:var(--acc2);border-color:var(--acc2)}
+.sw[aria-checked=true]::after{left:26px;width:20px;height:20px;top:4px;background:var(--on)}
+.btn{all:unset;cursor:pointer;min-height:44px;padding:0 18px;border-radius:22px;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+.btn:focus-visible,.sw:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+.out{border:1px solid var(--bd);color:var(--acc2)}
+.fill{background:var(--acc);color:var(--on)}
+.txt{color:var(--acc2)}
+.btn[disabled]{opacity:.45;cursor:default}
+.meta{color:var(--mut);font-size:13px}
+.ghost{opacity:.35}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px}
+.dlg{background:var(--sr);border-radius:24px;padding:22px;width:100%;max-height:100%;overflow:auto}
+.dlg .ic{display:flex;justify-content:center;margin-bottom:10px}
+.dlg h3{margin:0 0 10px;font-size:20px;text-align:center;text-wrap:balance}
+.dlg p{margin:0 0 10px;font-size:14px;color:var(--ink)}
+.dlg .mut{color:var(--mut)}
+.acts{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:12px}
+.nh{color:var(--acc2);font-size:13px;font-weight:600;margin:8px 0 4px}
+ul{margin:0;padding-left:18px;font-size:14px}
+.bar{height:6px;border-radius:3px;background:var(--bd);overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;width:0;background:var(--acc2)}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:36px}
+.notes p,.notes li{color:var(--mut);font-size:15px}
+.done{color:var(--ok);font-size:14px}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.frame{max-width:420px}.notes{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.sw::after{transition:none}}
+
+.field{display:block;background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:14px;color:var(--mut)}
+.field b{display:block;color:var(--ink);font-weight:400;letter-spacing:3px}
+.warn{color:#FB923C;font-size:14px}
+@media(max-width:1100px){.stage{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="band">
+<h1>Sync: the same athletes on your computer and phone</h1>
+<p class="lead">Design Sheet 05. Sync keeps a passphrase-locked copy in a hidden folder of your own Google Drive. Each device merges the other's changes when the app opens and shortly after you save something. Click through the set-up below.</p>
+<div class="stage">
+ <div><p class="step">1 · Settings, before set-up</p>
+  <div class="frame"><div class="top"><span class="logo">MB</span>Settings</div>
+   <div class="body"><div class="card"><div class="ch"><div class="tile"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg></div><div><div class="ct">Sync between devices</div><div class="cs">Keep the same athletes and results on your computer and phone. Data is locked with a passphrase only you know and kept in a hidden folder of your own Google Drive.</div></div></div>
+   <p style="margin:14px 0 0"><button class="btn fill" id="b1">Set up sync</button></p></div>
+   <div class="card ghost"><div class="ct">App updates</div><div class="cs">Check for updates automatically</div></div></div></div></div>
+ <div><p class="step">2 · What sync does</p>
+  <div class="frame"><div class="top"><span class="logo">MB</span>Settings</div><div class="body ghost"></div>
+   <div class="scrim"><div class="dlg" role="dialog" aria-labelledby="t2"><div class="ic" style="color:var(--acc2)"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg></div>
+    <h3 id="t2">Sync with your Google Drive</h3>
+    <p>Your athletes and results will be copied to a hidden folder in your own Google Drive, so your computer and phone can share them.</p>
+    <ul><li>Everything is locked with a sync passphrase you choose. Google cannot read it.</li><li>The app only sees its own hidden folder, not your other files.</li><li>Data also stays on each device, so the app works offline.</li></ul>
+    <p class="mut" style="margin-top:10px">Write the passphrase down. If it is lost, the Drive copy cannot be opened (data on your devices is kept).</p>
+    <div class="acts"><button class="btn txt">Cancel</button><button class="btn fill" id="b2">Sign in with Google</button></div></div></div></div></div>
+ <div><p class="step">3 · Passphrase (first device)</p>
+  <div class="frame"><div class="top"><span class="logo">MB</span>Settings</div><div class="body ghost"></div>
+   <div class="scrim"><div class="dlg" role="dialog" aria-labelledby="t3"><div class="ic" style="color:var(--acc)"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9m-3 3 3 3"/></svg></div>
+    <h3 id="t3">Choose a sync passphrase</h3>
+    <p>You type this once on each device. Write it down somewhere safe: nobody can recover it.</p>
+    <span class="field">Passphrase<b>••••••••••••</b></span><span class="field">Type it again<b>••••••••••••</b></span>
+    <p class="mut">On the second device the title is "Enter your sync passphrase", with a "Forgot it? Start fresh from this device" link.</p>
+    <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+    <div class="acts"><button class="btn txt">Cancel</button><button class="btn fill" id="b3">Save and sync</button></div></div></div></div></div>
+ <div><p class="step">4 · Synced</p>
+  <div class="frame"><div class="top"><span class="logo">MB</span>Settings</div>
+   <div class="body"><div class="card"><div class="ch"><div class="tile"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg></div><div><div class="ct">Sync between devices</div><div class="cs">On, with coach@gmail.com. Syncs when the app opens and shortly after each change.</div></div></div>
+    <p class="meta" id="last" style="margin:12px 0 0">Last synced 2026-12-08 18:42 · 12 changes from your other device</p>
+    <p class="warn" id="msg" hidden>No internet connection. Will try again later.</p>
+    <p style="margin:10px 0 0;display:flex;gap:8px;flex-wrap:wrap"><button class="btn out" id="b4">Sync now</button><button class="btn txt">Turn off sync</button></p></div>
+    <div class="card"><div class="ct">If something needs you</div><div class="cs">The Sync now button changes to <b>Sign in again</b> (Google sign-in expired) or <b>Enter passphrase</b> (passphrase changed on the other device), with an orange note above it.</div></div></div></div></div>
+</div>
+<div class="notes">
+ <div><h2>Desktop vs phone</h2><ul><li>Same card and dialogs. Dialogs are at most 520 px wide on desktop, full width on phones.</li><li>Windows: "Sign in with Google" opens Google's page in your web browser; you come back to the app when done.</li><li>Android: the phone's own Google account picker appears.</li></ul></div>
+ <div><h2>Privacy</h2><ul><li>Only permission asked: the app's own hidden Drive folder.</li><li>Data is compressed and locked with AES-256 before it leaves the device; the key comes from your passphrase and never leaves your devices.</li><li>Nothing is sent until you set up sync. Turning it off keeps all data on the device; you can also delete the Drive copy.</li></ul></div>
+</div>
+</div>
+<script>
+{
+const bar=document.getElementById('bar');
+document.getElementById('b3').addEventListener('click',()=>{let w=0;const t=setInterval(()=>{w+=10;bar.style.width=w+'%';if(w>=100)clearInterval(t)},80)});
+const b4=document.getElementById('b4'),last=document.getElementById('last');
+b4.addEventListener('click',()=>{b4.textContent='Syncing…';b4.disabled=true;setTimeout(()=>{b4.textContent='Sync now';b4.disabled=false;const d=new Date();const p=n=>String(n).padStart(2,'0');last.textContent='Last synced '+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+' · 0 changes from your other device'},900)});
+}
+</script>
+</body>
+</html>

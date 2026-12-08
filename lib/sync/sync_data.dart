@@ -1,0 +1,152 @@
+import 'package:drift/drift.dart';
+
+import '../data/database.dart';
+
+/// Version of the snapshot layout below. Bump if the layout changes.
+const kSnapshotFormat = 1;
+
+/// Counts of what one merge changed on this device.
+class MergeResult {
+  const MergeResult({this.added = 0, this.updated = 0, this.skipped = 0});
+
+  /// Records that came from the other device and were new here.
+  final int added;
+
+  /// Records here that were replaced by a newer copy from the other device.
+  final int updated;
+
+  /// Records that could not be applied (for example a result whose athlete
+  /// is missing). Normally 0.
+  final int skipped;
+
+  int get changed => added + updated;
+}
+
+/// Turns every synced record on this device into one plain map that can be
+/// saved as JSON. Records point at each other by sync id (the same on every
+/// device), never by the local row number.
+Future<Map<String, Object?>> exportSnapshot(AppDatabase db) async {
+  final athletes = await db.select(db.athletes).get();
+  final idToSync = {for (final a in athletes) a.id: a.syncId};
+  final results = await db.select(db.testResults).get();
+  final screens = await db.select(db.fmsScreens).get();
+
+  Map<String, Object?> child(Map<String, dynamic> json, int athleteId) {
+    json.remove('id');
+    json.remove('athleteId');
+    json['athleteSyncId'] = idToSync[athleteId];
+    return json;
+  }
+
+  return {
+    'format': kSnapshotFormat,
+    'app': 'mbsa_athlete_hub',
+    'exportedAt': nowMs(),
+    'athletes': [for (final a in athletes) a.toJson()..remove('id')],
+    'testResults': [for (final r in results) child(r.toJson(), r.athleteId)],
+    'fmsScreens': [for (final s in screens) child(s.toJson(), s.athleteId)],
+  };
+}
+
+/// Brings records from another device's [snapshot] into this database.
+///
+/// For each record the newest change wins (by `changedAt`). Records that are
+/// newer here are left alone, so nothing typed on this device is lost.
+Future<MergeResult> mergeSnapshot(
+  AppDatabase db,
+  Map<String, dynamic> snapshot,
+) async {
+  final format = snapshot['format'];
+  if (format is! int || format > kSnapshotFormat) {
+    throw const FormatException(
+      'The synced data was saved by a newer version of the app. '
+      'Update this device first.',
+    );
+  }
+  var added = 0, updated = 0, skipped = 0;
+
+  await db.transaction(() async {
+    // Athletes first, so results and screens can find their athlete.
+    for (final raw in _list(snapshot['athletes'])) {
+      final remote = Athlete.fromJson({...raw, 'id': 0});
+      final local = await (db.select(
+        db.athletes,
+      )..where((t) => t.syncId.equals(remote.syncId))).getSingleOrNull();
+      final row = remote.toCompanion(true).copyWith(id: const Value.absent());
+      if (local == null) {
+        await db.into(db.athletes).insert(row);
+        added++;
+      } else if (remote.changedAt > local.changedAt) {
+        await (db.update(
+          db.athletes,
+        )..where((t) => t.id.equals(local.id))).write(row);
+        updated++;
+      }
+    }
+
+    final athletes = await db.select(db.athletes).get();
+    final syncToId = {for (final a in athletes) a.syncId: a.id};
+
+    for (final raw in _list(snapshot['testResults'])) {
+      final athleteId = syncToId[raw['athleteSyncId']];
+      if (athleteId == null) {
+        skipped++;
+        continue;
+      }
+      final remote = TestResult.fromJson({
+        ...raw,
+        'id': 0,
+        'athleteId': athleteId,
+      });
+      final local = await (db.select(
+        db.testResults,
+      )..where((t) => t.syncId.equals(remote.syncId))).getSingleOrNull();
+      final row = remote.toCompanion(true).copyWith(id: const Value.absent());
+      if (local == null) {
+        await db.into(db.testResults).insert(row);
+        added++;
+      } else if (remote.changedAt > local.changedAt) {
+        await (db.update(
+          db.testResults,
+        )..where((t) => t.id.equals(local.id))).write(row);
+        updated++;
+      }
+    }
+
+    for (final raw in _list(snapshot['fmsScreens'])) {
+      final athleteId = syncToId[raw['athleteSyncId']];
+      if (athleteId == null) {
+        skipped++;
+        continue;
+      }
+      final remote = FmsScreen.fromJson({
+        ...raw,
+        'id': 0,
+        'athleteId': athleteId,
+      });
+      final local = await (db.select(
+        db.fmsScreens,
+      )..where((t) => t.syncId.equals(remote.syncId))).getSingleOrNull();
+      final row = remote.toCompanion(true).copyWith(id: const Value.absent());
+      if (local == null) {
+        await db.into(db.fmsScreens).insert(row);
+        added++;
+      } else if (remote.changedAt > local.changedAt) {
+        await (db.update(
+          db.fmsScreens,
+        )..where((t) => t.id.equals(local.id))).write(row);
+        updated++;
+      }
+    }
+  });
+
+  return MergeResult(added: added, updated: updated, skipped: skipped);
+}
+
+List<Map<String, dynamic>> _list(Object? value) {
+  if (value is! List) return const [];
+  return [
+    for (final e in value)
+      if (e is Map) Map<String, dynamic>.from(e),
+  ];
+}

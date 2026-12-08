@@ -52,7 +52,11 @@ For the owner to run the business side, built on the existing athlete records.
 - [ ] Export client list (CSV)
 
 ## Phase 7: Sync between desktop and phone
-- [ ] Pick List of sync options
+- [x] Pick List of sync options (picked: own Google Drive, encrypted)
+- [x] Design Sheet 05: Sync
+- [x] Database version 3 with sync fields, encrypted Google Drive sync, Settings card (v0.4.0)
+- [ ] Ben: one-time Google setup ([google-sync-setup.md](google-sync-setup.md)), then a build with Sync switched on
+- [ ] Android signing key (needed for sync on the phone)
 
 ## Extras
 - [x] Built-in updater: asks once, checks GitHub Releases at start-up, "Check for updates now" in Settings, download and install (v0.3.0)

@@ -3,6 +3,18 @@
 All notable changes to MBSA Athlete Hub. The newest version is at the top.
 The release workflow copies the section for each version into the GitHub Release "What's new".
 
+## [0.4.0] - 2026-12-08
+
+### Added
+- **Sync between devices** (Settings): keep the same athletes, test results and FMS screens on your computer and phone. Data is locked with a passphrase only you know and kept in a hidden folder of your own Google Drive. It syncs when the app opens, shortly after each change, and with **Sync now**.
+
+### Changed
+- Your database is upgraded automatically to add sync fields. All athletes and results are kept.
+- Deleting a test result or FMS screen now hides it, so the delete can reach your other device.
+
+### Note
+- Sync is switched on once the one-time Google setup is done (docs/google-sync-setup.md). Until then the Sync card says it is not switched on yet. On Android it also needs the signing key.
+
 ## [0.3.0] - 2026-12-08
 
 ### Added

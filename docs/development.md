@@ -15,3 +15,10 @@
   installer through `MainActivity.kt` (channel `mbsa/updater`, FileProvider for `cache/updates/`). Keep release asset names
   (`MBSA-Athlete-Hub-Setup-x.y.z.exe`, `MBSA-Athlete-Hub-x.y.z.apk`) stable or update `assetFor`.
 - **Workflow:** branch → PR → merge when checks pass. Record decisions in `docs/decisions.md`, design sheets in `docs/design/`.
+- **Sync** (`lib/sync/`): `sync_data.dart` exports/merges snapshots by `syncId` (newest `changedAt` wins; `deleted` rows are tombstones, so
+  queries must filter `deleted = false` and deletes must be soft). `sync_crypto.dart` gzip + AES-256-GCM, key from the passphrase with
+  PBKDF2-SHA256 (salt + iterations in the file header). `drive_store.dart` reads/writes one file in Drive's `appDataFolder`
+  (scope `drive.appdata` only). `google_auth.dart`: Windows uses the loopback browser flow (googleapis_auth), Android uses google_sign_in.
+  Client ids come from `--dart-define` (GitHub Secrets `GOOGLE_DESKTOP_CLIENT_ID`, `GOOGLE_DESKTOP_CLIENT_SECRET`, `GOOGLE_WEB_CLIENT_ID`);
+  without them the Sync card says it isn't switched on. Every new synced table needs `with SyncColumns`, a unique `sync_id` index,
+  and a block in `exportSnapshot`/`mergeSnapshot`.

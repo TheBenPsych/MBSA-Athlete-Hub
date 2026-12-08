@@ -2,7 +2,7 @@
 
 The athlete tracking and training program app for **MBSA (Munoz Baseball Softball Academy)**.
 
-It runs on **Windows computers** and **Android phones/tablets**. All athlete data is saved **only on your device**. Nothing is sent to the internet.
+It runs on **Windows computers** and **Android phones/tablets**. All athlete data is saved **on your device**. Nothing is sent to the internet unless you turn on the update check or Sync.
 
 > **Status:** Version 0.2. Add athletes, record tests (30-yd, 5-10-5, exit velo and more), run an FMS screen and get a 4-week corrective program. Progress charts, full program builder and backups are coming. See the [roadmap](docs/roadmap.md).
 
@@ -59,8 +59,9 @@ If you use the **portable** Windows copy, the update button opens the download p
 
 ## Your data and privacy
 
-- Data is stored on the device in a local database. No account, no cloud, no tracking.
-- The only thing the app sends online is the optional update check (the request for the latest version number), and only if you allow it.
+- Data is stored on the device in a local database. No tracking or analytics.
+- The app only goes online for things you switch on: the update check (the request for the latest version number) and **Sync**.
+- **Sync** (optional) keeps a copy in a hidden folder of your own Google Drive, locked with a passphrase only you know, so Google can't read it. Set-up: [docs/google-sync-setup.md](docs/google-sync-setup.md).
 - Android cloud backup is turned off for this app so athletes' info (including minors) is not copied to Google.
 - Backup/restore to a file and a PIN lock come in Phase 6.
 

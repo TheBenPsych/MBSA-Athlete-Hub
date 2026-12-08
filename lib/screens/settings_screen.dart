@@ -3,6 +3,8 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 import '../config/sports.dart';
 import '../data/database.dart';
+import '../sync/sync_service.dart';
+import '../sync/sync_widgets.dart';
 import '../widgets/common.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -10,9 +12,12 @@ import '../update/update_dialogs.dart';
 import '../update/updater.dart';
 
 class SettingsScreen extends StatefulWidget {
-  const SettingsScreen({super.key, required this.db});
+  const SettingsScreen({super.key, required this.db, this.sync});
 
   final AppDatabase db;
+
+  /// Null in tests that don't need sync.
+  final SyncService? sync;
 
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
@@ -196,14 +201,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ],
               ),
             ),
+            if (widget.sync != null) ...[
+              const SizedBox(height: Space.md),
+              SyncCard(sync: widget.sync!),
+            ],
             const SizedBox(height: Space.md),
             const SectionCard(
               icon: Icons.lock_outline,
               title: 'Privacy',
               subtitle:
-                  'All athlete data is saved only on this device and is never '
-                  'sent anywhere. The only thing the app sends is the update '
-                  'check, and only if you allow it. PIN lock arrives in Phase 6.',
+                  'All athlete data is saved on this device. Nothing is sent '
+                  'anywhere unless you turn it on: the update check, and Sync, '
+                  'which keeps a passphrase-locked copy in your own Google '
+                  'Drive that Google cannot read. PIN lock arrives in Phase 6.',
             ),
             const SizedBox(height: Space.md),
             SectionCard(
