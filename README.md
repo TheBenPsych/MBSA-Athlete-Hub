@@ -4,7 +4,7 @@ The athlete tracking and training program app for **MBSA (Munoz Baseball Softbal
 
 It runs on **Windows computers** and **Android phones/tablets**. All athlete data is saved **on your device**. Nothing is sent to the internet unless you turn on the update check or Sync.
 
-> **Status:** Version 0.9. Athletes, testing and test days, FMS with programs, skill grading with development programs, progress charts, injuries and notes, PIN lock, exports and encrypted Google Drive sync. Client Manager and backups are coming next. See the [roadmap](docs/roadmap.md).
+> **Status:** Version 0.10. Athletes, testing and test days, FMS with programs, skill grading with development programs, progress charts, injuries and notes, PIN lock, exports and encrypted Google Drive sync. Client Manager with follow-ups. Backups and saved programs are coming next. See the [roadmap](docs/roadmap.md).
 
 ---
 
@@ -43,7 +43,8 @@ No admin password is needed. To uninstall: **Settings → Apps → Installed app
 5. Open an athlete to see their best results, personal bests, FMS history and program.
 6. On an athlete's page: **Log injury** to mark them Limited or Out, and **Add** under Coach notes for dated notes.
 7. On an athlete's page: **Grade** under Skill grades to grade skills and get a 4-week development program.
-8. Printing and spreadsheets: the PDF button on an athlete's page or FMS result; **Settings** → **Export data** for CSV files.
+8. Clients: on an athlete's page, the **Client**, **Follow-ups** and **Contact log** cards. The **Follow-ups** button on the Athletes tab lists everything due.
+9. Printing and spreadsheets: the PDF button on an athlete's page or FMS result; **Settings** → **Export data** for CSV files.
 
 ## Updating
 

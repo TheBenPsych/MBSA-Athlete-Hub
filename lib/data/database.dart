@@ -70,6 +70,11 @@ class Athletes extends Table with SyncColumns {
 
   /// 'M', 'F' or null (not set). Added in database version 5.
   TextColumn get sex => text().nullable()();
+
+  /// Client status: lead, current, paused or former. Null means "not set":
+  /// archived athletes then count as former and everyone else as current.
+  /// Added in database version 6. See lib/clients/clients.dart.
+  TextColumn get clientStatus => text().nullable()();
   BoolColumn get archived => boolean().withDefault(const Constant(false))();
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
 }
@@ -203,6 +208,51 @@ class SkillGrades extends Table with SyncColumns {
   TextColumn get note => text().withDefault(const Constant(''))();
 }
 
+/// A person to contact about an athlete: a parent, guardian or other.
+/// The guardian on the athlete profile stays where it is; these are extra.
+@TableIndex(name: 'client_contacts_sync_id', columns: {#syncId}, unique: true)
+class ClientContacts extends Table with SyncColumns {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get athleteId =>
+      integer().references(Athletes, #id, onDelete: KeyAction.cascade)();
+  TextColumn get name => text()();
+
+  /// parent, guardian, athlete, coach or other. See lib/clients/clients.dart.
+  TextColumn get relation => text().withDefault(const Constant('parent'))();
+  TextColumn get phone => text().withDefault(const Constant(''))();
+  TextColumn get email => text().withDefault(const Constant(''))();
+  TextColumn get notes => text().withDefault(const Constant(''))();
+}
+
+/// Something to do for a client by a date, for example "Call about summer".
+@TableIndex(name: 'follow_ups_sync_id', columns: {#syncId}, unique: true)
+class FollowUps extends Table with SyncColumns {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get athleteId =>
+      integer().references(Athletes, #id, onDelete: KeyAction.cascade)();
+  DateTimeColumn get dueOn => dateTime()();
+  TextColumn get reason => text()();
+
+  /// Set when the follow-up is done. Null while it is still open.
+  DateTimeColumn get doneOn => dateTime().nullable()();
+}
+
+/// A record of talking with a client: a call, text, email or meeting.
+@TableIndex(name: 'contact_logs_sync_id', columns: {#syncId}, unique: true)
+class ContactLogs extends Table with SyncColumns {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get athleteId =>
+      integer().references(Athletes, #id, onDelete: KeyAction.cascade)();
+  DateTimeColumn get loggedOn => dateTime()();
+
+  /// call, text, email, in_person or other.
+  TextColumn get method => text().withDefault(const Constant('call'))();
+
+  /// Who they talked with, for example "Mom".
+  TextColumn get withWhom => text().withDefault(const Constant(''))();
+  TextColumn get summary => text()();
+}
+
 /// The app's local SQLite database. All data stays on this device.
 ///
 /// IMPORTANT: when tables change, bump [schemaVersion] and add a step in
@@ -216,13 +266,16 @@ class SkillGrades extends Table with SyncColumns {
     Injuries,
     CoachNotes,
     SkillGrades,
+    ClientContacts,
+    FollowUps,
+    ContactLogs,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -298,6 +351,17 @@ class AppDatabase extends _$AppDatabase {
         ]) {
           await m.addColumn(fmsScreens, c);
         }
+      }
+      // Version 5 -> 6: Client Manager (Ben OK'd 2026-12-08: "Add status,
+      // keep Archive"). Adds an empty status column and three new tables.
+      // Nothing existing changes; an empty status is read from Archive.
+      if (from >= 2 && from < 6) {
+        await m.addColumn(athletes, athletes.clientStatus);
+      }
+      if (from < 6) {
+        await m.createTable(clientContacts);
+        await m.createTable(followUps);
+        await m.createTable(contactLogs);
       }
     },
     beforeOpen: (details) async {
@@ -615,6 +679,124 @@ class AppDatabase extends _$AppDatabase {
             ..orderBy([(g) => OrderingTerm.asc(g.gradedOn)]))
           .get();
 
+  // ---------------- Client Manager ----------------
+
+  Future<void> setClientStatus(int id, String status) =>
+      (update(athletes)..where((t) => t.id.equals(id))).write(
+        AthletesCompanion(
+          clientStatus: Value(status),
+          changedAt: Value(nowMs()),
+        ),
+      );
+
+  Future<int> addContact(ClientContactsCompanion c) =>
+      into(clientContacts).insert(c);
+
+  Future<void> updateContact(int id, ClientContactsCompanion c) =>
+      (update(clientContacts)..where((t) => t.id.equals(id))).write(
+        c.copyWith(changedAt: Value(nowMs())),
+      );
+
+  Future<void> deleteContact(int id) =>
+      (update(clientContacts)..where((t) => t.id.equals(id))).write(
+        ClientContactsCompanion(
+          deleted: const Value(true),
+          changedAt: Value(nowMs()),
+        ),
+      );
+
+  Stream<List<ClientContact>> watchContactsForAthlete(int athleteId) =>
+      (select(clientContacts)
+            ..where(
+              (r) => r.athleteId.equals(athleteId) & r.deleted.equals(false),
+            )
+            ..orderBy([(r) => OrderingTerm.asc(r.id)]))
+          .watch();
+
+  Future<List<ClientContact>> allContacts() =>
+      (select(clientContacts)..where((r) => r.deleted.equals(false))).get();
+
+  Future<int> addFollowUp(FollowUpsCompanion f) => into(followUps).insert(f);
+
+  Future<void> updateFollowUp(int id, FollowUpsCompanion f) =>
+      (update(followUps)..where((t) => t.id.equals(id))).write(
+        f.copyWith(changedAt: Value(nowMs())),
+      );
+
+  /// Marks a follow-up done (today), or open again with [done] false.
+  Future<void> setFollowUpDone(int id, bool done) =>
+      (update(followUps)..where((t) => t.id.equals(id))).write(
+        FollowUpsCompanion(
+          doneOn: Value(done ? _today() : null),
+          changedAt: Value(nowMs()),
+        ),
+      );
+
+  Future<void> deleteFollowUp(int id) =>
+      (update(followUps)..where((t) => t.id.equals(id))).write(
+        FollowUpsCompanion(
+          deleted: const Value(true),
+          changedAt: Value(nowMs()),
+        ),
+      );
+
+  Stream<List<FollowUp>> watchFollowUpsForAthlete(int athleteId) =>
+      (select(followUps)
+            ..where(
+              (r) => r.athleteId.equals(athleteId) & r.deleted.equals(false),
+            )
+            ..orderBy([
+              (r) => OrderingTerm.asc(r.dueOn),
+              (r) => OrderingTerm.asc(r.id),
+            ]))
+          .watch();
+
+  /// Follow-ups not done yet, for every athlete, soonest first.
+  Stream<List<FollowUp>> watchOpenFollowUps() =>
+      (select(followUps)
+            ..where((r) => r.doneOn.isNull() & r.deleted.equals(false))
+            ..orderBy([(r) => OrderingTerm.asc(r.dueOn)]))
+          .watch();
+
+  Future<List<FollowUp>> allFollowUps() =>
+      (select(followUps)
+            ..where((r) => r.deleted.equals(false))
+            ..orderBy([(r) => OrderingTerm.asc(r.dueOn)]))
+          .get();
+
+  Future<int> addContactLog(ContactLogsCompanion c) =>
+      into(contactLogs).insert(c);
+
+  Future<void> updateContactLog(int id, ContactLogsCompanion c) =>
+      (update(contactLogs)..where((t) => t.id.equals(id))).write(
+        c.copyWith(changedAt: Value(nowMs())),
+      );
+
+  Future<void> deleteContactLog(int id) =>
+      (update(contactLogs)..where((t) => t.id.equals(id))).write(
+        ContactLogsCompanion(
+          deleted: const Value(true),
+          changedAt: Value(nowMs()),
+        ),
+      );
+
+  Stream<List<ContactLog>> watchContactLogsForAthlete(int athleteId) =>
+      (select(contactLogs)
+            ..where(
+              (r) => r.athleteId.equals(athleteId) & r.deleted.equals(false),
+            )
+            ..orderBy([
+              (r) => OrderingTerm.desc(r.loggedOn),
+              (r) => OrderingTerm.desc(r.id),
+            ]))
+          .watch();
+
+  Future<List<ContactLog>> allContactLogs() =>
+      (select(contactLogs)
+            ..where((r) => r.deleted.equals(false))
+            ..orderBy([(r) => OrderingTerm.asc(r.loggedOn)]))
+          .get();
+
   Future<List<CoachNote>> allCoachNotes() =>
       (select(coachNotes)
             ..where((r) => r.deleted.equals(false))
@@ -710,3 +892,8 @@ FmsScreensCompanion fmsCompanion({
   commentPushUp: Value(comments[FmsTest.trunkStabilityPushUp] ?? ''),
   commentRotaryStability: Value(comments[FmsTest.rotaryStability] ?? ''),
 );
+
+DateTime _today() {
+  final n = DateTime.now();
+  return DateTime(n.year, n.month, n.day);
+}

@@ -52,8 +52,9 @@ class CareChoice extends StatelessWidget {
   }
 }
 
-class _DateField extends StatelessWidget {
-  const _DateField({
+class DateField extends StatelessWidget {
+  const DateField({
+    super.key,
     required this.label,
     required this.value,
     required this.onChanged,
@@ -248,13 +249,13 @@ class _InjuryDialogState extends State<_InjuryDialog> {
                 ),
               ),
               const SizedBox(height: Space.md),
-              _DateField(
+              DateField(
                 label: 'Started',
                 value: _startedOn,
                 onChanged: (d) => setState(() => _startedOn = d ?? _startedOn),
               ),
               const SizedBox(height: Space.md),
-              _DateField(
+              DateField(
                 label: 'Expected back (optional)',
                 value: _expectedReturn,
                 optional: true,
@@ -385,7 +386,7 @@ class _NoteDialogState extends State<_NoteDialog> {
                 ),
               ),
               const SizedBox(height: Space.md),
-              _DateField(
+              DateField(
                 label: 'Date',
                 value: _notedOn,
                 onChanged: (d) => setState(() => _notedOn = d ?? _notedOn),

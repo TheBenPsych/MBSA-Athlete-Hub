@@ -10,7 +10,9 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../../util/format.dart';
 import '../../widgets/common.dart';
+import '../../clients/clients.dart';
 import '../care/care_cards.dart';
+import '../clients/client_cards.dart';
 import '../skills/skills_card.dart';
 import '../testing/fms_entry_screen.dart';
 import '../testing/fms_result_screen.dart';
@@ -191,6 +193,7 @@ class _Detail extends StatelessWidget {
                             ),
                           if (a.team.isNotEmpty)
                             Pill(text: a.team, color: AppColors.accent),
+                          ClientStatusPill(clientStatusOf(a)),
                           if (a.archived)
                             const Pill(
                               text: 'Archived',
@@ -271,6 +274,12 @@ class _Detail extends StatelessWidget {
             SkillsCard(athlete: a),
             const SizedBox(height: Space.md),
             CoachNotesCard(athlete: a),
+            const SizedBox(height: Space.md),
+            ClientCard(athlete: a),
+            const SizedBox(height: Space.md),
+            FollowUpsCard(athlete: a),
+            const SizedBox(height: Space.md),
+            ContactLogCard(athlete: a),
             const SizedBox(height: Space.md),
             SectionCard(
               icon: Icons.contact_phone_outlined,

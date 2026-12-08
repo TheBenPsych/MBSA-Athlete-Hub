@@ -3,6 +3,20 @@
 All notable changes to MBSA Athlete Hub. The newest version is at the top.
 The release workflow copies the section for each version into the GitHub Release "What's new".
 
+## [0.10.0] - 2026-12-08
+
+### Added
+- **Client Manager.** Every athlete now has a client status: **Lead, Current, Paused or Former**. Change it on the athlete's page in the new **Client** card. Archive still works as before; until you pick a status, archived athletes show as Former and everyone else as Current.
+- **Contacts:** add parents, guardians, the athlete, a coach or anyone else, with phone, email and a note. The guardian on the profile still shows here too.
+- **Follow-ups:** add a reminder with a due date (quick picks: tomorrow, 1 week, 2 weeks, 1 month) and tick it when done.
+- **Follow-ups page:** the new button at the top of Athletes shows every client's follow-ups, late ones first, and turns red when something is due.
+- **Contact log:** record calls, texts, emails and in-person talks with who it was with and what was said.
+- Athletes list filters: **Status** and **Follow-up due**.
+- Settings > Export data: **Client list** and **Contact log** spreadsheets.
+
+### Changed
+- Your database is upgraded automatically: an empty status field on athletes and three new tables. Nothing you already saved changes.
+
 ## [0.9.0] - 2026-12-08
 
 ### Added

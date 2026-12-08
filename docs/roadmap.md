@@ -53,14 +53,15 @@ Checked boxes are done. Updated at the end of every session.
 - [ ] Backup/restore to a file
 - [x] PIN lock with recovery code (v0.6.0)
 
-## Phase 6.5: Client Manager
+## Phase 6.5: Client Manager (v0.10.0)
 For the owner to run the business side, built on the existing athlete records.
-- [ ] Client status: lead, current, paused, former (replaces the simple Archive switch)
-- [ ] Contacts per client: athlete, parents/guardians, other (more than one)
-- [ ] Follow-ups: due date, reason, done/not done; "due today / overdue" list on a home screen
-- [ ] Contact log (calls, texts, sessions) and notes timeline
-- [ ] Client list filters (status, follow-up due) and a quick client summary with latest stats
-- [ ] Export client list (CSV)
+- [x] Client status: lead, current, paused, former (Archive kept; an empty status follows it)
+- [x] Contacts per client: parents, guardians, athlete, coach, other (more than one)
+- [x] Follow-ups: due date, reason, done box; Follow-ups page grouped Overdue / Today / Next 7 days / Later
+- [ ] Follow-ups on a Today home screen (next batches)
+- [x] Contact log (calls, texts, emails, in person)
+- [x] Client list filters (status, follow-up due)
+- [x] Export client list and contact log (CSV)
 
 ## Phase 7: Sync between desktop and phone
 - [x] Pick List of sync options (picked: own Google Drive, encrypted)
