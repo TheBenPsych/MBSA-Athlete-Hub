@@ -56,3 +56,5 @@ Every decision, so we never ask twice. Newest at the bottom.
 | 50 | 2026-12-08 | **Player card and parent report** are PDFs made on the device and shared only when the coach taps Share | Ben's "Do A" pick. Nothing leaves the device by itself. |
 | 51 | 2026-12-08 | **Age-group rank** ("Top X%") only with 5 or more athletes, rounded up to 5% | Avoids showing a rank among two or three kids. Compares only within MBSA. |
 | 52 | 2026-12-08 | **Parent report leaves out** injuries, coach notes and contact details; changes are in plain words | Notes are private (decision 30); parents get clear, friendly wording. |
+| 53 | 2026-12-08 | **Device import is a CSV file the coach picks**, with columns guessed from their names and always shown for checking | Ben's "Do A" pick. No accounts, APIs or paid services. Column names vary between device app versions, so a visible, changeable guess is safer than a fixed format. |
+| 54 | 2026-12-08 | **Import keeps the best of each day** per athlete and test, and skips results already saved | Devices record every swing or pitch; the test history stays one number per day like the rest of the app. |

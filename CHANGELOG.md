@@ -3,6 +3,11 @@
 All notable changes to MBSA Athlete Hub. The newest version is at the top.
 The release workflow copies the section for each version into the GitHub Release "What's new".
 
+## [0.14.0] - 2026-12-08
+
+### Added
+- **Import from Blast, Rapsodo or HitTrax:** on the Testing tab, pick a CSV export from the device's app or website. The app works out the date, player and number columns, matches players by name, and adds the best exit velo, bat speed or pitch velo of each day. You check everything before it saves, and results already in the app are not added twice.
+
 ## [0.13.0] - 2026-12-08
 
 ### Added

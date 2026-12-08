@@ -50,7 +50,7 @@ Checked boxes are done. Updated at the end of every session.
 ## Phase 6: Export, backup, PIN lock
 - [x] PDF reports: athlete report and FMS program (print-friendly light version) (v0.6.0)
 - [x] CSV export: athletes, test results, FMS screens (v0.6.0)
-- [ ] CSV import
+- [x] CSV import from Blast, Rapsodo and HitTrax exports (best of each day) (v0.14.0)
 - [x] Backup/restore to a password-locked file, with a 14-day reminder (v0.11.0)
 - [x] PIN lock with recovery code (v0.6.0)
 
