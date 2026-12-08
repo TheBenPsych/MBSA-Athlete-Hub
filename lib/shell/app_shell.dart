@@ -8,6 +8,7 @@ import '../screens/settings_screen.dart';
 import '../screens/testing/testing_screen.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import '../update/startup_update_check.dart';
 
 class _Destination {
   const _Destination(this.label, this.icon, this.selectedIcon);
@@ -26,9 +27,13 @@ const _destinations = [
 
 /// Main frame of the app: side menu on desktop, bottom tabs on phones.
 class AppShell extends StatefulWidget {
-  const AppShell({super.key, required this.db});
+  AppShell({super.key, required this.db, bool? checkForUpdates})
+    : checkForUpdates = checkForUpdates ?? kUpdatesSupported;
 
   final AppDatabase db;
+
+  /// Ask about / run the update check when the app opens (Windows and Android).
+  final bool checkForUpdates;
 
   @override
   State<AppShell> createState() => _AppShellState();
@@ -36,6 +41,16 @@ class AppShell extends StatefulWidget {
 
 class _AppShellState extends State<AppShell> {
   int _index = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.checkForUpdates) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) runStartupUpdateCheck(context, widget.db);
+      });
+    }
+  }
 
   Widget _page() {
     switch (_index) {

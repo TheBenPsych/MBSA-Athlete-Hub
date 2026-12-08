@@ -10,4 +10,8 @@
 - **Releases** (`.github/workflows/build-release.yml`): bump `version:` in `pubspec.yaml` and add a matching
   `## [x.y.z]` section to `CHANGELOG.md`. On merge to `main`, a GitHub Release `vx.y.z` is published with
   the Windows installer, portable zip and APK.
+- **Updater** (`lib/update/`): reads `releases/latest` from GitHub, picks the Setup .exe or .apk, checks the SHA-256 digest, then
+  runs the installer silently (Windows, `installer.iss` reopens the app when `WizardSilent`) or hands the APK to Android's
+  installer through `MainActivity.kt` (channel `mbsa/updater`, FileProvider for `cache/updates/`). Keep release asset names
+  (`MBSA-Athlete-Hub-Setup-x.y.z.exe`, `MBSA-Athlete-Hub-x.y.z.apk`) stable or update `assetFor`.
 - **Workflow:** branch → PR → merge when checks pass. Record decisions in `docs/decisions.md`, design sheets in `docs/design/`.

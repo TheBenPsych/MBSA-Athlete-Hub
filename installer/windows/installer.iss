@@ -42,3 +42,5 @@ Name: "{autodesktop}\MBSA Athlete Hub"; Filename: "{app}\mbsa_athlete_hub.exe"; 
 
 [Run]
 Filename: "{app}\mbsa_athlete_hub.exe"; Description: "Open MBSA Athlete Hub"; Flags: nowait postinstall skipifsilent
+; When the app updates itself it runs this installer silently; reopen the app afterwards.
+Filename: "{app}\mbsa_athlete_hub.exe"; Flags: nowait; Check: WizardSilent

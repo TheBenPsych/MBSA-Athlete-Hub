@@ -54,6 +54,9 @@ For the owner to run the business side, built on the existing athlete records.
 ## Phase 7: Sync between desktop and phone
 - [ ] Pick List of sync options
 
+## Extras
+- [x] Built-in updater: asks once, checks GitHub Releases at start-up, "Check for updates now" in Settings, download and install (v0.3.0)
+
 ## Phase 8: Polish
 - [ ] App icon and MBSA branding colors
 - [ ] Optional AI program suggestions

@@ -6,9 +6,12 @@ import 'shell/app_shell.dart';
 import 'theme/app_theme.dart';
 
 class MbsaAthleteHubApp extends StatelessWidget {
-  const MbsaAthleteHubApp({super.key, required this.db});
+  const MbsaAthleteHubApp({super.key, required this.db, this.checkForUpdates});
 
   final AppDatabase db;
+
+  /// Null = decide by platform (on for Windows and Android).
+  final bool? checkForUpdates;
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +22,7 @@ class MbsaAthleteHubApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         theme: buildDugoutDarkTheme(),
         themeMode: ThemeMode.dark,
-        home: AppShell(db: db),
+        home: AppShell(db: db, checkForUpdates: checkForUpdates),
       ),
     );
   }
