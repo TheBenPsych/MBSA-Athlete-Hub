@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MBSA Athlete Hub app shell</title>
+<meta name="claude:search" content="Design Sheet mockup for the MBSA Athlete Hub app shell in the Dugout Dark style. Shows the desktop window with a side menu and the phone layout with bottom tabs, side by side, plus the color palette. Click the menu items to switch screens.">
+<style>
+/* VOICE: a shipped product mock-up, calm and exact.
+   IDEA: the app itself, in a desktop window and a phone, side by side.
+   PICTURE: the two working frames, clickable menus.
+   COLOUR and TYPE: Dugout Dark tokens from lib/theme/app_colors.dart; system UI font.
+   LAYOUT: title, the two frames, then the palette and notes. */
+:root{color-scheme:dark;--bg:#0E1116;--sf:#161B22;--sr:#1F2630;--bd:#2A3340;--ink:#E8EDF2;--mut:#9AA7B4;--acc:#FFB020;--acc2:#38D9F5;--on:#0E1116;--ok:#3DDC84;--warn:#FFD166;--bad:#FF5C5C;--page:#07090c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 "Segoe UI",Roboto,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0 0 8px;text-wrap:balance}
+.lead{color:var(--mut);margin:0 0 28px;max-width:62ch}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:start}
+.cap{color:var(--mut);font-size:13px;margin:10px 2px 0}
+.win{background:var(--bg);border:1px solid var(--bd);border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -30px #000}
+.bar{height:34px;background:#0a0c10;display:flex;align-items:center;gap:7px;padding:0 12px;border-bottom:1px solid var(--bd);font-size:13px;color:var(--mut)}
+.bar i{width:11px;height:11px;border-radius:50%;background:var(--bd)}
+.bar span{margin-left:8px}
+.desk{display:grid;grid-template-columns:96px minmax(0,1fr);height:460px}
+.rail{background:var(--sf);border-right:1px solid var(--bd);display:flex;flex-direction:column;align-items:center;padding:14px 0;gap:6px}
+.logo{width:44px;height:44px;border-radius:10px;background:var(--acc);color:var(--on);font-weight:900;font-size:18px;display:grid;place-items:center}
+.logo+small{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--mut);margin-bottom:12px}
+.nav{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--mut);padding:4px 0;width:100%}
+.nav .pill{width:56px;height:32px;border-radius:16px;display:grid;place-items:center}
+.nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+.nav[aria-current=true]{color:var(--acc);font-weight:700}
+.nav[aria-current=true] .pill{background:var(--acc);color:var(--on)}
+.nav:focus-visible .pill{outline:2px solid var(--acc2)}
+.view{display:grid;place-items:center;padding:24px;overflow:auto}
+.ph{text-align:center;max-width:380px}
+.ph svg{width:64px;height:64px;stroke:var(--acc);fill:none;stroke-width:1.6}
+.ph h2{margin:12px 0 6px;font-size:24px}
+.ph p{color:var(--mut);margin:0 0 16px;font-size:15px}
+.badge{display:inline-block;padding:4px 16px;border-radius:999px;background:var(--sr);border:1px solid var(--bd);color:var(--acc2);font-size:13px}
+.phone{width:300px;height:600px;border-radius:36px;border:10px solid #000;background:var(--bg);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 60px -30px #000,0 0 0 1px var(--bd)}
+.ptop{padding:18px 16px 12px;font-size:18px;font-weight:600}
+.pview{flex:1;overflow:auto;padding:0 12px}
+.pview .ph h2{font-size:20px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);background:var(--sf);border-top:1px solid var(--bd);padding:8px 2px 14px}
+.tabs .nav{font-size:11px}.tabs .nav .pill{width:48px;height:28px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px;text-align:left}
+.card h3{margin:0 0 2px;font-size:15px;color:var(--acc)}
+.card p{margin:0;color:var(--mut);font-size:13px}
+.sw{display:flex;justify-content:space-between;align-items:center;padding:8px 0;font-size:14px}
+.tog{width:40px;height:24px;border-radius:12px;background:var(--sr);border:1px solid var(--bd);position:relative}
+.tog::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--mut)}
+.tog.on{background:var(--acc);border-color:var(--acc)}.tog.on::after{left:19px;background:var(--on)}
+.stat{font-size:32px;font-weight:800;color:var(--acc);font-variant-numeric:tabular-nums;line-height:1}
+h2.sec{font-size:22px;margin:0 0 14px}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.chip{border:1px solid var(--bd);border-radius:12px;overflow:hidden;background:var(--sf)}
+.chip b{display:block;height:56px}
+.chip div{padding:8px 10px;font-size:13px}.chip code{color:var(--mut);font-size:13px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:28px}
+.notes .card p{font-size:14px}
+.demo{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-end;margin:4px 0 24px}
+.demo small{display:block;color:var(--mut);font-size:13px;margin-top:6px}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.phone{margin:0 auto}}
+@media(max-width:600px){.desk{grid-template-columns:72px minmax(0,1fr);height:420px}.nav .pill{width:44px}.rail .nav{font-size:11px}}
+@media(prefers-reduced-motion:no-preference){.nav .pill{transition:background .15s}}
+</style>
+</head>
+<body>
+<div class="band">
+  <h1>Design Sheet 01: the app shell</h1>
+  <p class="lead">One home for the coach with the five main areas. Desktop gets a side menu, phones get bottom tabs. Click the menu items in either frame to switch screens. Amber and cyan are placeholders until MBSA's colors are picked.</p>
+
+  <div class="stage">
+    <div>
+      <div class="win">
+        <div class="bar"><i></i><i></i><i></i><span>MBSA Athlete Hub</span></div>
+        <div class="desk">
+          <nav class="rail" id="rail"><div class="logo">MB</div><small>MBSA</small></nav>
+          <main class="view" id="dview"></main>
+        </div>
+      </div>
+      <p class="cap">Windows, window 800 px wide or more</p>
+    </div>
+    <div>
+      <div class="phone">
+        <div class="ptop">MBSA Athlete Hub</div>
+        <div class="pview" id="pview"></div>
+        <nav class="tabs" id="tabs"></nav>
+      </div>
+      <p class="cap" style="text-align:center">Android phone, under 800 px</p>
+    </div>
+  </div>
+</div>
+
+<div class="band">
+  <h2 class="sec">Stat numbers</h2>
+  <div class="demo">
+    <div><div class="stat">6.84</div><small>60-yd sprint (sample)</small></div>
+    <div><div class="stat">78.5</div><small>Exit velo, mph (sample)</small></div>
+    <div><div class="stat">24.0</div><small>Vertical, in (sample)</small></div>
+  </div>
+  <h2 class="sec">Palette</h2>
+  <div class="pal" id="pal"></div>
+  <div class="notes">
+    <div class="card"><h3>Buttons and fields</h3><p>Each menu item opens its screen. Athletes, Testing, Programs and Progress show "Coming in Phase N". Settings has working Baseball and Softball switches (one must stay on), a privacy note and the app version.</p></div>
+    <div class="card"><h3>Type and spacing</h3><p>System font (Segoe UI on Windows, Roboto on Android). Titles 24 px bold, body 14 px, stats 32 px extra bold with even-width digits. Spacing 4, 8, 16, 24, 32. Cards: 12 px corners, 1 px border.</p></div>
+    <div class="card"><h3>Desktop vs phone</h3><p>Same five screens in the same order. Desktop: side menu with the MBSA badge, wide content. Phone: title bar on top, tabs at the bottom.</p></div>
+  </div>
+</div>
+
+<script>
+{
+const ic={
+ Athletes:'<circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 13.6c2.9.2 5 2.2 5 5.4"/>',
+ Testing:'<circle cx="12" cy="13" r="7.5"/><path d="M12 13V9M9.5 2.5h5M12 2.5v3"/>',
+ Programs:'<path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/>',
+ Progress:'<path d="M3 17l5-6 4 3 8-9"/><path d="M15 5h5v5"/>',
+ Settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>'};
+const info={
+ Athletes:['Add athletes, their positions, teams and guardian contacts.','Coming in Phase 2'],
+ Testing:['Record sprint times, velocities, measurements, attendance and notes.','Coming in Phase 3'],
+ Programs:['Build training programs for an athlete or a group.','Coming in Phase 5'],
+ Progress:['See charts over time and compare athletes and teams.','Coming in Phase 4']};
+const names=Object.keys(ic);
+const svg=n=>'<svg viewBox="0 0 24 24">'+ic[n]+'</svg>';
+const navs=()=>names.map(n=>'<button class="nav" data-n="'+n+'"><span class="pill">'+svg(n)+'</span>'+n+'</button>').join('');
+const sports={baseball:true,softball:false};
+function settings(){
+ return '<div style="width:100%;text-align:left"><h2 style="margin:0 0 12px;font-size:22px">Settings</h2>'+
+ '<div class="card"><h3>Sports</h3><p>Turn on the sports your academy trains.</p>'+
+ Object.keys(sports).map(k=>'<div class="sw">'+k[0].toUpperCase()+k.slice(1)+'<button class="tog'+(sports[k]?' on':'')+'" data-s="'+k+'" aria-label="'+k+'" style="cursor:pointer"></button></div>').join('')+'</div>'+
+ '<div class="card"><h3>Privacy</h3><p>All athlete data is saved only on this device. Nothing is sent anywhere. PIN lock arrives in Phase 6.</p></div>'+
+ '<div class="card"><h3>About</h3><p>MBSA Athlete Hub, version 0.1.0 (build 1)</p></div></div>';
+}
+function screen(n){
+ if(n==='Settings')return settings();
+ return '<div class="ph">'+svg(n)+'<h2>'+n+'</h2><p>'+info[n][0]+'</p><span class="badge">'+info[n][1]+'</span></div>';
+}
+const rail=document.getElementById('rail'),tabs=document.getElementById('tabs');
+rail.insertAdjacentHTML('beforeend',navs());tabs.innerHTML=navs();
+const state={d:'Athletes',p:'Settings'};
+function render(){
+ document.getElementById('dview').innerHTML=screen(state.d);
+ document.getElementById('pview').innerHTML=screen(state.p);
+ rail.querySelectorAll('.nav').forEach(b=>b.setAttribute('aria-current',b.dataset.n===state.d));
+ tabs.querySelectorAll('.nav').forEach(b=>b.setAttribute('aria-current',b.dataset.n===state.p));
+}
+rail.addEventListener('click',e=>{const b=e.target.closest('.nav');if(b){state.d=b.dataset.n;render()}});
+tabs.addEventListener('click',e=>{const b=e.target.closest('.nav');if(b){state.p=b.dataset.n;render()}});
+document.addEventListener('click',e=>{const t=e.target.closest('.tog');if(!t)return;const k=t.dataset.s;
+ if(sports[k]&&Object.values(sports).filter(Boolean).length<2)return;sports[k]=!sports[k];render()});
+const pal=[['Accent (placeholder)','#FFB020'],['Accent 2 (placeholder)','#38D9F5'],['Background','#0E1116'],['Surface','#161B22'],['Surface raised','#1F2630'],['Border','#2A3340'],['Text','#E8EDF2'],['Text secondary','#9AA7B4'],['Success','#3DDC84'],['Warning','#FFD166'],['Danger','#FF5C5C']];
+document.getElementById('pal').innerHTML=pal.map(([n,h])=>'<div class="chip"><b style="background:'+h+'"></b><div>'+n+'<br><code>'+h+'</code></div></div>').join('');
+render();
+}
+</script>
+</body>
+</html>
