@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MBSA import from Blast, Rapsodo, HitTrax</title>
+<meta name="claude:search" content="Design Sheet 15 for MBSA Athlete Hub in black, gold and teal: import page for CSV exports from Blast Motion, Rapsodo and HitTrax with detected source, column choices, player name matching and a preview of best-of-day results. Sample names are made up.">
+<style>
+:root{color-scheme:dark;--bg:#0B0B0C;--sf:#141416;--sr:#1C1C1F;--bd:#26262B;--ink:#F5F5F4;--mut:#A1A1AA;--acc:#F5B700;--acc2:#2DD4BF;--warn:#FB923C;--page:#050506}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 "Segoe UI",Roboto,system-ui,sans-serif}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1300px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0 0 8px}.lead{color:var(--mut);max-width:70ch;margin:0 0 6px}.sample{color:var(--mut);font-size:13px;margin:0 0 22px}
+.row{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}figure{margin:0;width:min(360px,100%)}
+.dev{background:var(--bg);border:1px solid var(--bd);border-radius:28px;padding:12px;box-shadow:0 20px 50px #0008}.scr{background:var(--bg);border-radius:18px;overflow:hidden}
+.bar{padding:12px 16px;border-bottom:1px solid var(--bd);font-weight:600}.body{padding:14px;display:flex;flex-direction:column;gap:10px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:12px}.m{color:var(--mut);font-size:13px}
+.dd{border-bottom:1px solid var(--bd);padding:6px 0;font-size:14px;display:flex;justify-content:space-between}.dd span{color:var(--mut);font-size:12px}
+.it{display:flex;justify-content:space-between;font-size:14px;padding:4px 0}.it b{color:var(--acc)}
+.btn{background:var(--acc);color:#0B0B0C;border-radius:12px;padding:12px;text-align:center;font-weight:700}
+.w{color:var(--warn);font-size:13px}figcaption{color:var(--mut);font-size:13px;margin-top:10px}
+</style></head><body><div class="band">
+<h1>Import from Blast, Rapsodo and HitTrax</h1>
+<p class="lead">Export a CSV from the device's app or website, then pick it on the Testing tab. The app figures out the columns, matches players by name and keeps the best of each day.</p>
+<p class="sample">Sample names and numbers are made up.</p>
+<div class="row">
+<figure><div class="dev"><div class="scr"><div class="bar">Testing</div><div class="body">
+<div class="card"><b>Fall Combine</b><div class="m">8 tests</div></div>
+<div class="card"><b>⇪ Import from Blast, Rapsodo or HitTrax</b><div class="m">Bring in exit velo, bat speed and pitch velo from a CSV export. Keeps the best of each day.</div></div>
+</div></div></div><figcaption>Testing tab: the new import card sits under Test day.</figcaption></figure>
+<figure><div class="dev"><div class="scr"><div class="bar">Import results</div><div class="body">
+<div><b>hittrax-dec.csv</b><div class="m">212 rows · looks like HitTrax</div></div>
+<div class="card"><b>Columns</b><div class="m">Check these. The app guessed from the column names.</div>
+<div class="dd">Date<span>Date</span></div><div class="dd">Player<span>User</span></div><div class="dd">Exit velocity<span>Velo</span></div><div class="dd">Bat speed<span>Not in this file</span></div></div>
+<div class="card"><b>Players in the file</b><div class="dd">Lopez, Ava<span>Ava Lopez</span></div><div class="dd">Sam Rivera<span>Sam Rivera</span></div><div class="dd">Guest 3<span>Skip</span></div></div>
+</div></div></div><figcaption>The app guesses the columns and matches players by name. "Lopez, Ava" also matches.</figcaption></figure>
+<figure><div class="dev"><div class="scr"><div class="bar">Import results</div><div class="body">
+<div class="card"><b>What will be added</b><div class="m">One result per athlete, test and day: the best of that day.</div>
+<div class="w">14 rows have no athlete picked.</div><div class="m">1 already saved, left out.</div>
+<div class="it">Ava Lopez · Exit velocity<b>74.9 mph</b></div><div class="m">Dec 1, 2026 · best of 38</div>
+<div class="it">Sam Rivera · Exit velocity<b>68.0 mph</b></div><div class="m">Dec 1, 2026 · best of 41</div></div>
+<div class="btn">Add 2 results</div>
+</div></div></div><figcaption>Preview first, then add. Each result is marked "Imported from HitTrax (best of 38)".</figcaption></figure>
+</div></div></body></html>

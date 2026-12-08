@@ -5,6 +5,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
 import 'battery_section.dart';
+import 'import_screen.dart';
 import 'fms_entry_screen.dart';
 import 'fms_guide_screen.dart';
 import 'test_entry_screen.dart';
@@ -92,6 +93,25 @@ class TestingScreen extends StatelessWidget {
             ),
           ),
           const BatterySection(),
+          const SizedBox(height: Space.sm),
+          Card(
+            clipBehavior: Clip.antiAlias,
+            child: ListTile(
+              key: const Key('import-csv'),
+              leading: const Icon(
+                Icons.upload_file_outlined,
+                color: AppColors.accentAlt,
+              ),
+              title: const Text('Import from Blast, Rapsodo or HitTrax'),
+              subtitle: const Text(
+                'Bring in exit velo, bat speed and pitch velo from a CSV '
+                'export. Keeps the best of each day.',
+                style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
+              ),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => startCsvImport(context),
+            ),
+          ),
           for (final cat in TestCategory.values) ...[
             Padding(
               padding: const EdgeInsets.fromLTRB(
