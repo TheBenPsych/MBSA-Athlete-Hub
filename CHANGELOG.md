@@ -3,6 +3,11 @@
 All notable changes to MBSA Athlete Hub. The newest version is at the top.
 The release workflow copies the section for each version into the GitHub Release "What's new".
 
+## [0.5.1] - 2026-12-08
+
+### Fixed
+- **Typing a test result:** the result box on each athlete's row is now a clear box with an example (like 0.00) instead of a faint line. Click or tap anywhere on the athlete's row to start typing. Only numbers can be typed.
+
 ## [0.5.0] - 2026-12-08
 
 ### Added

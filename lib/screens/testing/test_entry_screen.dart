@@ -1,4 +1,5 @@
 import 'package:drift/drift.dart' show Value;
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../config/test_library.dart';
@@ -25,6 +26,7 @@ class _TestEntryScreenState extends State<TestEntryScreen> {
   DateTime _date = dateOnly(DateTime.now());
   final _note = TextEditingController();
   final Map<int, TextEditingController> _values = {};
+  final Map<int, FocusNode> _focus = {};
   List<Athlete>? _athletes;
   Map<int, double> _bestBefore = {};
   String _query = '';
@@ -56,6 +58,7 @@ class _TestEntryScreenState extends State<TestEntryScreen> {
       _bestBefore = best;
       for (final a in list) {
         _values[a.id] = TextEditingController();
+        _focus[a.id] = FocusNode();
       }
     });
   }
@@ -66,8 +69,14 @@ class _TestEntryScreenState extends State<TestEntryScreen> {
     for (final c in _values.values) {
       c.dispose();
     }
+    for (final f in _focus.values) {
+      f.dispose();
+    }
     super.dispose();
   }
+
+  /// Example shown in an empty result box, for example "0.00" for times.
+  String get _hint => t.decimals == 0 ? '0' : '0.${'0' * t.decimals}';
 
   String? _error(String raw) {
     if (raw.trim().isEmpty) return null;
@@ -214,64 +223,124 @@ class _TestEntryScreenState extends State<TestEntryScreen> {
                     Padding(
                       padding: const EdgeInsets.only(bottom: Space.sm),
                       child: Card(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: Space.md,
-                            vertical: Space.sm,
-                          ),
-                          child: Row(
-                            children: [
-                              AthleteAvatar(initials: a.initials, size: 36),
-                              const SizedBox(width: Space.md),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      a.fullName,
-                                      style: const TextStyle(
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                    ),
-                                    Text(
-                                      _bestBefore[a.id] == null
-                                          ? 'No result yet'
-                                          : 'Best ${t.format(_bestBefore[a.id]!)}',
-                                      style: const TextStyle(
-                                        color: AppColors.textSecondary,
-                                        fontSize: 13,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              SizedBox(
-                                width: 120,
-                                child: ValueListenableBuilder(
-                                  valueListenable: _values[a.id]!,
-                                  builder: (context, v, _) => TextField(
-                                    key: ValueKey('value-${a.id}'),
-                                    controller: _values[a.id],
-                                    textAlign: TextAlign.end,
-                                    keyboardType:
-                                        const TextInputType.numberWithOptions(
-                                          decimal: true,
+                        clipBehavior: Clip.antiAlias,
+                        child: InkWell(
+                          // Tapping anywhere on the row puts the cursor in
+                          // the result box.
+                          onTap: () => _focus[a.id]!.requestFocus(),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: Space.md,
+                              vertical: Space.sm + 4,
+                            ),
+                            child: Row(
+                              children: [
+                                AthleteAvatar(initials: a.initials, size: 36),
+                                const SizedBox(width: Space.md),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        a.fullName,
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.w600,
                                         ),
-                                    textInputAction: TextInputAction.next,
-                                    style: const TextStyle(
-                                      fontSize: 18,
-                                      fontWeight: FontWeight.w700,
-                                      color: AppColors.accent,
-                                    ),
-                                    decoration: InputDecoration(
-                                      suffixText: t.unit,
-                                      errorText: _error(v.text),
-                                      isDense: true,
+                                      ),
+                                      Text(
+                                        _bestBefore[a.id] == null
+                                            ? 'No result yet'
+                                            : 'Best ${t.format(_bestBefore[a.id]!)}',
+                                        style: const TextStyle(
+                                          color: AppColors.textSecondary,
+                                          fontSize: 13,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                SizedBox(
+                                  width: 150,
+                                  child: ValueListenableBuilder(
+                                    valueListenable: _values[a.id]!,
+                                    builder: (context, v, _) => TextField(
+                                      key: ValueKey('value-${a.id}'),
+                                      controller: _values[a.id],
+                                      focusNode: _focus[a.id],
+                                      inputFormatters: [
+                                        FilteringTextInputFormatter.allow(
+                                          RegExp(r'[0-9.,\-]'),
+                                        ),
+                                      ],
+                                      textAlign: TextAlign.end,
+                                      keyboardType:
+                                          const TextInputType.numberWithOptions(
+                                            decimal: true,
+                                          ),
+                                      textInputAction: TextInputAction.next,
+                                      style: const TextStyle(
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.w700,
+                                        color: AppColors.accent,
+                                      ),
+                                      decoration: InputDecoration(
+                                        hintText: _hint,
+                                        hintStyle: const TextStyle(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w400,
+                                          color: AppColors.textSecondary,
+                                        ),
+                                        suffixText: t.unit,
+                                        errorText: _error(v.text),
+                                        isDense: true,
+                                        filled: true,
+                                        fillColor: AppColors.surfaceRaised,
+                                        contentPadding:
+                                            const EdgeInsets.symmetric(
+                                              horizontal: 12,
+                                              vertical: 12,
+                                            ),
+                                        enabledBorder: OutlineInputBorder(
+                                          borderRadius: BorderRadius.circular(
+                                            Radii.sm,
+                                          ),
+                                          borderSide: const BorderSide(
+                                            color: AppColors.border,
+                                          ),
+                                        ),
+                                        focusedBorder: OutlineInputBorder(
+                                          borderRadius: BorderRadius.circular(
+                                            Radii.sm,
+                                          ),
+                                          borderSide: const BorderSide(
+                                            color: AppColors.accent,
+                                            width: 2,
+                                          ),
+                                        ),
+                                        errorBorder: OutlineInputBorder(
+                                          borderRadius: BorderRadius.circular(
+                                            Radii.sm,
+                                          ),
+                                          borderSide: const BorderSide(
+                                            color: AppColors.danger,
+                                          ),
+                                        ),
+                                        focusedErrorBorder: OutlineInputBorder(
+                                          borderRadius: BorderRadius.circular(
+                                            Radii.sm,
+                                          ),
+                                          borderSide: const BorderSide(
+                                            color: AppColors.danger,
+                                            width: 2,
+                                          ),
+                                        ),
+                                      ),
                                     ),
                                   ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                         ),
                       ),
