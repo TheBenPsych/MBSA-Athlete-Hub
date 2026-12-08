@@ -43,6 +43,9 @@ Rule of thumb: one gold thing per area draws the eye (the selected tab, the main
 - **Desktop (window 800 px wide or more):** side menu on the left with the gold MB badge on top; content on the right, centered and no wider than 960 px.
 - **Wide desktop (1200 px or more):** the side menu opens up to show labels next to icons and the "MBSA Athlete Hub" name.
 - **Phone (under 800 px):** title bar with the MB badge on top, bottom tabs (72 px tall, big touch targets) for the 5 main screens.
+- **Android tablet, portrait (about 800 px):** side menu with icons and labels underneath, one page at a time.
+- **Android tablet, landscape / wide windows (content area 1000 px or more):** lists and details side by side (Athletes list 400 px on the left, profile on the right). Tapping a name fills the right side instead of opening a new page.
+- Touch targets stay at least 48 × 48 px everywhere; the PIN pad keys are 72 px.
 - Main screens, in order: Athletes, Testing, Programs, Progress, Settings.
 
 ## Printing / PDF

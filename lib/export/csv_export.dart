@@ -1,0 +1,164 @@
+import '../config/test_library.dart';
+import '../data/athlete_ext.dart';
+import '../data/database.dart';
+import '../util/format.dart';
+
+/// Builds CSV text that opens cleanly in Excel and Google Sheets.
+String toCsv(List<List<Object?>> rows) {
+  String cell(Object? v) {
+    final s = v == null ? '' : v.toString();
+    // Stop spreadsheet apps from running text as a formula.
+    final safe =
+        RegExp(r'^[=+\-@\t\r]').hasMatch(s) && double.tryParse(s) == null
+        ? "'$s"
+        : s;
+    if (safe.contains(RegExp(r'[",\n\r]'))) {
+      return '"${safe.replaceAll('"', '""')}"';
+    }
+    return safe;
+  }
+
+  return '${rows.map((r) => r.map(cell).join(',')).join('\r\n')}\r\n';
+}
+
+String _isoDay(DateTime? d) => d == null
+    ? ''
+    : '${d.year.toString().padLeft(4, '0')}-'
+          '${d.month.toString().padLeft(2, '0')}-'
+          '${d.day.toString().padLeft(2, '0')}';
+
+String athletesCsv(List<Athlete> athletes) => toCsv([
+  [
+    'First name',
+    'Last name',
+    'Birth date',
+    'Age',
+    'Age group',
+    'Sport',
+    'Positions',
+    'Bats',
+    'Throws',
+    'Team',
+    'School',
+    'Phone',
+    'Email',
+    'Guardian',
+    'Guardian phone',
+    'Guardian email',
+    'Archived',
+    'Notes',
+  ],
+  for (final a in athletes)
+    [
+      a.firstName,
+      a.lastName,
+      _isoDay(a.birthDate),
+      a.age,
+      a.ageGroup,
+      a.sportName,
+      a.positionList.join(' '),
+      a.bats,
+      a.throws,
+      a.team,
+      a.school,
+      a.phone,
+      a.email,
+      a.guardianName,
+      a.guardianPhone,
+      a.guardianEmail,
+      a.archived ? 'yes' : 'no',
+      a.notes,
+    ],
+]);
+
+String resultsCsv(List<Athlete> athletes, List<TestResult> results) {
+  final byId = {for (final a in athletes) a.id: a};
+  final sorted = [...results]
+    ..sort((x, y) {
+      final c = x.testedOn.compareTo(y.testedOn);
+      return c != 0 ? c : x.id.compareTo(y.id);
+    });
+  return toCsv([
+    [
+      'Date',
+      'First name',
+      'Last name',
+      'Test',
+      'Category',
+      'Value',
+      'Unit',
+      'Note',
+    ],
+    for (final r in sorted)
+      if (byId[r.athleteId] != null)
+        [
+          _isoDay(r.testedOn),
+          byId[r.athleteId]!.firstName,
+          byId[r.athleteId]!.lastName,
+          testById(r.testId)?.name ?? r.testId,
+          testById(r.testId)?.category.label ?? '',
+          r.value,
+          testById(r.testId)?.unit ?? '',
+          r.note,
+        ],
+  ]);
+}
+
+String fmsCsv(List<Athlete> athletes, List<FmsScreen> screens) {
+  final byId = {for (final a in athletes) a.id: a};
+  return toCsv([
+    [
+      'Date',
+      'First name',
+      'Last name',
+      'Total',
+      'Deep squat',
+      'Hurdle step L',
+      'Hurdle step R',
+      'Inline lunge L',
+      'Inline lunge R',
+      'Shoulder mobility L',
+      'Shoulder mobility R',
+      'ASLR L',
+      'ASLR R',
+      'Trunk stability push-up',
+      'Rotary stability L',
+      'Rotary stability R',
+      'Shoulder clearing pain',
+      'Extension clearing pain',
+      'Flexion clearing pain',
+      'Notes',
+    ],
+    for (final s in screens)
+      if (byId[s.athleteId] != null)
+        [
+          _isoDay(s.screenedOn),
+          byId[s.athleteId]!.firstName,
+          byId[s.athleteId]!.lastName,
+          s.toScores().total,
+          s.deepSquat,
+          s.hurdleStepL,
+          s.hurdleStepR,
+          s.inlineLungeL,
+          s.inlineLungeR,
+          s.shoulderMobilityL,
+          s.shoulderMobilityR,
+          s.aslrL,
+          s.aslrR,
+          s.trunkStabilityPushUp,
+          s.rotaryStabilityL,
+          s.rotaryStabilityR,
+          s.shoulderClearingPain ? 'yes' : 'no',
+          s.extensionClearingPain ? 'yes' : 'no',
+          s.flexionClearingPain ? 'yes' : 'no',
+          s.notes,
+        ],
+  ]);
+}
+
+/// File name like "MBSA-test-results-2026-12-08.csv".
+String exportFileName(String what, String ext) =>
+    'MBSA-$what-${_isoDay(DateTime.now())}.$ext';
+
+/// Today's date for headers.
+String todayLabel() => formatDate(DateTime.now());

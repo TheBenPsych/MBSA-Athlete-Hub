@@ -4,6 +4,8 @@ import '../../config/test_library.dart';
 import '../../data/app_scope.dart';
 import '../../data/athlete_ext.dart';
 import '../../data/database.dart';
+import '../../export/export_actions.dart';
+import '../../export/pdf_reports.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../../util/format.dart';
@@ -47,9 +49,16 @@ List<TestSummary> summarize(List<TestResult> results) {
 }
 
 class AthleteDetailScreen extends StatelessWidget {
-  const AthleteDetailScreen({super.key, required this.athleteId});
+  const AthleteDetailScreen({
+    super.key,
+    required this.athleteId,
+    this.embedded = false,
+  });
 
   final int athleteId;
+
+  /// True when shown beside the athletes list (no back arrow).
+  final bool embedded;
 
   @override
   Widget build(BuildContext context) {
@@ -66,16 +75,17 @@ class AthleteDetailScreen extends StatelessWidget {
                 : const Center(child: Text('Athlete not found')),
           );
         }
-        return _Detail(athlete: a);
+        return _Detail(athlete: a, embedded: embedded);
       },
     );
   }
 }
 
 class _Detail extends StatelessWidget {
-  const _Detail({required this.athlete});
+  const _Detail({required this.athlete, this.embedded = false});
 
   final Athlete athlete;
+  final bool embedded;
 
   Future<void> _recordTest(BuildContext context) async {
     final test = await pickTest(context);
@@ -100,8 +110,24 @@ class _Detail extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     return Scaffold(
       appBar: AppBar(
+        automaticallyImplyLeading: !embedded,
         title: Text(a.fullName),
         actions: [
+          IconButton(
+            tooltip: 'Print or save report',
+            icon: const Icon(Icons.picture_as_pdf_outlined),
+            onPressed: () => showPdfActions(
+              context,
+              title: '${a.fullName} report',
+              fileName: 'MBSA-${a.firstName}-${a.lastName}-report.pdf'
+                  .replaceAll(' ', '-'),
+              build: () async => athleteReportPdf(
+                a,
+                await db.resultsForAthlete(a.id),
+                await db.fmsForAthlete(a.id),
+              ),
+            ),
+          ),
           IconButton(
             tooltip: 'Edit',
             icon: const Icon(Icons.edit_outlined),

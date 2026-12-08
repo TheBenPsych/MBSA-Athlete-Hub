@@ -265,6 +265,45 @@ class AppDatabase extends _$AppDatabase {
             ]))
           .watch();
 
+  // ---------------- Exports ----------------
+
+  Future<List<Athlete>> allAthletes() =>
+      (select(athletes)
+            ..where((a) => a.deleted.equals(false))
+            ..orderBy([
+              (a) => OrderingTerm.asc(a.lastName.lower()),
+              (a) => OrderingTerm.asc(a.firstName.lower()),
+            ]))
+          .get();
+
+  Future<List<TestResult>> allResults() =>
+      (select(testResults)..where((r) => r.deleted.equals(false))).get();
+
+  Future<List<TestResult>> resultsForAthlete(int athleteId) =>
+      (select(testResults)
+            ..where(
+              (r) => r.athleteId.equals(athleteId) & r.deleted.equals(false),
+            )
+            ..orderBy([(r) => OrderingTerm.desc(r.testedOn)]))
+          .get();
+
+  Future<List<FmsScreen>> allFmsScreens() =>
+      (select(fmsScreens)
+            ..where((s) => s.deleted.equals(false))
+            ..orderBy([(s) => OrderingTerm.asc(s.screenedOn)]))
+          .get();
+
+  Future<List<FmsScreen>> fmsForAthlete(int athleteId) =>
+      (select(fmsScreens)
+            ..where(
+              (s) => s.athleteId.equals(athleteId) & s.deleted.equals(false),
+            )
+            ..orderBy([
+              (s) => OrderingTerm.desc(s.screenedOn),
+              (s) => OrderingTerm.desc(s.id),
+            ]))
+          .get();
+
   /// Hides the result. It is kept as "deleted" so sync can pass the delete on.
   Future<void> deleteTestResult(int id) =>
       (update(testResults)..where((r) => r.id.equals(id))).write(

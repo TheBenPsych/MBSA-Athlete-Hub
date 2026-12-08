@@ -3,6 +3,15 @@
 All notable changes to MBSA Athlete Hub. The newest version is at the top.
 The release workflow copies the section for each version into the GitHub Release "What's new".
 
+## [0.6.0] - 2026-12-08
+
+### Added
+- **PIN lock:** turn it on in Settings. The app asks for your 4 to 8 digit PIN when it opens and after 2 minutes away. You get a one-time recovery code in case you forget the PIN. 5 wrong tries means a 30-second wait.
+- **PDF reports:** print, save or share an athlete report (best results, latest FMS) from the athlete's page, and a printable 4-week FMS program (with check boxes) from the FMS results. PDFs use a light, ink-friendly look.
+- **Spreadsheet export:** Settings > Export data saves athletes, test results or FMS screens as CSV files for Excel or Google Sheets.
+- **App icon:** the gold MB badge with a teal stripe, on Windows, the installer and Android.
+- **Android tablets:** in landscape, the athletes list and the athlete's profile sit side by side.
+
 ## [0.5.1] - 2026-12-08
 
 ### Fixed

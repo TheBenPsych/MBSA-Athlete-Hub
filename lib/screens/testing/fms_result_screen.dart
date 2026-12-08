@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../data/app_scope.dart';
 import '../../data/athlete_ext.dart';
 import '../../data/database.dart';
+import '../../export/export_actions.dart';
+import '../../export/pdf_reports.dart';
 import '../../fms/fms.dart';
 import '../../fms/fms_program.dart';
 import '../../theme/app_colors.dart';
@@ -43,6 +45,18 @@ class FmsResultScreen extends StatelessWidget {
       appBar: AppBar(
         title: Text('FMS · ${athlete.fullName}'),
         actions: [
+          IconButton(
+            tooltip: 'Print or save program',
+            icon: const Icon(Icons.picture_as_pdf_outlined),
+            onPressed: () => showPdfActions(
+              context,
+              title: 'FMS program for ${athlete.fullName}',
+              fileName:
+                  'MBSA-${athlete.firstName}-${athlete.lastName}-FMS-program.pdf'
+                      .replaceAll(' ', '-'),
+              build: () => fmsProgramPdf(athlete, screen),
+            ),
+          ),
           IconButton(
             tooltip: 'Delete screen',
             icon: const Icon(Icons.delete_outline),

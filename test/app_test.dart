@@ -5,6 +5,7 @@ import 'package:mbsa_athlete_hub/app.dart';
 import 'package:mbsa_athlete_hub/data/app_scope.dart';
 import 'package:mbsa_athlete_hub/data/database.dart';
 import 'package:mbsa_athlete_hub/screens/testing/fms_entry_screen.dart';
+import 'package:mbsa_athlete_hub/security/pin_service.dart';
 
 void main() {
   late AppDatabase db;
@@ -26,6 +27,12 @@ void main() {
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(MbsaAthleteHubApp(db: db));
+
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 100)),
+    );
+
+    await tester.pump();
     expect(find.byType(NavigationBar), findsOneWidget);
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 100)),
@@ -45,6 +52,12 @@ void main() {
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(MbsaAthleteHubApp(db: db));
+
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 100)),
+    );
+
+    await tester.pump();
     expect(find.byType(NavigationRail), findsOneWidget);
     expect(find.text('MBSA'), findsOneWidget);
     await finish(tester);
@@ -55,6 +68,12 @@ void main() {
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(MbsaAthleteHubApp(db: db));
+
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 100)),
+    );
+
+    await tester.pump();
     expect(find.byType(NavigationRail), findsOneWidget);
     expect(find.text('Athlete Hub'), findsOneWidget);
     await finish(tester);
@@ -66,6 +85,12 @@ void main() {
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(MbsaAthleteHubApp(db: db));
+
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 100)),
+    );
+
+    await tester.pump();
     await tester.tap(find.text('Settings'));
     await tester.pump();
     // Let the real database finish loading the saved settings.
@@ -91,6 +116,12 @@ void main() {
     }
 
     await tester.pumpWidget(MbsaAthleteHubApp(db: db));
+
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 100)),
+    );
+
+    await tester.pump();
     await settle();
 
     // Add athlete
@@ -203,6 +234,12 @@ void main() {
     });
 
     await tester.pumpWidget(MbsaAthleteHubApp(db: db));
+
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 100)),
+    );
+
+    await tester.pump();
     await settle();
     await tester.tap(find.text('Progress'));
     await settle();
@@ -243,6 +280,61 @@ void main() {
     await tester.tap(find.text('Open the full FMS guide'));
     await tester.pumpAndSettle();
     expect(find.text('How the movement screen works'), findsOneWidget);
+    await finish(tester);
+  });
+
+  testWidgets('tablet landscape shows list and profile side by side', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1280, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.runAsync(
+      () => db.addAthlete(
+        AthletesCompanion.insert(firstName: 'Ava', lastName: 'Lopez'),
+      ),
+    );
+    await tester.pumpWidget(MbsaAthleteHubApp(db: db, checkForUpdates: false));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 100)),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Pick an athlete'), findsOneWidget);
+    await tester.tap(find.text('Ava Lopez'));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 100)),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Record test'), findsOneWidget);
+    // Still on the same page: the list is visible too.
+    expect(find.text('Add athlete'), findsWidgets);
+    await finish(tester);
+  });
+
+  testWidgets('PIN screen blocks the app until the PIN is entered', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(500, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.runAsync(() => PinService(db).setPin('2468'));
+    await tester.pumpWidget(MbsaAthleteHubApp(db: db, checkForUpdates: false));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 100)),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Enter PIN'), findsOneWidget);
+    expect(find.byType(NavigationBar), findsNothing);
+    for (final d in ['2', '4', '6', '8']) {
+      await tester.tap(find.text(d));
+      await tester.pump();
+    }
+    await tester.tap(find.byIcon(Icons.check));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 100)),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(NavigationBar), findsOneWidget);
     await finish(tester);
   });
 }

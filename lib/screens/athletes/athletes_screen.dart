@@ -24,6 +24,10 @@ class _AthletesScreenState extends State<AthletesScreen> {
   String? _team;
   bool _showArchived = false;
 
+  /// Selected athlete when the list and profile show side by side.
+  int? _selectedId;
+  bool _twoPane = false;
+
   void _openForm() {
     Navigator.of(
       context,
@@ -31,6 +35,10 @@ class _AthletesScreenState extends State<AthletesScreen> {
   }
 
   void _openDetail(Athlete a) {
+    if (_twoPane) {
+      setState(() => _selectedId = a.id);
+      return;
+    }
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => AthleteDetailScreen(athleteId: a.id),
@@ -56,6 +64,35 @@ class _AthletesScreenState extends State<AthletesScreen> {
 
   @override
   Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, c) {
+        _twoPane = c.maxWidth >= kTwoPaneBreakpoint;
+        final list = _buildList(context);
+        if (!_twoPane) return list;
+        return Row(
+          children: [
+            SizedBox(width: 400, child: list),
+            const VerticalDivider(width: 1),
+            Expanded(
+              child: _selectedId == null
+                  ? const EmptyState(
+                      icon: Icons.person_search_outlined,
+                      title: 'Pick an athlete',
+                      message: 'Their profile, results and screens show here.',
+                    )
+                  : AthleteDetailScreen(
+                      key: ValueKey(_selectedId),
+                      athleteId: _selectedId!,
+                      embedded: true,
+                    ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _buildList(BuildContext context) {
     final db = AppScope.of(context);
     final text = Theme.of(context).textTheme;
     return Scaffold(
@@ -199,6 +236,9 @@ class _AthletesScreenState extends State<AthletesScreen> {
                       itemBuilder: (context, i) {
                         final a = shown[i];
                         return Card(
+                          color: _twoPane && a.id == _selectedId
+                              ? AppColors.surfaceRaised
+                              : null,
                           child: ListTile(
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(Radii.md),

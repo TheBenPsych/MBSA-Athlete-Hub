@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'data/app_scope.dart';
 import 'data/database.dart';
+import 'security/lock_gate.dart';
 import 'shell/app_shell.dart';
 import 'theme/app_theme.dart';
 
@@ -22,7 +23,10 @@ class MbsaAthleteHubApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         theme: buildDugoutDarkTheme(),
         themeMode: ThemeMode.dark,
-        home: AppShell(db: db, checkForUpdates: checkForUpdates),
+        home: LockGate(
+          db: db,
+          child: AppShell(db: db, checkForUpdates: checkForUpdates),
+        ),
       ),
     );
   }
