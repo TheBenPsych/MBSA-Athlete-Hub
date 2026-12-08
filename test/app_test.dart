@@ -157,6 +157,47 @@ void main() {
     await finish(tester);
   });
 
+  testWidgets('desktop: result box is visible and the whole row is tappable', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1366, 768);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    Future<void> settle() async {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    await tester.runAsync(
+      () => db.addAthlete(
+        AthletesCompanion.insert(firstName: 'Guest', lastName: 'Johnson'),
+      ),
+    );
+    await tester.pumpWidget(MbsaAthleteHubApp(db: db));
+    await settle();
+    await tester.tap(find.text('Testing'));
+    await settle();
+    await tester.tap(find.text('30-yd sprint'));
+    await settle();
+
+    // The empty box shows an example so it is easy to spot.
+    expect(find.text('0.00'), findsOneWidget);
+    // Click the athlete's name, not the box, then type.
+    await tester.tap(find.text('No result yet'));
+    await tester.pump();
+    tester.testTextInput.enterText('4.12');
+    await tester.pump();
+    expect(find.text('4.12'), findsOneWidget);
+    await tester.tap(find.text('Save results'));
+    await settle();
+    final saved = await tester.runAsync(() => db.resultsForTest('sprint_30yd'));
+    expect(saved!.single.value, 4.12);
+    await finish(tester);
+  });
+
   testWidgets('progress shows chart, ranking and before/after', (tester) async {
     tester.view.physicalSize = const Size(500, 1000);
     tester.view.devicePixelRatio = 1;
