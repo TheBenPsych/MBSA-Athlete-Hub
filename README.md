@@ -71,7 +71,7 @@ If you use the **portable** Windows copy, the update button opens the download p
 - **Sync** (optional) keeps a copy in a hidden folder of your own Google Drive, locked with a passphrase only you know, so Google can't read it. Set-up: [docs/google-sync-setup.md](docs/google-sync-setup.md).
 - Android cloud backup is turned off for this app so athletes' info (including minors) is not copied to Google.
 - **PIN lock** (optional): Settings → PIN lock. Write down the recovery code it shows you.
-- Backup/restore to a file comes in a later update.
+- Make a password-locked backup file any time in **Settings** → **Backup and restore**.
 
 ## More information
 
