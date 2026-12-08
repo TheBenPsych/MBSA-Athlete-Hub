@@ -11,6 +11,11 @@ The release workflow copies the section for each version into the GitHub Release
 - **Development program:** after saving, the app picks the weakest skills and builds a 4-week plan with two drills each (technique first, then game speed). Print or save it as a PDF.
 - **Before and after:** grade again later to see what went up or down, even if the athlete moved from the 1 to 5 scale to 20 to 80.
 - Settings > Export data can save all skill grades as a spreadsheet.
+- **FMS entry follows the paper score sheet:** right then left raw scores, a live final score per test, the clearing tests where they belong (ankle pain and red/yellow/green mobility under the inline lunge, shoulder clearing per side, extension under the push-up, flexion under rotary stability), a comments box per test, plus tibia height and hand length. The FMS PDF starts with the same score sheet in MBSA colors.
+- **Sex** on the athlete profile (optional), shown on the FMS sheet.
+
+### Changed
+- Your database is upgraded automatically: new skill grades table, and empty new fields on FMS screens and athletes. Every saved screen keeps all its scores.
 
 ## [0.7.0] - 2026-12-08
 
@@ -31,6 +36,11 @@ The release workflow copies the section for each version into the GitHub Release
 - **Spreadsheet export:** Settings > Export data saves athletes, test results or FMS screens as CSV files for Excel or Google Sheets.
 - **App icon:** the gold MB badge with a teal stripe, on Windows, the installer and Android.
 - **Android tablets:** in landscape, the athletes list and the athlete's profile sit side by side.
+
+## [0.5.1] - 2026-12-08
+
+### Fixed
+- **Typing a test result:** the result box on each athlete's row is now a clear box with an example (like 0.00) instead of a faint line. Click or tap anywhere on the athlete's row to start typing. Only numbers can be typed.
 
 ## [0.5.0] - 2026-12-08
 

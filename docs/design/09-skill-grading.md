@@ -20,4 +20,11 @@
 - One card per area: each skill with its grade (gold), a bar, its meaning, and an up/down change.
 - PDF button: printable program with check boxes for each session, plus all grades.
 
+## FMS entry, score-sheet layout (same release)
+- Header card: name, DOB, age, sex (from the profile), screen date, tibia height and hand length (inches, optional).
+- One card per test in sheet order with **R** then **L** raw-score buttons (0-3) and a gold **Final** box that updates live (red when 0).
+- Clearing tests sit inside their test card, titled in teal: ankle clearing pain (R/L switches) and mobility (R/L Red-Yellow-Green) under Inline lunge; shoulder clearing (R/L) under Shoulder mobility; extension under the push-up; flexion under Rotary stability.
+- A Comments box at the bottom of every card. Total screen score in the bottom bar.
+- PDF: the same rows as a ruled table with a black header band and gold total.
+
 **Status:** Built in v0.8.0.
