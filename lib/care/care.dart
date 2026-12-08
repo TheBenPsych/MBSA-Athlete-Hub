@@ -16,58 +16,6 @@ class CareOption {
 CareOption _find(List<CareOption> list, String code) =>
     list.firstWhere((o) => o.code == code, orElse: () => list.first);
 
-// ---------------- Attendance ----------------
-
-const kAttendanceOptions = [
-  CareOption('present', 'Here', AppColors.success, Icons.check_circle_outline),
-  CareOption('late', 'Late', AppColors.accent, Icons.schedule),
-  CareOption('excused', 'Excused', AppColors.accentAlt, Icons.event_busy),
-  CareOption('absent', 'Absent', AppColors.danger, Icons.cancel_outlined),
-];
-
-CareOption attendanceOption(String code) => _find(kAttendanceOptions, code);
-
-/// Attendance over a period, for one athlete.
-class AttendanceSummary {
-  const AttendanceSummary({
-    required this.sessions,
-    required this.attended,
-    required this.excused,
-  });
-
-  /// Days with any mark.
-  final int sessions;
-
-  /// Here or late.
-  final int attended;
-  final int excused;
-
-  /// Share of sessions attended, leaving excused days out. Null if none.
-  double? get rate {
-    final counted = sessions - excused;
-    return counted <= 0 ? null : attended / counted;
-  }
-}
-
-/// Summarizes [records] on or after [since] (all of them when null).
-AttendanceSummary summarizeAttendance(
-  List<AttendanceRecord> records, {
-  DateTime? since,
-}) {
-  var sessions = 0, attended = 0, excused = 0;
-  for (final r in records) {
-    if (since != null && r.sessionOn.isBefore(since)) continue;
-    sessions++;
-    if (r.status == 'present' || r.status == 'late') attended++;
-    if (r.status == 'excused') excused++;
-  }
-  return AttendanceSummary(
-    sessions: sessions,
-    attended: attended,
-    excused: excused,
-  );
-}
-
 // ---------------- Injuries and availability ----------------
 
 const kInjuryStatuses = [

@@ -157,9 +157,7 @@ void main() {
     await finish(tester);
   });
 
-  testWidgets('take attendance, log an injury and add a coach note', (
-    tester,
-  ) async {
+  testWidgets('log an injury and add a coach note', (tester) async {
     tester.view.physicalSize = const Size(420, 900);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -171,21 +169,12 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    final id = await tester.runAsync(
+    await tester.runAsync(
       () => db.addAthlete(
         AthletesCompanion.insert(firstName: 'Ava', lastName: 'Lopez'),
       ),
     );
     await tester.pumpWidget(MbsaAthleteHubApp(db: db));
-    await settle();
-
-    // Attendance from the Athletes page.
-    await tester.tap(find.byKey(const Key('take-attendance')));
-    await settle();
-    await tester.tap(find.byKey(Key('mark-$id-present')));
-    await settle();
-    expect(find.text('Here 1'), findsOneWidget);
-    await tester.pageBack();
     await settle();
 
     // Injury on the profile.

@@ -118,7 +118,6 @@ class SyncService extends ChangeNotifier {
             db.athletes,
             db.testResults,
             db.fmsScreens,
-            db.attendanceRecords,
             db.injuries,
             db.coachNotes,
           ]),
@@ -148,7 +147,6 @@ class SyncService extends ChangeNotifier {
           'SELECT MAX(changed_at) AS m FROM athletes UNION ALL '
           'SELECT MAX(changed_at) FROM test_results UNION ALL '
           'SELECT MAX(changed_at) FROM fms_screens UNION ALL '
-          'SELECT MAX(changed_at) FROM attendance_records UNION ALL '
           'SELECT MAX(changed_at) FROM injuries UNION ALL '
           'SELECT MAX(changed_at) FROM coach_notes)',
         )

@@ -25,7 +25,8 @@ Checked boxes are done. Updated at the end of every session.
 - [x] Performance test library (30/60-yd, 5-10-5, home to 1st, exit velo, bat speed, throwing velo, pop time, jumps, med ball, max lifts, grip) and body measurements
 - [x] Group test entry, personal best badges, history per athlete
 - [x] FMS screen entry (7 tests 0–3, left/right, clearing tests, total /21, pain/asymmetry/low-total flags)
-- [x] Attendance, injuries/availability, dated coach notes (v0.7.0)
+- [x] Injuries/availability and dated coach notes (v0.7.0)
+- ~~Attendance~~ removed: Ben said it is not needed (2026-12-08)
 - [ ] Custom tests added by the coach
 
 ## Phase 4: Progress charts + comparisons (v0.4.0)

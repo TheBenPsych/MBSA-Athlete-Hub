@@ -113,26 +113,6 @@ class FmsScreens extends Table with SyncColumns {
   TextColumn get notes => text().withDefault(const Constant(''))();
 }
 
-/// One attendance mark: was the athlete at a session on this day.
-/// One row per athlete per day.
-@TableIndex(
-  name: 'attendance_records_sync_id',
-  columns: {#syncId},
-  unique: true,
-)
-class AttendanceRecords extends Table with SyncColumns {
-  IntColumn get id => integer().autoIncrement()();
-  IntColumn get athleteId =>
-      integer().references(Athletes, #id, onDelete: KeyAction.cascade)();
-
-  /// The day of the session (time is midnight).
-  DateTimeColumn get sessionOn => dateTime()();
-
-  /// present, late, excused or absent. See lib/care/care.dart.
-  TextColumn get status => text()();
-  TextColumn get note => text().withDefault(const Constant(''))();
-}
-
 /// An injury or soreness that may limit training.
 @TableIndex(name: 'injuries_sync_id', columns: {#syncId}, unique: true)
 class Injuries extends Table with SyncColumns {
@@ -177,7 +157,6 @@ class CoachNotes extends Table with SyncColumns {
     Athletes,
     TestResults,
     FmsScreens,
-    AttendanceRecords,
     Injuries,
     CoachNotes,
   ],
@@ -227,10 +206,9 @@ class AppDatabase extends _$AppDatabase {
         await m.createIndex(testResultsSyncId);
         await m.createIndex(fmsScreensSyncId);
       }
-      // Version 3 -> 4: attendance, injuries and coach notes (Ben OK'd new
+      // Version 3 -> 4: injuries and coach notes (Ben OK'd new
       // tables 2026-12-08). Only adds tables; nothing existing changes.
       if (from < 4) {
-        await m.createTable(attendanceRecords);
         await m.createTable(injuries);
         await m.createTable(coachNotes);
       }
@@ -426,68 +404,6 @@ class AppDatabase extends _$AppDatabase {
           changedAt: Value(nowMs()),
         ),
       );
-
-  // ---------------- Attendance ----------------
-
-  /// Marks for one day, keyed by athlete id.
-  Stream<Map<int, AttendanceRecord>> watchAttendanceOn(DateTime day) {
-    final d = DateTime(day.year, day.month, day.day);
-    return (select(attendanceRecords)
-          ..where((r) => r.sessionOn.equals(d) & r.deleted.equals(false)))
-        .watch()
-        .map((rows) => {for (final r in rows) r.athleteId: r});
-  }
-
-  /// Sets (or clears, when [status] is null) one athlete's mark for a day.
-  Future<void> setAttendance(int athleteId, DateTime day, String? status) {
-    final d = DateTime(day.year, day.month, day.day);
-    return transaction(() async {
-      final existing =
-          await (select(attendanceRecords)..where(
-                (r) => r.athleteId.equals(athleteId) & r.sessionOn.equals(d),
-              ))
-              .get();
-      if (existing.isEmpty) {
-        if (status == null) return;
-        await into(attendanceRecords).insert(
-          AttendanceRecordsCompanion.insert(
-            athleteId: athleteId,
-            sessionOn: d,
-            status: status,
-          ),
-        );
-        return;
-      }
-      // Keep the first row for this day; hide any extra copies from sync.
-      for (var i = 0; i < existing.length; i++) {
-        final r = existing[i];
-        final keep = i == 0 && status != null;
-        await (update(
-          attendanceRecords,
-        )..where((t) => t.id.equals(r.id))).write(
-          AttendanceRecordsCompanion(
-            status: keep ? Value(status) : const Value.absent(),
-            deleted: Value(!keep),
-            changedAt: Value(nowMs()),
-          ),
-        );
-      }
-    });
-  }
-
-  Stream<List<AttendanceRecord>> watchAttendanceForAthlete(int athleteId) =>
-      (select(attendanceRecords)
-            ..where(
-              (r) => r.athleteId.equals(athleteId) & r.deleted.equals(false),
-            )
-            ..orderBy([(r) => OrderingTerm.desc(r.sessionOn)]))
-          .watch();
-
-  Future<List<AttendanceRecord>> allAttendance() =>
-      (select(attendanceRecords)
-            ..where((r) => r.deleted.equals(false))
-            ..orderBy([(r) => OrderingTerm.asc(r.sessionOn)]))
-          .get();
 
   // ---------------- Injuries ----------------
 

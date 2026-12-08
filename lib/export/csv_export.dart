@@ -158,22 +158,6 @@ String fmsCsv(List<Athlete> athletes, List<FmsScreen> screens) {
 }
 
 /// File name like "MBSA-test-results-2026-12-08.csv".
-String attendanceCsv(List<Athlete> athletes, List<AttendanceRecord> rows) {
-  final byId = {for (final a in athletes) a.id: a};
-  return toCsv([
-    ['Date', 'First name', 'Last name', 'Status', 'Note'],
-    for (final r in rows)
-      if (byId[r.athleteId] != null)
-        [
-          _isoDay(r.sessionOn),
-          byId[r.athleteId]!.firstName,
-          byId[r.athleteId]!.lastName,
-          attendanceOption(r.status).label,
-          r.note,
-        ],
-  ]);
-}
-
 String injuriesCsv(List<Athlete> athletes, List<Injury> rows) {
   final byId = {for (final a in athletes) a.id: a};
   return toCsv([

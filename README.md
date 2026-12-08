@@ -40,9 +40,8 @@ No admin password is needed. To uninstall: **Settings → Apps → Installed app
 2. **Testing** tab → tap a test (for example **30-yd sprint**) → type each athlete's result → **Save**.
 3. **Testing** tab → **FMS movement screen** → pick an athlete → tap a score for each test → **Save and see program**.
 4. Open an athlete to see their best results, personal bests, FMS history and program.
-5. **Athletes** tab → check-list button at the top → tap **Here**, **Late**, **Excused** or **Absent** for each athlete.
-6. On an athlete's page: **Log injury** to mark them Limited or Out, and **Add** under Coach notes for dated notes.
-7. Printing and spreadsheets: the PDF button on an athlete's page or FMS result; **Settings** → **Export data** for CSV files.
+5. On an athlete's page: **Log injury** to mark them Limited or Out, and **Add** under Coach notes for dated notes.
+6. Printing and spreadsheets: the PDF button on an athlete's page or FMS result; **Settings** → **Export data** for CSV files.
 
 ## Updating
 

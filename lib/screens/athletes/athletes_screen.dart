@@ -8,7 +8,6 @@ import '../../theme/app_theme.dart';
 import '../../util/format.dart';
 import '../../widgets/common.dart';
 import '../../care/care.dart';
-import '../care/attendance_screen.dart';
 import '../care/care_cards.dart';
 import 'athlete_detail_screen.dart';
 import 'athlete_form_screen.dart';
@@ -164,17 +163,6 @@ class _AthletesScreenState extends State<AthletesScreen> {
                                 style: const TextStyle(
                                   color: AppColors.textSecondary,
                                 ),
-                              ),
-                              const SizedBox(width: Space.sm),
-                              IconButton.filledTonal(
-                                key: const Key('take-attendance'),
-                                tooltip: 'Take attendance',
-                                onPressed: () => Navigator.of(context).push(
-                                  MaterialPageRoute<void>(
-                                    builder: (_) => const AttendanceScreen(),
-                                  ),
-                                ),
-                                icon: const Icon(Icons.fact_check_outlined),
                               ),
                             ],
                           ),

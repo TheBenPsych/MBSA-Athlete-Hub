@@ -7,7 +7,6 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../../util/format.dart';
 import '../../widgets/common.dart';
-import 'attendance_screen.dart';
 import 'care_forms.dart';
 
 /// A small colored badge for an athlete's availability.
@@ -115,90 +114,6 @@ class _InjuryTile extends StatelessWidget {
         athleteId: injury.athleteId,
         injury: injury,
       ),
-    );
-  }
-}
-
-/// Profile card: attendance over the last 30 days and recent marks.
-class AttendanceCard extends StatelessWidget {
-  const AttendanceCard({super.key, required this.athlete});
-
-  final Athlete athlete;
-
-  @override
-  Widget build(BuildContext context) {
-    final db = AppScope.of(context);
-    return StreamBuilder<List<AttendanceRecord>>(
-      stream: db.watchAttendanceForAthlete(athlete.id),
-      builder: (context, snap) {
-        final records = snap.data ?? const <AttendanceRecord>[];
-        final since = dateOnly(
-          DateTime.now().subtract(const Duration(days: 30)),
-        );
-        final month = summarizeAttendance(records, since: since);
-        final all = summarizeAttendance(records);
-        final recent = records.take(10).toList();
-        String pct(AttendanceSummary s) =>
-            s.rate == null ? '-' : '${(s.rate! * 100).round()}%';
-        return SectionCard(
-          icon: Icons.fact_check_outlined,
-          title: 'Attendance',
-          subtitle: records.isEmpty
-              ? 'No sessions marked yet. Use Take attendance.'
-              : 'Excused days are not counted against them.',
-          trailing: TextButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(builder: (_) => const AttendanceScreen()),
-            ),
-            child: const Text('Take attendance'),
-          ),
-          child: records.isEmpty
-              ? null
-              : Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: StatTile(
-                            value: pct(month),
-                            label:
-                                'Last 30 days (${month.attended} of '
-                                '${month.sessions - month.excused})',
-                          ),
-                        ),
-                        const SizedBox(width: Space.sm),
-                        Expanded(
-                          child: StatTile(
-                            value: pct(all),
-                            label: 'All time (${all.sessions} sessions)',
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: Space.md),
-                    Wrap(
-                      spacing: Space.xs + 2,
-                      runSpacing: Space.xs + 2,
-                      children: [
-                        for (final r in recent)
-                          Tooltip(
-                            message:
-                                '${formatDate(r.sessionOn)}: '
-                                '${attendanceOption(r.status).label}',
-                            child: Pill(
-                              text:
-                                  '${r.sessionOn.month}/${r.sessionOn.day} '
-                                  '${attendanceOption(r.status).label}',
-                              color: attendanceOption(r.status).color,
-                            ),
-                          ),
-                      ],
-                    ),
-                  ],
-                ),
-        );
-      },
     );
   }
 }
