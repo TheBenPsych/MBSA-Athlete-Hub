@@ -43,10 +43,11 @@ Checked boxes are done. Updated at the end of every session.
 - [ ] Save, edit and print programs; let the coach edit the corrective drill list
 
 ## Phase 6: Export, backup, PIN lock
-- [ ] PDF reports and programs (print-friendly light version)
-- [ ] CSV/Excel import/export
+- [x] PDF reports: athlete report and FMS program (print-friendly light version) (v0.6.0)
+- [x] CSV export: athletes, test results, FMS screens (v0.6.0)
+- [ ] CSV import
 - [ ] Backup/restore to a file
-- [ ] PIN/password lock
+- [x] PIN lock with recovery code (v0.6.0)
 
 ## Phase 6.5: Client Manager
 For the owner to run the business side, built on the existing athlete records.
@@ -64,6 +65,7 @@ For the owner to run the business side, built on the existing athlete records.
 - [x] Built-in updater: asks once, checks GitHub Releases at start-up, "Check for updates now" in Settings, download and install (v0.3.0)
 
 ## Phase 8: Polish
-- [ ] App icon and MBSA branding colors
+- [x] App icon (v0.6.0)
+- [x] Android tablet layout: list and profile side by side in landscape (v0.6.0)
 - [ ] Optional AI program suggestions
 - [ ] Play Store (optional)

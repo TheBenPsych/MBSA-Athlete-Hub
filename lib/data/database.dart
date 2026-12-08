@@ -200,6 +200,36 @@ class AppDatabase extends _$AppDatabase {
           ]))
           .watch();
 
+  // ---------------- Exports ----------------
+
+  Future<List<Athlete>> allAthletes() =>
+      (select(athletes)..orderBy([
+            (a) => OrderingTerm.asc(a.lastName.lower()),
+            (a) => OrderingTerm.asc(a.firstName.lower()),
+          ]))
+          .get();
+
+  Future<List<TestResult>> allResults() => select(testResults).get();
+
+  Future<List<TestResult>> resultsForAthlete(int athleteId) =>
+      (select(testResults)
+            ..where((r) => r.athleteId.equals(athleteId))
+            ..orderBy([(r) => OrderingTerm.desc(r.testedOn)]))
+          .get();
+
+  Future<List<FmsScreen>> allFmsScreens() => (select(
+    fmsScreens,
+  )..orderBy([(s) => OrderingTerm.asc(s.screenedOn)])).get();
+
+  Future<List<FmsScreen>> fmsForAthlete(int athleteId) =>
+      (select(fmsScreens)
+            ..where((s) => s.athleteId.equals(athleteId))
+            ..orderBy([
+              (s) => OrderingTerm.desc(s.screenedOn),
+              (s) => OrderingTerm.desc(s.id),
+            ]))
+          .get();
+
   Future<void> deleteTestResult(int id) =>
       (delete(testResults)..where((r) => r.id.equals(id))).go();
 

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MBSA PIN, export, tablet</title>
+<meta name="claude:search" content="Design Sheet 06 for MBSA Athlete Hub in black, gold and teal: an Android tablet in landscape with the athletes list beside a profile, a phone PIN lock screen with a round keypad, and a printable white PDF athlete report. Sample names and numbers are made up.">
+<style>
+/* VOICE: shipped product screens, calm and exact.
+   IDEA: a tablet, a phone and a sheet of paper on one desk.
+   PICTURE: the three devices/pages side by side.
+   COLOUR and TYPE: MBSA black, gold #F5B700, teal #2DD4BF; paper white for the PDF; system UI font.
+   LAYOUT: title, a wrapping row of the three, captions. */
+:root{color-scheme:dark;--bg:#0B0B0C;--sf:#141416;--sr:#1C1C1F;--bd:#26262B;--ink:#F5F5F4;--mut:#A1A1AA;--acc:#F5B700;--acc2:#2DD4BF;--soft:rgba(45,212,191,.15);--on:#0B0B0C;--ok:#4ADE80;--page:#050506}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 "Segoe UI",Roboto,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1400px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0 0 8px;text-wrap:balance}
+.lead{color:var(--mut);margin:0 0 6px;max-width:66ch}.sample{color:var(--mut);font-size:13px;margin:0 0 22px}
+.row{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+figure{margin:0}figcaption{color:var(--mut);font-size:14px;margin-top:10px;max-width:640px}figcaption b{color:var(--ink);display:block}
+.scroll{overflow-x:auto;max-width:100%}
+.tab{width:760px;height:470px;border-radius:26px;border:12px solid #000;background:var(--bg);display:grid;grid-template-columns:150px 260px 1fr;overflow:hidden;box-shadow:0 30px 60px -30px #000,0 0 0 1px var(--bd);font-size:13px}
+.rail{background:var(--sf);border-right:1px solid var(--bd);padding:14px 8px}
+.brand{display:flex;gap:8px;align-items:center;margin:0 4px 16px}.mb{width:30px;height:30px;border-radius:8px;background:var(--acc);color:var(--on);font-weight:900;font-size:12px;display:grid;place-items:center;flex:none}
+.brand b{display:block;font-size:13px;line-height:1.1}.brand em{font-style:normal;color:var(--acc2);font-size:11px}
+.nv{display:flex;gap:8px;align-items:center;padding:7px 8px;border-radius:999px;color:var(--mut);margin-bottom:2px}.nv.on{background:var(--acc);color:var(--on);font-weight:700}
+.list{border-right:1px solid var(--bd);padding:12px 10px;overflow:hidden}
+.list h3{margin:0 0 8px;font-size:17px}.search{background:var(--sr);border-radius:12px;padding:7px 10px;color:var(--mut);margin-bottom:8px;font-size:12px}
+.it{display:flex;gap:8px;align-items:center;background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:7px 9px;margin-bottom:5px}.it.on{background:var(--sr);border-color:var(--acc)}
+.av{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--acc);color:var(--acc);font-weight:800;font-size:11px;display:grid;place-items:center;flex:none;background:var(--sr)}
+.it small{display:block;color:var(--mut);font-size:11px}
+.det{padding:14px 16px;overflow:hidden}
+.det h2{margin:0;font-size:20px}.pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700;background:var(--soft);color:var(--acc2);margin:4px 4px 0 0}
+.btns{display:flex;gap:6px;margin:10px 0}.btn{background:var(--acc);color:var(--on);border-radius:999px;padding:5px 12px;font-weight:700;font-size:12px}.btn.o{background:none;border:1px solid var(--acc);color:var(--acc)}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:10px;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.st{background:var(--sr);border-radius:10px;padding:7px}.n{font-size:20px;font-weight:800;color:var(--acc);font-variant-numeric:tabular-nums;line-height:1.1}.l{color:var(--mut);font-size:10.5px}
+.pb{font-size:10px;color:var(--ok);background:rgba(74,222,128,.15);border-radius:999px;padding:0 6px;margin-left:4px;vertical-align:middle}
+.phone{width:280px;height:560px;border-radius:34px;border:10px solid #000;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 30px 60px -30px #000,0 0 0 1px var(--bd)}
+.lock{width:50px;height:50px;border-radius:14px;background:var(--acc);display:grid;place-items:center;font-size:22px;color:var(--on)}
+.dots{display:flex;gap:12px;margin:14px 0 18px}.dots i{width:13px;height:13px;border-radius:50%;border:1.5px solid var(--acc)}.dots i.f{background:var(--acc)}
+.pad{display:grid;grid-template-columns:repeat(3,62px);gap:12px}.pad span{width:62px;height:62px;border-radius:50%;background:var(--sr);display:grid;place-items:center;font-size:22px;font-weight:600}
+.forgot{color:var(--acc);font-size:13px;margin-top:14px}
+.paper{width:300px;height:390px;background:#fff;color:#111;border-radius:4px;padding:16px;box-shadow:0 30px 60px -30px #000;font-size:9.5px}
+.ph{background:#0B0B0C;border-radius:5px;padding:8px 10px;display:flex;gap:8px;align-items:center;color:#fff}.ph b{display:block;font-size:12px}.ph em{font-style:normal;color:#2DD4BF;font-size:8px}
+.paper h5{color:#0F8C7E;font-size:10.5px;margin:12px 0 4px}
+.paper table{width:100%;border-collapse:collapse}.paper td,.paper th{border-bottom:.5px solid #D9D9DE;padding:3px 2px;text-align:left}.paper th{color:#5F5F66;font-weight:700}.paper td.r,.paper th.r{text-align:right}
+.big{font-size:22px;font-weight:800;color:#C99600}
+.foot{color:#5F5F66;font-size:7.5px;margin-top:14px;display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="band">
+  <h1>Design Sheet 06: PIN lock, exports and tablets</h1>
+  <p class="lead">Keep the data private, print or share it, and use the app comfortably on an Android tablet.</p>
+  <p class="sample">Names and numbers are made-up samples.</p>
+  <div class="row">
+    <figure><div class="scroll"><div class="tab">
+      <div class="rail"><div class="brand"><span class="mb">MB</span><div><b>MBSA</b><em>Athlete Hub</em></div></div>
+        <div class="nv on">● Athletes</div><div class="nv">○ Testing</div><div class="nv">○ Programs</div><div class="nv">○ Progress</div><div class="nv">○ Settings</div></div>
+      <div class="list"><h3>Athletes</h3><div class="search">⌕ Search name, team or position</div><div id="list"></div></div>
+      <div class="det">
+        <div style="display:flex;justify-content:space-between"><h2>Ava Lopez</h2><span style="color:var(--mut)">⎙ ✎ ⋮</span></div>
+        <span class="pill">SS</span><span class="pill">P</span><span class="pill" style="background:rgba(245,183,0,.15);color:var(--acc)">Thunder 14U</span>
+        <div class="btns"><span class="btn">Record test</span><span class="btn o">New FMS screen</span></div>
+        <div class="card"><b>Test results</b><div class="grid" style="margin-top:6px" id="tiles"></div></div>
+        <div class="card"><b>Movement screen (FMS)</b><div style="display:flex;gap:10px;align-items:center;margin-top:4px"><span class="n">15</span><span class="l">Dec 7, 2026 · out of 21 · +2 since last</span></div></div>
+      </div>
+    </div></div><figcaption><b>Android tablet, landscape</b>List on the left, profile on the right. The selected athlete is outlined in gold. In portrait, pages open one at a time.</figcaption></figure>
+
+    <figure><div class="phone">
+      <div class="lock">🔒</div><div style="font-size:20px;font-weight:700;margin-top:10px">Enter PIN</div>
+      <div class="dots"><i class="f"></i><i class="f"></i><i></i><i></i></div>
+      <div class="pad" id="pad"></div>
+      <div class="forgot">Forgot PIN?</div>
+    </div><figcaption><b>PIN lock</b>On open and after 2 minutes away. A recovery code gets you back in.</figcaption></figure>
+
+    <figure><div class="paper">
+      <div class="ph"><span class="mb" style="width:22px;height:22px;font-size:9px">MB</span><div style="flex:1"><b>Ava Lopez</b><em>Athlete report | Dec 8, 2026</em></div><span style="color:#F5B700;font-size:8px">MBSA Athlete Hub</span></div>
+      <div style="color:#5F5F66;margin-top:6px">Positions: SS, P   Age 14 (14U)   Team: Thunder</div>
+      <h5>Test results</h5>
+      <table><tr><th>Test</th><th>Unit</th><th class="r">Best</th><th class="r">Latest</th><th>Latest date</th></tr>
+      <tr><td>30-yd sprint</td><td>s</td><td class="r">3.98</td><td class="r">3.98</td><td>Dec 7, 2026</td></tr>
+      <tr><td>5-10-5 pro agility</td><td>s</td><td class="r">4.52</td><td class="r">4.61</td><td>Dec 7, 2026</td></tr>
+      <tr><td>Exit velocity</td><td>mph</td><td class="r">74.6</td><td class="r">74.6</td><td>Nov 30, 2026</td></tr></table>
+      <h5>Movement screen (FMS)</h5>
+      <div><span class="big">15</span> out of 21 | Dec 7, 2026 | +2 since Oct 5, 2026</div>
+      <div style="margin-top:4px">• Active straight leg raise: left 1, right 2. Work the weaker side first.</div>
+      <div class="foot"><span>Printed Dec 8, 2026. Private: contains athlete information.</span><span>Page 1 of 1</span></div>
+    </div><figcaption><b>PDF report</b>White paper and black ink, with small gold and teal touches. Print, save or share.</figcaption></figure>
+  </div>
+</div>
+<script>
+{
+const a=[['AL','Ava Lopez','SS, P · 14U',1],['JR','Jordan Reyes','C · 14U',0],['MB','Marcus Bell','CF · 14U',0],['EC','Eli Carter','P, 1B · 14U',0],['ND','Noah Diaz','2B · 14U',0]];
+document.getElementById('list').innerHTML=a.map(x=>'<div class="it'+(x[3]?' on':'')+'"><span class="av">'+x[0]+'</span><div>'+x[1]+'<small>'+x[2]+'</small></div></div>').join('');
+const t=[['3.98','30-yd (s)',1],['4.52','5-10-5 (s)',0],['74.6','Exit velo (mph)',1]];
+document.getElementById('tiles').innerHTML=t.map(x=>'<div class="st"><div class="n">'+x[0]+(x[2]?'<span class="pb">PB</span>':'')+'</div><div class="l">'+x[1]+'</div></div>').join('');
+document.getElementById('pad').innerHTML=['1','2','3','4','5','6','7','8','9','⌫','0','✓'].map(k=>'<span'+(k==='✓'?' style="color:var(--acc)"':'')+'>'+k+'</span>').join('');
+}
+</script>
+</body>
+</html>

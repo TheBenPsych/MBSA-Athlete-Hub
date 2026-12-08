@@ -8,6 +8,8 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../update/update_dialogs.dart';
 import '../update/updater.dart';
+import '../security/pin_settings_card.dart';
+import '../export/export_actions.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key, required this.db});
@@ -197,13 +199,37 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
             ),
             const SizedBox(height: Space.md),
+            PinSettingsCard(db: widget.db),
+            const SizedBox(height: Space.md),
+            SectionCard(
+              icon: Icons.file_download_outlined,
+              title: 'Export data',
+              subtitle: 'Spreadsheet files (CSV) that open in Excel or Google Sheets.',
+              child: Wrap(
+                spacing: Space.sm,
+                runSpacing: Space.sm,
+                children: [
+                  for (final (key, label) in const [
+                    ('athletes', 'Athletes'),
+                    ('results', 'Test results'),
+                    ('fms', 'FMS screens'),
+                  ])
+                    OutlinedButton.icon(
+                      onPressed: () => exportCsv(context, widget.db, key),
+                      icon: const Icon(Icons.table_view_outlined),
+                      label: Text(label),
+                    ),
+                ],
+              ),
+            ),
+            const SizedBox(height: Space.md),
             const SectionCard(
-              icon: Icons.lock_outline,
+              icon: Icons.privacy_tip_outlined,
               title: 'Privacy',
               subtitle:
                   'All athlete data is saved only on this device and is never '
                   'sent anywhere. The only thing the app sends is the update '
-                  'check, and only if you allow it. PIN lock arrives in Phase 6.',
+                  'check, and only if you allow it.',
             ),
             const SizedBox(height: Space.md),
             SectionCard(

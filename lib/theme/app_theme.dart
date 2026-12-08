@@ -21,6 +21,10 @@ abstract final class Radii {
 /// Width at which the app switches from phone layout to desktop layout.
 const double kDesktopBreakpoint = 800;
 
+/// Content width at which lists and details sit side by side
+/// (tablets in landscape, desktop windows).
+const double kTwoPaneBreakpoint = 1000;
+
 /// Width at which the desktop side menu shows labels next to icons.
 const double kWideDesktopBreakpoint = 1200;
 
