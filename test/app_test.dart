@@ -43,7 +43,7 @@ void main() {
 
     await tester.tap(find.text('Programs'));
     await tester.pumpAndSettle();
-    expect(find.text('Coming in Phase 5'), findsOneWidget);
+    expect(find.text('No programs running'), findsOneWidget);
     await finish(tester);
   });
 

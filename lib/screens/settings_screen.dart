@@ -1,3 +1,5 @@
+import '../backup/backup_card.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
@@ -209,6 +211,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ],
             const SizedBox(height: Space.md),
             PinSettingsCard(db: widget.db),
+            const SizedBox(height: Space.md),
+            BackupCard(db: widget.db),
             const SizedBox(height: Space.md),
             SectionCard(
               icon: Icons.file_download_outlined,

@@ -44,13 +44,14 @@ Checked boxes are done. Updated at the end of every session.
 - [x] FMS entry and PDF follow the official score sheet layout (v0.8.0)
 - [x] Skill grading (hitting, throwing, fielding, pitching, catching, baserunning; softball slapping and windmill) with a 4-week player development program and before/after (v0.8.0)
 - [ ] Rule-based templates, progression, assign to athletes/groups
-- [ ] Save, edit and print programs; let the coach edit the corrective drill list
+- [x] Start, track (sessions done), print and finish programs from FMS screens and skill gradings; add the coach's own drills (v0.11.0)
+- [ ] Let the coach edit the built-in corrective drill list
 
 ## Phase 6: Export, backup, PIN lock
 - [x] PDF reports: athlete report and FMS program (print-friendly light version) (v0.6.0)
 - [x] CSV export: athletes, test results, FMS screens (v0.6.0)
 - [ ] CSV import
-- [ ] Backup/restore to a file
+- [x] Backup/restore to a password-locked file, with a 14-day reminder (v0.11.0)
 - [x] PIN lock with recovery code (v0.6.0)
 
 ## Phase 6.5: Client Manager (v0.10.0)

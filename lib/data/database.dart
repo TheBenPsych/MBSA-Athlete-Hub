@@ -253,6 +253,34 @@ class ContactLogs extends Table with SyncColumns {
   TextColumn get summary => text()();
 }
 
+/// A program the coach started for an athlete, built from an FMS screen or
+/// a skill grading. The plan itself is rebuilt from that source; this keeps
+/// the start date, sessions done, the coach's own drills and notes.
+@TableIndex(name: 'assigned_programs_sync_id', columns: {#syncId}, unique: true)
+class AssignedPrograms extends Table with SyncColumns {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get athleteId =>
+      integer().references(Athletes, #id, onDelete: KeyAction.cascade)();
+
+  /// fms or skill.
+  TextColumn get kind => text()();
+
+  /// The FMS screen's sync id, or the skill grading's session id.
+  TextColumn get sourceRef => text()();
+  TextColumn get title => text()();
+  DateTimeColumn get startedOn => dateTime()();
+  IntColumn get weeks => integer().withDefault(const Constant(4))();
+  IntColumn get sessionsPerWeek => integer().withDefault(const Constant(3))();
+  IntColumn get sessionsDone => integer().withDefault(const Constant(0))();
+
+  /// Set when the coach marks the program finished.
+  DateTimeColumn get finishedOn => dateTime().nullable()();
+
+  /// Extra drills from the coach, one per line.
+  TextColumn get coachDrills => text().withDefault(const Constant(''))();
+  TextColumn get notes => text().withDefault(const Constant(''))();
+}
+
 /// The app's local SQLite database. All data stays on this device.
 ///
 /// IMPORTANT: when tables change, bump [schemaVersion] and add a step in
@@ -269,13 +297,14 @@ class ContactLogs extends Table with SyncColumns {
     ClientContacts,
     FollowUps,
     ContactLogs,
+    AssignedPrograms,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -362,6 +391,10 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(clientContacts);
         await m.createTable(followUps);
         await m.createTable(contactLogs);
+      }
+      // Version 6 -> 7: started programs (Ben OK'd new tables 2026-12-08).
+      if (from < 7) {
+        await m.createTable(assignedPrograms);
       }
     },
     beforeOpen: (details) async {
@@ -796,6 +829,47 @@ class AppDatabase extends _$AppDatabase {
             ..where((r) => r.deleted.equals(false))
             ..orderBy([(r) => OrderingTerm.asc(r.loggedOn)]))
           .get();
+
+  // ---------------- Started programs ----------------
+
+  Future<int> addProgram(AssignedProgramsCompanion p) =>
+      into(assignedPrograms).insert(p);
+
+  Future<void> updateProgram(int id, AssignedProgramsCompanion p) =>
+      (update(assignedPrograms)..where((t) => t.id.equals(id))).write(
+        p.copyWith(changedAt: Value(nowMs())),
+      );
+
+  Future<void> deleteProgram(int id) =>
+      (update(assignedPrograms)..where((t) => t.id.equals(id))).write(
+        AssignedProgramsCompanion(
+          deleted: const Value(true),
+          changedAt: Value(nowMs()),
+        ),
+      );
+
+  Stream<List<AssignedProgram>> watchPrograms() =>
+      (select(assignedPrograms)
+            ..where((r) => r.deleted.equals(false))
+            ..orderBy([
+              (r) => OrderingTerm.desc(r.startedOn),
+              (r) => OrderingTerm.desc(r.id),
+            ]))
+          .watch();
+
+  Stream<AssignedProgram?> watchProgram(int id) =>
+      (select(assignedPrograms)
+            ..where((r) => r.id.equals(id) & r.deleted.equals(false)))
+          .watchSingleOrNull();
+
+  Future<List<AssignedProgram>> allPrograms() =>
+      (select(assignedPrograms)..where((r) => r.deleted.equals(false))).get();
+
+  /// The FMS screen with this sync id, if it still exists.
+  Future<FmsScreen?> fmsBySyncId(String syncId) =>
+      (select(fmsScreens)
+            ..where((s) => s.syncId.equals(syncId) & s.deleted.equals(false)))
+          .getSingleOrNull();
 
   Future<List<CoachNote>> allCoachNotes() =>
       (select(coachNotes)
