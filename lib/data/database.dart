@@ -113,16 +113,80 @@ class FmsScreens extends Table with SyncColumns {
   TextColumn get notes => text().withDefault(const Constant(''))();
 }
 
+/// One attendance mark: was the athlete at a session on this day.
+/// One row per athlete per day.
+@TableIndex(
+  name: 'attendance_records_sync_id',
+  columns: {#syncId},
+  unique: true,
+)
+class AttendanceRecords extends Table with SyncColumns {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get athleteId =>
+      integer().references(Athletes, #id, onDelete: KeyAction.cascade)();
+
+  /// The day of the session (time is midnight).
+  DateTimeColumn get sessionOn => dateTime()();
+
+  /// present, late, excused or absent. See lib/care/care.dart.
+  TextColumn get status => text()();
+  TextColumn get note => text().withDefault(const Constant(''))();
+}
+
+/// An injury or soreness that may limit training.
+@TableIndex(name: 'injuries_sync_id', columns: {#syncId}, unique: true)
+class Injuries extends Table with SyncColumns {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get athleteId =>
+      integer().references(Athletes, #id, onDelete: KeyAction.cascade)();
+  DateTimeColumn get startedOn => dateTime()();
+
+  /// For example "Right elbow".
+  TextColumn get bodyPart => text()();
+  TextColumn get description => text().withDefault(const Constant(''))();
+
+  /// out, limited or cleared. See lib/care/care.dart.
+  TextColumn get status => text()();
+
+  /// What the athlete should not do while limited, for example "No throwing".
+  TextColumn get restrictions => text().withDefault(const Constant(''))();
+  DateTimeColumn get expectedReturn => dateTime().nullable()();
+  DateTimeColumn get clearedOn => dateTime().nullable()();
+}
+
+/// A dated note from the coach about an athlete.
+@TableIndex(name: 'coach_notes_sync_id', columns: {#syncId}, unique: true)
+class CoachNotes extends Table with SyncColumns {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get athleteId =>
+      integer().references(Athletes, #id, onDelete: KeyAction.cascade)();
+  DateTimeColumn get notedOn => dateTime()();
+
+  /// general, training, game or parent. See lib/care/care.dart.
+  TextColumn get category => text().withDefault(const Constant('general'))();
+  TextColumn get body => text()();
+}
+
 /// The app's local SQLite database. All data stays on this device.
 ///
 /// IMPORTANT: when tables change, bump [schemaVersion] and add a step in
 /// [migration] so existing data is kept. Never delete user data in a migration.
-@DriftDatabase(tables: [AppSettings, Athletes, TestResults, FmsScreens])
+@DriftDatabase(
+  tables: [
+    AppSettings,
+    Athletes,
+    TestResults,
+    FmsScreens,
+    AttendanceRecords,
+    Injuries,
+    CoachNotes,
+  ],
+)
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -162,6 +226,13 @@ class AppDatabase extends _$AppDatabase {
         await m.createIndex(athletesSyncId);
         await m.createIndex(testResultsSyncId);
         await m.createIndex(fmsScreensSyncId);
+      }
+      // Version 3 -> 4: attendance, injuries and coach notes (Ben OK'd new
+      // tables 2026-12-08). Only adds tables; nothing existing changes.
+      if (from < 4) {
+        await m.createTable(attendanceRecords);
+        await m.createTable(injuries);
+        await m.createTable(coachNotes);
       }
     },
     beforeOpen: (details) async {
@@ -355,6 +426,143 @@ class AppDatabase extends _$AppDatabase {
           changedAt: Value(nowMs()),
         ),
       );
+
+  // ---------------- Attendance ----------------
+
+  /// Marks for one day, keyed by athlete id.
+  Stream<Map<int, AttendanceRecord>> watchAttendanceOn(DateTime day) {
+    final d = DateTime(day.year, day.month, day.day);
+    return (select(attendanceRecords)
+          ..where((r) => r.sessionOn.equals(d) & r.deleted.equals(false)))
+        .watch()
+        .map((rows) => {for (final r in rows) r.athleteId: r});
+  }
+
+  /// Sets (or clears, when [status] is null) one athlete's mark for a day.
+  Future<void> setAttendance(int athleteId, DateTime day, String? status) {
+    final d = DateTime(day.year, day.month, day.day);
+    return transaction(() async {
+      final existing =
+          await (select(attendanceRecords)..where(
+                (r) => r.athleteId.equals(athleteId) & r.sessionOn.equals(d),
+              ))
+              .get();
+      if (existing.isEmpty) {
+        if (status == null) return;
+        await into(attendanceRecords).insert(
+          AttendanceRecordsCompanion.insert(
+            athleteId: athleteId,
+            sessionOn: d,
+            status: status,
+          ),
+        );
+        return;
+      }
+      // Keep the first row for this day; hide any extra copies from sync.
+      for (var i = 0; i < existing.length; i++) {
+        final r = existing[i];
+        final keep = i == 0 && status != null;
+        await (update(
+          attendanceRecords,
+        )..where((t) => t.id.equals(r.id))).write(
+          AttendanceRecordsCompanion(
+            status: keep ? Value(status) : const Value.absent(),
+            deleted: Value(!keep),
+            changedAt: Value(nowMs()),
+          ),
+        );
+      }
+    });
+  }
+
+  Stream<List<AttendanceRecord>> watchAttendanceForAthlete(int athleteId) =>
+      (select(attendanceRecords)
+            ..where(
+              (r) => r.athleteId.equals(athleteId) & r.deleted.equals(false),
+            )
+            ..orderBy([(r) => OrderingTerm.desc(r.sessionOn)]))
+          .watch();
+
+  Future<List<AttendanceRecord>> allAttendance() =>
+      (select(attendanceRecords)
+            ..where((r) => r.deleted.equals(false))
+            ..orderBy([(r) => OrderingTerm.asc(r.sessionOn)]))
+          .get();
+
+  // ---------------- Injuries ----------------
+
+  Future<int> addInjury(InjuriesCompanion i) => into(injuries).insert(i);
+
+  Future<void> updateInjury(int id, InjuriesCompanion i) =>
+      (update(injuries)..where((t) => t.id.equals(id))).write(
+        i.copyWith(changedAt: Value(nowMs())),
+      );
+
+  Future<void> deleteInjury(int id) =>
+      (update(injuries)..where((t) => t.id.equals(id))).write(
+        InjuriesCompanion(
+          deleted: const Value(true),
+          changedAt: Value(nowMs()),
+        ),
+      );
+
+  Stream<List<Injury>> watchInjuriesForAthlete(int athleteId) =>
+      (select(injuries)
+            ..where(
+              (r) => r.athleteId.equals(athleteId) & r.deleted.equals(false),
+            )
+            ..orderBy([
+              (r) => OrderingTerm.desc(r.startedOn),
+              (r) => OrderingTerm.desc(r.id),
+            ]))
+          .watch();
+
+  /// Injuries that are not cleared yet, for every athlete.
+  Stream<List<Injury>> watchOpenInjuries() =>
+      (select(injuries)..where(
+            (r) => r.status.equals('cleared').not() & r.deleted.equals(false),
+          ))
+          .watch();
+
+  Future<List<Injury>> allInjuries() =>
+      (select(injuries)
+            ..where((r) => r.deleted.equals(false))
+            ..orderBy([(r) => OrderingTerm.asc(r.startedOn)]))
+          .get();
+
+  // ---------------- Coach notes ----------------
+
+  Future<int> addCoachNote(CoachNotesCompanion n) => into(coachNotes).insert(n);
+
+  Future<void> updateCoachNote(int id, CoachNotesCompanion n) =>
+      (update(coachNotes)..where((t) => t.id.equals(id))).write(
+        n.copyWith(changedAt: Value(nowMs())),
+      );
+
+  Future<void> deleteCoachNote(int id) =>
+      (update(coachNotes)..where((t) => t.id.equals(id))).write(
+        CoachNotesCompanion(
+          deleted: const Value(true),
+          changedAt: Value(nowMs()),
+        ),
+      );
+
+  Stream<List<CoachNote>> watchNotesForAthlete(int athleteId) =>
+      (select(coachNotes)
+            ..where(
+              (r) => r.athleteId.equals(athleteId) & r.deleted.equals(false),
+            )
+            ..orderBy([
+              (r) => OrderingTerm.desc(r.notedOn),
+              (r) => OrderingTerm.desc(r.id),
+            ]))
+          .watch();
+
+  Future<List<CoachNote>> allCoachNotes() =>
+      (select(coachNotes)
+            ..where((r) => r.deleted.equals(false))
+            ..orderBy([(r) => OrderingTerm.asc(r.notedOn)]))
+          .get();
 }
 
 /// Helpers to move between the database row and the scoring model.

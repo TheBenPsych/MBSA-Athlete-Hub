@@ -7,6 +7,9 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../../util/format.dart';
 import '../../widgets/common.dart';
+import '../../care/care.dart';
+import '../care/attendance_screen.dart';
+import '../care/care_cards.dart';
 import 'athlete_detail_screen.dart';
 import 'athlete_form_screen.dart';
 
@@ -103,179 +106,204 @@ class _AthletesScreenState extends State<AthletesScreen> {
         icon: const Icon(Icons.person_add_alt_1),
         label: const Text('Add athlete'),
       ),
-      body: StreamBuilder<List<Athlete>>(
-        stream: db.watchAthletes(includeArchived: true),
-        builder: (context, snap) {
-          if (!snap.hasData) {
-            return const Center(child: CircularProgressIndicator());
-          }
-          final all = snap.data!;
-          if (all.isEmpty) {
-            return EmptyState(
-              icon: Icons.groups_outlined,
-              title: 'No athletes yet',
-              message:
-                  'Add your first athlete to start tracking tests, '
-                  'movement screens and programs.',
-              actionLabel: 'Add athlete',
-              onAction: _openForm,
+      body: StreamBuilder<List<Injury>>(
+        stream: db.watchOpenInjuries(),
+        builder: (context, injurySnap) => StreamBuilder<List<Athlete>>(
+          stream: db.watchAthletes(includeArchived: true),
+          builder: (context, snap) {
+            final availability = availabilityByAthlete(
+              injurySnap.data ?? const [],
             );
-          }
-          final teams = {
-            for (final a in all)
-              if (a.team.isNotEmpty) a.team,
-          }.toList()..sort();
-          final shown = _filter(all);
-          final activeCount = all.where((a) => !a.archived).length;
+            if (!snap.hasData) {
+              return const Center(child: CircularProgressIndicator());
+            }
+            final all = snap.data!;
+            if (all.isEmpty) {
+              return EmptyState(
+                icon: Icons.groups_outlined,
+                title: 'No athletes yet',
+                message:
+                    'Add your first athlete to start tracking tests, '
+                    'movement screens and programs.',
+                actionLabel: 'Add athlete',
+                onAction: _openForm,
+              );
+            }
+            final teams = {
+              for (final a in all)
+                if (a.team.isNotEmpty) a.team,
+            }.toList()..sort();
+            final shown = _filter(all);
+            final activeCount = all.where((a) => !a.archived).length;
 
-          return PageBody(
-            child: CustomScrollView(
-              slivers: [
-                SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(
-                    Space.lg,
-                    Space.lg,
-                    Space.lg,
-                    Space.sm,
-                  ),
-                  sliver: SliverToBoxAdapter(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            Expanded(
-                              child: Text(
-                                'Athletes',
-                                style: text.headlineSmall,
-                              ),
-                            ),
-                            Text(
-                              '$activeCount active',
-                              style: const TextStyle(
-                                color: AppColors.textSecondary,
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: Space.md),
-                        TextField(
-                          decoration: const InputDecoration(
-                            prefixIcon: Icon(Icons.search),
-                            hintText: 'Search name, team or position',
-                            filled: true,
-                            fillColor: AppColors.surfaceRaised,
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.all(
-                                Radius.circular(Radii.md),
-                              ),
-                              borderSide: BorderSide.none,
-                            ),
-                          ),
-                          onChanged: (v) => setState(() => _query = v),
-                        ),
-                        const SizedBox(height: Space.sm),
-                        SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          child: Row(
+            return PageBody(
+              child: CustomScrollView(
+                slivers: [
+                  SliverPadding(
+                    padding: const EdgeInsets.fromLTRB(
+                      Space.lg,
+                      Space.lg,
+                      Space.lg,
+                      Space.sm,
+                    ),
+                    sliver: SliverToBoxAdapter(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.end,
                             children: [
-                              _FilterMenu(
-                                label: 'Age group',
-                                value: _ageGroup,
-                                options: kAgeGroups,
-                                onChanged: (v) => setState(() => _ageGroup = v),
+                              Expanded(
+                                child: Text(
+                                  'Athletes',
+                                  style: text.headlineSmall,
+                                ),
+                              ),
+                              Text(
+                                '$activeCount active',
+                                style: const TextStyle(
+                                  color: AppColors.textSecondary,
+                                ),
                               ),
                               const SizedBox(width: Space.sm),
-                              if (teams.isNotEmpty) ...[
-                                _FilterMenu(
-                                  label: 'Team',
-                                  value: _team,
-                                  options: teams,
-                                  onChanged: (v) => setState(() => _team = v),
+                              IconButton.filledTonal(
+                                key: const Key('take-attendance'),
+                                tooltip: 'Take attendance',
+                                onPressed: () => Navigator.of(context).push(
+                                  MaterialPageRoute<void>(
+                                    builder: (_) => const AttendanceScreen(),
+                                  ),
                                 ),
-                                const SizedBox(width: Space.sm),
-                              ],
-                              FilterChip(
-                                label: const Text('Archived'),
-                                selected: _showArchived,
-                                onSelected: (v) =>
-                                    setState(() => _showArchived = v),
+                                icon: const Icon(Icons.fact_check_outlined),
                               ),
                             ],
                           ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                if (shown.isEmpty)
-                  const SliverFillRemaining(
-                    hasScrollBody: false,
-                    child: Center(
-                      child: Padding(
-                        padding: EdgeInsets.all(Space.lg),
-                        child: Text(
-                          'No athletes match.',
-                          style: TextStyle(color: AppColors.textSecondary),
-                        ),
-                      ),
-                    ),
-                  )
-                else
-                  SliverPadding(
-                    padding: const EdgeInsets.fromLTRB(
-                      Space.md,
-                      0,
-                      Space.md,
-                      96,
-                    ),
-                    sliver: SliverList.separated(
-                      itemCount: shown.length,
-                      separatorBuilder: (_, _) => const SizedBox(height: 6),
-                      itemBuilder: (context, i) {
-                        final a = shown[i];
-                        return Card(
-                          color: _twoPane && a.id == _selectedId
-                              ? AppColors.surfaceRaised
-                              : null,
-                          child: ListTile(
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(Radii.md),
-                            ),
-                            contentPadding: const EdgeInsets.symmetric(
-                              horizontal: Space.md,
-                              vertical: Space.xs,
-                            ),
-                            leading: AthleteAvatar(initials: a.initials),
-                            title: Text(
-                              a.fullName,
-                              style: const TextStyle(
-                                fontWeight: FontWeight.w600,
+                          const SizedBox(height: Space.md),
+                          TextField(
+                            decoration: const InputDecoration(
+                              prefixIcon: Icon(Icons.search),
+                              hintText: 'Search name, team or position',
+                              filled: true,
+                              fillColor: AppColors.surfaceRaised,
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.all(
+                                  Radius.circular(Radii.md),
+                                ),
+                                borderSide: BorderSide.none,
                               ),
                             ),
-                            subtitle: a.summary.isEmpty
-                                ? null
-                                : Text(
-                                    a.summary,
-                                    style: const TextStyle(
-                                      color: AppColors.textSecondary,
-                                    ),
-                                  ),
-                            trailing: const Icon(
-                              Icons.chevron_right,
-                              color: AppColors.textSecondary,
-                            ),
-                            onTap: () => _openDetail(a),
+                            onChanged: (v) => setState(() => _query = v),
                           ),
-                        );
-                      },
+                          const SizedBox(height: Space.sm),
+                          SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: Row(
+                              children: [
+                                _FilterMenu(
+                                  label: 'Age group',
+                                  value: _ageGroup,
+                                  options: kAgeGroups,
+                                  onChanged: (v) =>
+                                      setState(() => _ageGroup = v),
+                                ),
+                                const SizedBox(width: Space.sm),
+                                if (teams.isNotEmpty) ...[
+                                  _FilterMenu(
+                                    label: 'Team',
+                                    value: _team,
+                                    options: teams,
+                                    onChanged: (v) => setState(() => _team = v),
+                                  ),
+                                  const SizedBox(width: Space.sm),
+                                ],
+                                FilterChip(
+                                  label: const Text('Archived'),
+                                  selected: _showArchived,
+                                  onSelected: (v) =>
+                                      setState(() => _showArchived = v),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-              ],
-            ),
-          );
-        },
+                  if (shown.isEmpty)
+                    const SliverFillRemaining(
+                      hasScrollBody: false,
+                      child: Center(
+                        child: Padding(
+                          padding: EdgeInsets.all(Space.lg),
+                          child: Text(
+                            'No athletes match.',
+                            style: TextStyle(color: AppColors.textSecondary),
+                          ),
+                        ),
+                      ),
+                    )
+                  else
+                    SliverPadding(
+                      padding: const EdgeInsets.fromLTRB(
+                        Space.md,
+                        0,
+                        Space.md,
+                        96,
+                      ),
+                      sliver: SliverList.separated(
+                        itemCount: shown.length,
+                        separatorBuilder: (_, _) => const SizedBox(height: 6),
+                        itemBuilder: (context, i) {
+                          final a = shown[i];
+                          return Card(
+                            color: _twoPane && a.id == _selectedId
+                                ? AppColors.surfaceRaised
+                                : null,
+                            child: ListTile(
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(Radii.md),
+                              ),
+                              contentPadding: const EdgeInsets.symmetric(
+                                horizontal: Space.md,
+                                vertical: Space.xs,
+                              ),
+                              leading: AthleteAvatar(initials: a.initials),
+                              title: Text(
+                                a.fullName,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              subtitle: a.summary.isEmpty
+                                  ? null
+                                  : Text(
+                                      a.summary,
+                                      style: const TextStyle(
+                                        color: AppColors.textSecondary,
+                                      ),
+                                    ),
+                              trailing: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  if (availability[a.id] != null)
+                                    AvailabilityPill(availability[a.id]!),
+                                  const Icon(
+                                    Icons.chevron_right,
+                                    color: AppColors.textSecondary,
+                                  ),
+                                ],
+                              ),
+                              onTap: () => _openDetail(a),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                ],
+              ),
+            );
+          },
+        ),
       ),
     );
   }

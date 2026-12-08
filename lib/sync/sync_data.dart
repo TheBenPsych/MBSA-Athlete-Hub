@@ -30,6 +30,9 @@ Future<Map<String, Object?>> exportSnapshot(AppDatabase db) async {
   final idToSync = {for (final a in athletes) a.id: a.syncId};
   final results = await db.select(db.testResults).get();
   final screens = await db.select(db.fmsScreens).get();
+  final attendance = await db.select(db.attendanceRecords).get();
+  final injuries = await db.select(db.injuries).get();
+  final notes = await db.select(db.coachNotes).get();
 
   Map<String, Object?> child(Map<String, dynamic> json, int athleteId) {
     json.remove('id');
@@ -45,6 +48,9 @@ Future<Map<String, Object?>> exportSnapshot(AppDatabase db) async {
     'athletes': [for (final a in athletes) a.toJson()..remove('id')],
     'testResults': [for (final r in results) child(r.toJson(), r.athleteId)],
     'fmsScreens': [for (final s in screens) child(s.toJson(), s.athleteId)],
+    'attendance': [for (final r in attendance) child(r.toJson(), r.athleteId)],
+    'injuries': [for (final i in injuries) child(i.toJson(), i.athleteId)],
+    'coachNotes': [for (final n in notes) child(n.toJson(), n.athleteId)],
   };
 }
 
@@ -138,6 +144,87 @@ Future<MergeResult> mergeSnapshot(
         updated++;
       }
     }
+
+    // Added in app version 0.7 (database version 4). Older snapshots simply
+    // have no entries here.
+    Future<void> mergeChildren<T>(
+      String key,
+      T Function(Map<String, dynamic>) fromJson,
+      Future<({int id, int changedAt})?> Function(T remote) findLocal,
+      Future<void> Function(T remote) insert,
+      Future<void> Function(int localId, T remote) replace,
+      int Function(T) changedAt,
+    ) async {
+      for (final raw in _list(snapshot[key])) {
+        final athleteId = syncToId[raw['athleteSyncId']];
+        if (athleteId == null) {
+          skipped++;
+          continue;
+        }
+        final remote = fromJson({...raw, 'id': 0, 'athleteId': athleteId});
+        final local = await findLocal(remote);
+        if (local == null) {
+          await insert(remote);
+          added++;
+        } else if (changedAt(remote) > local.changedAt) {
+          await replace(local.id, remote);
+          updated++;
+        }
+      }
+    }
+
+    await mergeChildren<AttendanceRecord>(
+      'attendance',
+      AttendanceRecord.fromJson,
+      (r) async {
+        final l = await (db.select(
+          db.attendanceRecords,
+        )..where((t) => t.syncId.equals(r.syncId))).getSingleOrNull();
+        return l == null ? null : (id: l.id, changedAt: l.changedAt);
+      },
+      (r) => db
+          .into(db.attendanceRecords)
+          .insert(r.toCompanion(true).copyWith(id: const Value.absent())),
+      (id, r) =>
+          (db.update(db.attendanceRecords)..where((t) => t.id.equals(id)))
+              .write(r.toCompanion(true).copyWith(id: const Value.absent())),
+      (r) => r.changedAt,
+    );
+
+    await mergeChildren<Injury>(
+      'injuries',
+      Injury.fromJson,
+      (r) async {
+        final l = await (db.select(
+          db.injuries,
+        )..where((t) => t.syncId.equals(r.syncId))).getSingleOrNull();
+        return l == null ? null : (id: l.id, changedAt: l.changedAt);
+      },
+      (r) => db
+          .into(db.injuries)
+          .insert(r.toCompanion(true).copyWith(id: const Value.absent())),
+      (id, r) => (db.update(db.injuries)..where((t) => t.id.equals(id))).write(
+        r.toCompanion(true).copyWith(id: const Value.absent()),
+      ),
+      (r) => r.changedAt,
+    );
+
+    await mergeChildren<CoachNote>(
+      'coachNotes',
+      CoachNote.fromJson,
+      (r) async {
+        final l = await (db.select(
+          db.coachNotes,
+        )..where((t) => t.syncId.equals(r.syncId))).getSingleOrNull();
+        return l == null ? null : (id: l.id, changedAt: l.changedAt);
+      },
+      (r) => db
+          .into(db.coachNotes)
+          .insert(r.toCompanion(true).copyWith(id: const Value.absent())),
+      (id, r) => (db.update(db.coachNotes)..where((t) => t.id.equals(id)))
+          .write(r.toCompanion(true).copyWith(id: const Value.absent())),
+      (r) => r.changedAt,
+    );
   });
 
   return MergeResult(added: added, updated: updated, skipped: skipped);
