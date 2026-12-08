@@ -1,3 +1,4 @@
+import '../care/care.dart';
 import '../config/test_library.dart';
 import '../data/athlete_ext.dart';
 import '../data/database.dart';
@@ -157,6 +158,68 @@ String fmsCsv(List<Athlete> athletes, List<FmsScreen> screens) {
 }
 
 /// File name like "MBSA-test-results-2026-12-08.csv".
+String attendanceCsv(List<Athlete> athletes, List<AttendanceRecord> rows) {
+  final byId = {for (final a in athletes) a.id: a};
+  return toCsv([
+    ['Date', 'First name', 'Last name', 'Status', 'Note'],
+    for (final r in rows)
+      if (byId[r.athleteId] != null)
+        [
+          _isoDay(r.sessionOn),
+          byId[r.athleteId]!.firstName,
+          byId[r.athleteId]!.lastName,
+          attendanceOption(r.status).label,
+          r.note,
+        ],
+  ]);
+}
+
+String injuriesCsv(List<Athlete> athletes, List<Injury> rows) {
+  final byId = {for (final a in athletes) a.id: a};
+  return toCsv([
+    [
+      'Started',
+      'First name',
+      'Last name',
+      'Where',
+      'Status',
+      'Restrictions',
+      'Expected back',
+      'Cleared',
+      'What happened',
+    ],
+    for (final r in rows)
+      if (byId[r.athleteId] != null)
+        [
+          _isoDay(r.startedOn),
+          byId[r.athleteId]!.firstName,
+          byId[r.athleteId]!.lastName,
+          r.bodyPart,
+          injuryStatus(r.status).label,
+          r.restrictions,
+          _isoDay(r.expectedReturn),
+          _isoDay(r.clearedOn),
+          r.description,
+        ],
+  ]);
+}
+
+String notesCsv(List<Athlete> athletes, List<CoachNote> rows) {
+  final byId = {for (final a in athletes) a.id: a};
+  return toCsv([
+    ['Date', 'First name', 'Last name', 'Type', 'Note'],
+    for (final r in rows)
+      if (byId[r.athleteId] != null)
+        [
+          _isoDay(r.notedOn),
+          byId[r.athleteId]!.firstName,
+          byId[r.athleteId]!.lastName,
+          noteCategory(r.category).label,
+          r.body,
+        ],
+  ]);
+}
+
 String exportFileName(String what, String ext) =>
     'MBSA-$what-${_isoDay(DateTime.now())}.$ext';
 

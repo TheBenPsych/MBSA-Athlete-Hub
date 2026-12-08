@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MBSA attendance, injuries, notes</title>
+<meta name="claude:search" content="Design Sheet 08 for MBSA Athlete Hub in black, gold and teal: a phone attendance roll call with Here/Late/Excused/Absent buttons, and an Android tablet athlete profile with an availability card, coach notes and attendance rate. Sample names are made up.">
+<style>
+/* VOICE: shipped product screens, calm and exact.
+   IDEA: roll call on the phone, the full picture on the tablet.
+   PICTURE: phone and landscape tablet side by side.
+   COLOUR and TYPE: MBSA black, gold, teal plus status green/orange/red, each always with a word; system UI font.
+   LAYOUT: title, a wrapping row of two devices, captions. */
+:root{color-scheme:dark;--bg:#0B0B0C;--sf:#141416;--sr:#1C1C1F;--bd:#26262B;--ink:#F5F5F4;--mut:#A1A1AA;--acc:#F5B700;--acc2:#2DD4BF;--ok:#4ADE80;--warn:#FB923C;--bad:#F87171;--on:#0B0B0C;--page:#050506}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 "Segoe UI",Roboto,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1400px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0 0 8px;text-wrap:balance}
+.lead{color:var(--mut);margin:0 0 6px;max-width:66ch}.sample{color:var(--mut);font-size:13px;margin:0 0 22px}
+.row{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+figure{margin:0}figcaption{color:var(--mut);font-size:14px;margin-top:10px;max-width:620px}figcaption b{color:var(--ink);display:block}
+.scroll{overflow-x:auto;max-width:100%}
+.phone{width:300px;height:600px;border-radius:34px;border:10px solid #000;background:var(--bg);overflow:hidden;box-shadow:0 30px 60px -30px #000,0 0 0 1px var(--bd);font-size:13px;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:10px;padding:12px 14px;font-weight:700;font-size:16px}
+.day{display:flex;justify-content:space-between;align-items:center;padding:0 12px;color:var(--mut)}.day b{color:var(--ink);font-size:15px}
+.counts{display:flex;flex-wrap:wrap;gap:5px;padding:8px 12px}
+.pill{display:inline-flex;gap:4px;align-items:center;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700}
+.g{background:rgba(74,222,128,.15);color:var(--ok)}.y{background:rgba(245,183,0,.15);color:var(--acc)}.t{background:rgba(45,212,191,.15);color:var(--acc2)}.r{background:rgba(248,113,113,.15);color:var(--bad)}.o{background:rgba(251,146,60,.15);color:var(--warn)}.m{background:rgba(161,161,170,.15);color:var(--mut)}
+.list{padding:0 10px;overflow:hidden;flex:1}
+.ath{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:9px;margin-bottom:6px}
+.nm{display:flex;align-items:center;gap:8px;font-weight:600;margin-bottom:7px}
+.av{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--acc);color:var(--acc);font-weight:800;font-size:10px;display:grid;place-items:center;flex:none;background:var(--sr)}
+.btns{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.b{border:1px solid var(--bd);background:var(--sr);border-radius:999px;height:32px;display:grid;place-items:center;font-size:11px;font-weight:600}
+.b.sg{border-color:var(--ok);color:var(--ok);background:rgba(74,222,128,.18)}.b.sy{border-color:var(--acc);color:var(--acc);background:rgba(245,183,0,.18)}.b.sr{border-color:var(--bad);color:var(--bad);background:rgba(248,113,113,.18)}.b.st{border-color:var(--acc2);color:var(--acc2);background:rgba(45,212,191,.18)}
+.tab{width:780px;height:480px;border-radius:26px;border:12px solid #000;background:var(--bg);display:grid;grid-template-columns:240px 1fr;overflow:hidden;box-shadow:0 30px 60px -30px #000,0 0 0 1px var(--bd);font-size:12.5px}
+.side{border-right:1px solid var(--bd);padding:12px 10px}
+.side h3{margin:0 0 8px;font-size:16px;display:flex;justify-content:space-between;align-items:center}
+.ck{width:28px;height:28px;border-radius:50%;background:rgba(45,212,191,.15);color:var(--acc2);display:grid;place-items:center;font-size:14px}
+.it{display:flex;gap:8px;align-items:center;background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:6px 8px;margin-bottom:5px}.it.on{background:var(--sr);border-color:var(--acc)}.it span.x{margin-left:auto}
+.det{padding:12px 14px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
+.det h2{grid-column:1/-1;margin:0;font-size:19px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:10px}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-weight:700}
+.inj{border-top:1px solid var(--bd);padding:6px 0;color:var(--mut)}.inj b{color:var(--ink);display:block}
+.btn{display:inline-block;border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:3px 10px;font-weight:700;font-size:11px;margin-top:4px}
+.note{display:flex;gap:8px;padding:5px 0}.note i{width:3px;border-radius:2px;flex:none}.note small{color:var(--mut);display:block;font-size:10.5px}
+.n{font-size:22px;font-weight:800;color:var(--acc);font-variant-numeric:tabular-nums;line-height:1.1}.l{color:var(--mut);font-size:10.5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}.st{background:var(--sr);border-radius:10px;padding:7px}
+</style>
+</head>
+<body>
+<div class="band">
+  <h1>Design Sheet 08: Attendance, injuries and coach notes</h1>
+  <p class="lead">Know who showed up, who can train today, and keep a dated record of what you saw.</p>
+  <p class="sample">Names and numbers are made-up samples.</p>
+  <div class="row">
+    <figure><div class="phone">
+      <div class="bar">← Attendance</div>
+      <div class="day"><span>‹</span><b>📅 Dec 8, 2026</b><span>›</span></div>
+      <div class="counts"><span class="pill g">Here 3</span><span class="pill y">Late 1</span><span class="pill t">Excused 1</span><span class="pill r">Absent 0</span><span class="pill m">Not marked 1</span></div>
+      <div class="list" id="roll"></div>
+    </div><figcaption><b>Roll call (phone)</b>One tap per athlete. Tap the same mark again to clear it. On a tablet the buttons sit beside the name.</figcaption></figure>
+
+    <figure><div class="scroll"><div class="tab">
+      <div class="side"><h3>Athletes <span class="ck">☑</span></h3><div id="side"></div></div>
+      <div class="det">
+        <h2>Jordan Reyes</h2>
+        <div class="card" style="grid-column:1/-1"><div class="ch">✚ Availability <span class="pill o">⚠ Limited</span></div>
+          <div class="inj"><b>Right elbow <span class="pill o" style="float:right">Limited</span></b>Since Dec 2, 2026, back Dec 16, 2026<br>No throwing, hitting OK</div>
+          <span class="btn">+ Log injury</span></div>
+        <div class="card"><div class="ch">✎ Coach notes <span class="pill t">+ Add</span></div>
+          <div class="note"><i style="background:var(--acc)"></i><div><small>Dec 7, 2026 · Game</small>2 for 3, good approach with 2 strikes.</div></div>
+          <div class="note"><i style="background:var(--acc2)"></i><div><small>Dec 5, 2026 · Training</small>Front side flying open. Separation drill.</div></div>
+          <div class="note"><i style="background:var(--ok)"></i><div><small>Dec 2, 2026 · Parent talk</small>Mom says elbow sore after Saturday.</div></div></div>
+        <div class="card"><div class="ch">☑ Attendance</div>
+          <div class="two"><div class="st"><div class="n">92%</div><div class="l">Last 30 days (11 of 12)</div></div><div class="st"><div class="n">88%</div><div class="l">All time (34 sessions)</div></div></div>
+          <div style="display:flex;flex-wrap:wrap;gap:4px"><span class="pill g">12/8 Here</span><span class="pill y">12/6 Late</span><span class="pill g">12/4 Here</span><span class="pill t">12/2 Excused</span><span class="pill g">11/30 Here</span></div></div>
+      </div>
+    </div></div><figcaption><b>Athlete profile (Android tablet, landscape)</b>Availability comes first. The list shows a Limited or Out badge next to the name. Injuries are coaching notes, not medical advice.</figcaption></figure>
+  </div>
+</div>
+<script>
+{
+const roll=[['AL','Ava Lopez','sg',0],['JR','Jordan Reyes','sy',1],['MB','Marcus Bell','sg',0],['EC','Eli Carter','st',2],['ND','Noah Diaz','sg',0],['SR','Sam Rivera','',-1]];
+const labels=['Here','Late','Excused','Absent'],cls=['sg','sy','st','sr'];
+document.getElementById('roll').innerHTML=roll.map(r=>{const pick=r[3]===1?1:r[3]===2?2:r[2]==='sg'?0:-1;return '<div class="ath"><div class="nm"><span class="av">'+r[0]+'</span>'+r[1]+'</div><div class="btns">'+labels.map((l,i)=>'<span class="b'+(i===pick?' '+cls[i]:'')+'">'+l+'</span>').join('')+'</div></div>'}).join('');
+const side=[['AL','Ava Lopez',''],['JR','Jordan Reyes','<span class="pill o x">Limited</span>',1],['MB','Marcus Bell',''],['EC','Eli Carter','<span class="pill r x">Out</span>'],['ND','Noah Diaz','']];
+document.getElementById('side').innerHTML=side.map(s=>'<div class="it'+(s[3]?' on':'')+'"><span class="av">'+s[0]+'</span>'+s[1]+s[2]+'</div>').join('');
+}
+</script>
+</body>
+</html>

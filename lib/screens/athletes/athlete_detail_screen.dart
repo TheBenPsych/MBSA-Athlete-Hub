@@ -267,9 +267,25 @@ class _Detail extends StatelessWidget {
               },
             ),
             const SizedBox(height: Space.md),
-            CoachNotesCard(athlete: a),
-            const SizedBox(height: Space.md),
-            AttendanceCard(athlete: a),
+            // Tablets and desktops: notes and attendance side by side.
+            LayoutBuilder(
+              builder: (context, c) => c.maxWidth >= 720
+                  ? Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(child: CoachNotesCard(athlete: a)),
+                        const SizedBox(width: Space.md),
+                        Expanded(child: AttendanceCard(athlete: a)),
+                      ],
+                    )
+                  : Column(
+                      children: [
+                        CoachNotesCard(athlete: a),
+                        const SizedBox(height: Space.md),
+                        AttendanceCard(athlete: a),
+                      ],
+                    ),
+            ),
             const SizedBox(height: Space.md),
             SectionCard(
               icon: Icons.contact_phone_outlined,

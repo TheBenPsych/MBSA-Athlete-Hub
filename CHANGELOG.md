@@ -3,6 +3,18 @@
 All notable changes to MBSA Athlete Hub. The newest version is at the top.
 The release workflow copies the section for each version into the GitHub Release "What's new".
 
+## [0.7.0] - 2026-12-08
+
+### Added
+- **Attendance:** tap the check-list button on the Athletes page to take roll for any day: Here, Late, Excused or Absent, one tap each. Each athlete's profile shows their attendance for the last 30 days and all time (excused days don't count against them).
+- **Injuries and availability:** log an injury on an athlete's profile with where it hurts, restrictions (for example "No throwing") and when they should be back. The athlete shows as Available, Limited or Out, and the Athletes list shows a badge for anyone Limited or Out. Set an injury to Cleared when healed; it stays in their history.
+- **Coach notes:** dated notes on each athlete (General, Training, Game or Parent talk) with a filter.
+- **More spreadsheets:** Settings > Export data can now save attendance, injuries and coach notes.
+- All of this syncs between your devices like the rest of your data.
+
+### Changed
+- Your database is upgraded automatically to add the new tables. Nothing you already have changes.
+
 ## [0.6.0] - 2026-12-08
 
 ### Added

@@ -103,6 +103,12 @@ Future<void> exportCsv(
       csv = athletesCsv(athletes);
     case 'results':
       csv = resultsCsv(athletes, await db.allResults());
+    case 'attendance':
+      csv = attendanceCsv(athletes, await db.allAttendance());
+    case 'injuries':
+      csv = injuriesCsv(athletes, await db.allInjuries());
+    case 'notes':
+      csv = notesCsv(athletes, await db.allCoachNotes());
     default:
       csv = fmsCsv(athletes, await db.allFmsScreens());
   }

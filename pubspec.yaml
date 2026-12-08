@@ -4,7 +4,7 @@ publish_to: 'none'
 
 # App version. Bump this for every release: MAJOR.MINOR.PATCH+BUILD
 # The release workflow publishes a new GitHub Release whenever this changes.
-version: 0.6.0+6
+version: 0.7.0+8
 
 environment:
   sdk: ^3.14.2

@@ -222,6 +222,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ('athletes', 'Athletes'),
                     ('results', 'Test results'),
                     ('fms', 'FMS screens'),
+                    ('attendance', 'Attendance'),
+                    ('injuries', 'Injuries'),
+                    ('notes', 'Coach notes'),
                   ])
                     OutlinedButton.icon(
                       onPressed: () => exportCsv(context, widget.db, key),
