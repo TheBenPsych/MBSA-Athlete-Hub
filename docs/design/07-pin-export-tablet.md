@@ -1,8 +1,8 @@
-# Design Sheet 06: PIN lock, exports, app icon and tablet layout
+# Design Sheet 07: PIN lock, exports, app icon and tablet layout
 
 **Purpose:** Keep athlete data private, get it out on paper or into a spreadsheet, and make the app comfortable on an Android tablet.
 
-**Mockup:** [`mockups/06-pin-export-tablet.html`](mockups/06-pin-export-tablet.html) (preview: https://claude.ai/artifact/4K2tA2kcvcwnRwRD1ZxByV)
+**Mockup:** [`mockups/07-pin-export-tablet.html`](mockups/07-pin-export-tablet.html) (preview: https://claude.ai/artifact/4K2tA2kcvcwnRwRD1ZxByV)
 
 ## PIN lock
 - Settings > **PIN lock** card: "Use a PIN" switch, **Change PIN** button.
