@@ -18,6 +18,7 @@ import '../testing/fms_entry_screen.dart';
 import '../testing/fms_result_screen.dart';
 import '../testing/test_entry_screen.dart';
 import '../testing/test_picker.dart';
+import '../reports/report_actions.dart';
 import 'athlete_form_screen.dart';
 
 /// Summary of one test for one athlete.
@@ -220,6 +221,18 @@ class _Detail extends StatelessWidget {
                   onPressed: () => _newFms(context),
                   icon: const Icon(Icons.accessibility_new),
                   label: const Text('New FMS screen'),
+                ),
+                OutlinedButton.icon(
+                  key: const Key('player-card'),
+                  onPressed: () => openPlayerCard(context, a),
+                  icon: const Icon(Icons.badge_outlined),
+                  label: const Text('Player card'),
+                ),
+                OutlinedButton.icon(
+                  key: const Key('parent-report'),
+                  onPressed: () => openParentReport(context, a),
+                  icon: const Icon(Icons.family_restroom),
+                  label: const Text('Parent report'),
                 ),
               ],
             ),

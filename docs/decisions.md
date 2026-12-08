@@ -53,3 +53,6 @@ Every decision, so we never ask twice. Newest at the bottom.
 | 47 | 2026-12-08 | **Today is the home tab**; on phones Settings moves to a gear in the top bar so 5 tabs fit | Ben's "Do A" pick. Five bottom tabs is the most that stay readable on a phone. |
 | 48 | 2026-12-08 | **Re-test due** after one coach-set time (4, 6, 8 or 12 weeks, default 6) for each test, the FMS screen and skill grading; body measurements excluded; only Current and Lead clients | One simple setting instead of per-test rules. Saved on this device. |
 | 49 | 2026-12-08 | **Personal bests on Today** are new bests from the last 7 days (needs an earlier result to beat) | Something to celebrate with athletes and parents. |
+| 50 | 2026-12-08 | **Player card and parent report** are PDFs made on the device and shared only when the coach taps Share | Ben's "Do A" pick. Nothing leaves the device by itself. |
+| 51 | 2026-12-08 | **Age-group rank** ("Top X%") only with 5 or more athletes, rounded up to 5% | Avoids showing a rank among two or three kids. Compares only within MBSA. |
+| 52 | 2026-12-08 | **Parent report leaves out** injuries, coach notes and contact details; changes are in plain words | Notes are private (decision 30); parents get clear, friendly wording. |

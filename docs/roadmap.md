@@ -72,6 +72,7 @@ For the owner to run the business side, built on the existing athlete records.
 - [ ] Android signing key (needed for sync on the phone)
 
 ## Extras
+- [x] Player card and parent progress report PDFs (v0.13.0)
 - [x] Today home screen: follow-ups, re-tests due, programs to re-check, out/limited, new personal bests; re-test time in Settings (v0.12.0)
 - [x] Built-in updater: asks once, checks GitHub Releases at start-up, "Check for updates now" in Settings, download and install (v0.3.0)
 

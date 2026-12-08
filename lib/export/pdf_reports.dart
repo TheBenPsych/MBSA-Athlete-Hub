@@ -11,6 +11,7 @@ import '../fms/fms_program.dart';
 import '../skills/grading.dart';
 import '../skills/sessions.dart';
 import '../skills/skill_library.dart';
+import '../reports/report_card.dart';
 import '../util/format.dart';
 
 // Print colors: white paper, black ink, small gold and teal accents.
@@ -587,6 +588,231 @@ Future<Uint8List> skillProgramPdf(
         if (now.note.isNotEmpty) ...[
           _section('Note'),
           pw.Text(now.note, style: _cellStyle),
+        ],
+      ],
+    ),
+  );
+  return doc.save();
+}
+
+// ---------------- Player card and parent report card ----------------
+
+pw.Widget _statTile(TestStory st) => pw.Container(
+  width: 165,
+  padding: const pw.EdgeInsets.all(10),
+  decoration: pw.BoxDecoration(
+    border: pw.Border.all(color: _line),
+    borderRadius: pw.BorderRadius.circular(6),
+  ),
+  child: pw.Column(
+    crossAxisAlignment: pw.CrossAxisAlignment.start,
+    children: [
+      pw.Text(st.test.name, style: pw.TextStyle(fontSize: 9, color: _muted)),
+      pw.SizedBox(height: 2),
+      pw.Text(
+        st.test.format(st.best),
+        style: pw.TextStyle(
+          fontSize: 20,
+          fontWeight: pw.FontWeight.bold,
+          color: _gold,
+        ),
+      ),
+      pw.Text(
+        'Best  |  latest ${st.test.format(st.latest)}',
+        style: pw.TextStyle(fontSize: 8, color: _muted),
+      ),
+      if (st.topPercent != null)
+        pw.Text(
+          'Top ${st.topPercent}% of ${st.groupSize} at MBSA in age group',
+          style: pw.TextStyle(fontSize: 8, color: _teal),
+        ),
+    ],
+  ),
+);
+
+/// A one-page player card: best numbers, FMS and skill grade.
+Future<Uint8List> playerCardPdf({
+  required Athlete athlete,
+  required List<TestStory> stories,
+  FmsScreen? latestFms,
+  String? skillSummary,
+}) async {
+  final a = athlete;
+  final doc = pw.Document(title: '${a.fullName} player card', author: 'MBSA');
+  final info = [
+    if (a.positionList.isNotEmpty) a.positionList.join(' / '),
+    if (a.age != null) 'Age ${a.age} (${a.ageGroup})',
+    if (a.team.isNotEmpty) a.team,
+    if (a.bats != null || a.throws != null)
+      'B/T ${a.bats ?? '-'}/${a.throws ?? '-'}',
+    a.sportName,
+  ].join('   |   ');
+  final performance = stories
+      .where((s) => !isBodyMeasurement(s.test))
+      .take(9)
+      .toList();
+  final body = stories.where((s) => isBodyMeasurement(s.test)).toList();
+  doc.addPage(
+    pw.Page(
+      pageFormat: PdfPageFormat.letter,
+      margin: const pw.EdgeInsets.all(36),
+      build: (ctx) => pw.Column(
+        crossAxisAlignment: pw.CrossAxisAlignment.start,
+        children: [
+          _header(a.fullName, 'Player card  |  ${formatDate(DateTime.now())}'),
+          pw.SizedBox(height: 10),
+          pw.Text(info, style: pw.TextStyle(fontSize: 11, color: _ink)),
+          if (body.isNotEmpty)
+            pw.Text(
+              body
+                  .map((b) => '${b.test.name} ${b.test.format(b.latest)}')
+                  .join('   '),
+              style: pw.TextStyle(fontSize: 9, color: _muted),
+            ),
+          _section('Best numbers'),
+          if (performance.isEmpty)
+            pw.Text('No tests recorded yet.', style: _cellStyle)
+          else
+            pw.Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [for (final st in performance) _statTile(st)],
+            ),
+          if (latestFms != null || skillSummary != null) ...[
+            _section('Movement and skills'),
+            pw.Row(
+              children: [
+                if (latestFms != null)
+                  pw.Expanded(
+                    child: pw.Text(
+                      'FMS ${latestFms.toScores().total} / 21  '
+                      '(${formatDate(latestFms.screenedOn)})',
+                      style: pw.TextStyle(fontSize: 12, color: _ink),
+                    ),
+                  ),
+                if (skillSummary != null)
+                  pw.Expanded(
+                    child: pw.Text(
+                      skillSummary,
+                      style: pw.TextStyle(fontSize: 12, color: _ink),
+                    ),
+                  ),
+              ],
+            ),
+          ],
+          pw.Spacer(),
+          pw.Text(
+            'Numbers are from MBSA testing. "Top %" compares best results with '
+            'other MBSA athletes in the same age group.',
+            style: pw.TextStyle(fontSize: 8, color: _muted),
+          ),
+          pw.SizedBox(height: 4),
+          _footer(ctx),
+        ],
+      ),
+    ),
+  );
+  return doc.save();
+}
+
+/// A friendly progress report for parents.
+Future<Uint8List> parentReportPdf({
+  required Athlete athlete,
+  required String periodLabel,
+  required List<TestStory> stories,
+  String coachMessage = '',
+  FmsScreen? fmsNow,
+  FmsScreen? fmsBefore,
+  String? skillsLine,
+  List<String> nextSteps = const [],
+  String? programLine,
+  DateTime? nextRetest,
+}) async {
+  final a = athlete;
+  final doc = pw.Document(
+    title: '${a.fullName} progress report',
+    author: 'MBSA',
+  );
+  final compared = stories.where((s) => s.baseline != null).toList();
+  final improved = compared.where((s) => s.improved).length;
+  doc.addPage(
+    pw.MultiPage(
+      pageFormat: PdfPageFormat.letter,
+      margin: const pw.EdgeInsets.all(36),
+      footer: _footer,
+      build: (ctx) => [
+        _header(
+          '${a.firstName}\'s progress report',
+          '$periodLabel  |  ${formatDate(DateTime.now())}',
+        ),
+        pw.SizedBox(height: 10),
+        if (compared.isNotEmpty)
+          pw.Text(
+            '${a.firstName} improved in $improved of ${compared.length} '
+            'tests we can compare.',
+            style: pw.TextStyle(
+              fontSize: 13,
+              fontWeight: pw.FontWeight.bold,
+              color: _ink,
+            ),
+          ),
+        if (coachMessage.trim().isNotEmpty) ...[
+          _section("Coach's message"),
+          pw.Container(
+            padding: const pw.EdgeInsets.all(10),
+            decoration: pw.BoxDecoration(
+              border: pw.Border(left: pw.BorderSide(color: _gold, width: 3)),
+            ),
+            child: pw.Text(coachMessage.trim(), style: _cellStyle),
+          ),
+        ],
+        _section('Test results'),
+        if (stories.isEmpty)
+          pw.Text('No tests recorded yet.', style: _cellStyle)
+        else
+          _table(
+            ['Test', 'Before', 'Now', 'Change', 'Best ever'],
+            [
+              for (final st in stories)
+                [
+                  st.test.name,
+                  st.baseline == null
+                      ? '-'
+                      : '${st.test.format(st.baseline!)} (${formatDate(st.baselineOn!)})',
+                  '${st.test.format(st.latest)} (${formatDate(st.latestOn)})',
+                  st.changeWords,
+                  st.test.format(st.best),
+                ],
+            ],
+            right: {4},
+          ),
+        if (fmsNow != null) ...[
+          _section('Movement screen (FMS)'),
+          pw.Text(
+            'Score ${fmsNow.toScores().total} out of 21 on ${formatDate(fmsNow.screenedOn)}'
+            '${fmsBefore == null ? '' : ' (was ${fmsBefore.toScores().total} on ${formatDate(fmsBefore.screenedOn)})'}. '
+            'Higher means the body moves more freely and with more control.',
+            style: _cellStyle,
+          ),
+        ],
+        if (skillsLine != null) ...[
+          _section('Skills'),
+          pw.Text(skillsLine, style: _cellStyle),
+        ],
+        if (programLine != null) ...[
+          _section('Training program'),
+          pw.Text(programLine, style: _cellStyle),
+        ],
+        if (nextSteps.isNotEmpty) ...[
+          _section('What we are working on next'),
+          for (final n in nextSteps) pw.Bullet(text: n, style: _cellStyle),
+        ],
+        if (nextRetest != null) ...[
+          pw.SizedBox(height: 10),
+          pw.Text(
+            'Next re-test around ${formatDate(nextRetest)}.',
+            style: pw.TextStyle(fontSize: 10, color: _teal),
+          ),
         ],
       ],
     ),

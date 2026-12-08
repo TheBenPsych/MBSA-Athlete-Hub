@@ -3,6 +3,12 @@
 All notable changes to MBSA Athlete Hub. The newest version is at the top.
 The release workflow copies the section for each version into the GitHub Release "What's new".
 
+## [0.13.0] - 2026-12-08
+
+### Added
+- **Player card:** on an athlete's page, tap **Player card** for a one-page printout of their best numbers. When at least 5 athletes in the same age group have the test, it also shows "Top X%" among MBSA athletes.
+- **Parent report:** tap **Parent report**, choose the period (30, 60 or 90 days, or since the start) and add a message for the family. The report shows before and now in plain words, the movement and skill scores, the current program, what's next, and the next re-test date. Injuries, coach notes and contact details are never included.
+
 ## [0.12.0] - 2026-12-08
 
 ### Added
