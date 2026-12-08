@@ -1,0 +1,290 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../theme/app_colors.dart';
+import '../theme/app_theme.dart';
+
+/// Round initials badge for an athlete.
+class AthleteAvatar extends StatelessWidget {
+  const AthleteAvatar({super.key, required this.initials, this.size = 44});
+
+  final String initials;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: size,
+      height: size,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: AppColors.surfaceRaised,
+        shape: BoxShape.circle,
+        border: Border.all(color: AppColors.accent, width: 1.5),
+      ),
+      child: Text(
+        initials,
+        style: TextStyle(
+          color: AppColors.accent,
+          fontWeight: FontWeight.w800,
+          fontSize: size * 0.36,
+        ),
+      ),
+    );
+  }
+}
+
+/// Card with a teal icon tile, a title and optional content below.
+class SectionCard extends StatelessWidget {
+  const SectionCard({
+    super.key,
+    required this.icon,
+    required this.title,
+    this.subtitle,
+    this.trailing,
+    this.child,
+  });
+
+  final IconData icon;
+  final String title;
+  final String? subtitle;
+  final Widget? trailing;
+  final Widget? child;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(Space.md + 4),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                IconTile(icon: icon),
+                const SizedBox(width: Space.md),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(title, style: text.titleMedium),
+                      if (subtitle != null) ...[
+                        const SizedBox(height: 2),
+                        Text(
+                          subtitle!,
+                          style: text.bodyMedium?.copyWith(
+                            color: AppColors.textSecondary,
+                            height: 1.4,
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+                ?trailing,
+              ],
+            ),
+            if (child != null) ...[
+              const SizedBox(height: Space.sm),
+              const Divider(),
+              const SizedBox(height: Space.xs),
+              child!,
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class IconTile extends StatelessWidget {
+  const IconTile({super.key, required this.icon, this.size = 40});
+
+  final IconData icon;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        color: AppColors.accentAltSoft,
+        borderRadius: BorderRadius.circular(Radii.sm),
+      ),
+      child: Icon(icon, size: size * 0.55, color: AppColors.accentAlt),
+    );
+  }
+}
+
+/// Centered message with an optional button, for empty lists.
+class EmptyState extends StatelessWidget {
+  const EmptyState({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.message,
+    this.actionLabel,
+    this.onAction,
+  });
+
+  final IconData icon;
+  final String title;
+  final String message;
+  final String? actionLabel;
+  final VoidCallback? onAction;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(Space.lg),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 420),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 88,
+                height: 88,
+                decoration: const BoxDecoration(
+                  color: AppColors.accentAltSoft,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(icon, size: 40, color: AppColors.accentAlt),
+              ),
+              const SizedBox(height: Space.lg),
+              Text(
+                title,
+                style: text.headlineSmall,
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: Space.sm),
+              Text(
+                message,
+                style: text.bodyLarge?.copyWith(
+                  color: AppColors.textSecondary,
+                  height: 1.45,
+                ),
+                textAlign: TextAlign.center,
+              ),
+              if (actionLabel != null) ...[
+                const SizedBox(height: Space.lg),
+                FilledButton.icon(
+                  onPressed: onAction,
+                  icon: const Icon(Icons.add),
+                  label: Text(actionLabel!),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Big gold number with a small label under it.
+class StatTile extends StatelessWidget {
+  const StatTile({
+    super.key,
+    required this.value,
+    required this.label,
+    this.badge,
+  });
+
+  final String value;
+  final String label;
+  final String? badge;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Flexible(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text(value, style: kStatNumberStyle),
+              ),
+            ),
+            if (badge != null) ...[
+              const SizedBox(width: Space.sm),
+              Pill(text: badge!, color: AppColors.success),
+            ],
+          ],
+        ),
+        const SizedBox(height: 2),
+        Text(
+          label,
+          style: const TextStyle(color: AppColors.textSecondary, fontSize: 13),
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+        ),
+      ],
+    );
+  }
+}
+
+/// Small rounded label.
+class Pill extends StatelessWidget {
+  const Pill({super.key, required this.text, this.color = AppColors.accentAlt});
+
+  final String text;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.15),
+        borderRadius: BorderRadius.circular(Radii.pill),
+      ),
+      child: Text(
+        text,
+        style: TextStyle(
+          color: color,
+          fontSize: 12,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+    );
+  }
+}
+
+/// Keeps page content to a comfortable width on big screens.
+class PageBody extends StatelessWidget {
+  const PageBody({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: kMaxContentWidth),
+        child: child,
+      ),
+    );
+  }
+}
+
+/// Shows a date picker and returns the picked day, or null.
+Future<DateTime?> pickDay(BuildContext context, DateTime initial) {
+  return showDatePicker(
+    context: context,
+    initialDate: initial,
+    firstDate: DateTime(1950),
+    lastDate: DateTime.now().add(const Duration(days: 365)),
+  );
+}

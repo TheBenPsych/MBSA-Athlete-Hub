@@ -13,26 +13,43 @@ Checked boxes are done. Updated at the end of every session.
 - [x] README, CHANGELOG, docs folder
 - [ ] Android signing key added to GitHub Secrets (Ben, see [android-signing.md](android-signing.md))
 
-## Phase 2: Athlete profiles + teams/groups
-- [ ] Design Sheet: Athletes list and athlete profile
-- [ ] Add/edit/archive athletes (name, birthdate/age group, positions, bats/throws, team, guardian contacts, notes, optional photo)
-- [ ] Teams/groups and filters (age group, team, sport, position)
+## Phase 2: Athlete profiles + teams/groups (v0.2.0)
+- [x] Design Sheet 02: Athletes list and athlete profile
+- [x] Add/edit/archive athletes (name, birthdate/age group, positions, bats/throws, team, guardian contacts, notes)
+- [x] Filters (age group, team, archived) and search
+- [ ] Optional photo
+- [ ] Groups beyond a single team field
 
 ## Phase 3: Data entry + history
-- [ ] Body measurements, performance tests (baseball/softball test library), attendance, injuries/availability, coach notes
-- [ ] History per athlete
+- [x] Design Sheet 03: Testing, test entry and FMS
+- [x] Performance test library (30/60-yd, 5-10-5, home to 1st, exit velo, bat speed, throwing velo, pop time, jumps, med ball, max lifts, grip) and body measurements
+- [x] Group test entry, personal best badges, history per athlete
+- [x] FMS screen entry (7 tests 0–3, left/right, clearing tests, total /21, pain/asymmetry/low-total flags)
+- [ ] Attendance, injuries/availability, dated coach notes
+- [ ] Custom tests added by the coach
 
 ## Phase 4: Progress charts + comparisons
 - [ ] Charts over time, athlete vs athlete, team vs team, before/after testing
 
 ## Phase 5: Program builder
+- [x] Program from an FMS score (4 weeks: correctives for weakest patterns, lift swaps, re-screen) (v0.2.0)
 - [ ] Rule-based templates, progression, assign to athletes/groups
+- [ ] Save, edit and print programs; let the coach edit the corrective drill list
 
 ## Phase 6: Export, backup, PIN lock
 - [ ] PDF reports and programs (print-friendly light version)
 - [ ] CSV/Excel import/export
 - [ ] Backup/restore to a file
 - [ ] PIN/password lock
+
+## Phase 6.5: Client Manager
+For the owner to run the business side, built on the existing athlete records.
+- [ ] Client status: lead, current, paused, former (replaces the simple Archive switch)
+- [ ] Contacts per client: athlete, parents/guardians, other (more than one)
+- [ ] Follow-ups: due date, reason, done/not done; "due today / overdue" list on a home screen
+- [ ] Contact log (calls, texts, sessions) and notes timeline
+- [ ] Client list filters (status, follow-up due) and a quick client summary with latest stats
+- [ ] Export client list (CSV)
 
 ## Phase 7: Sync between desktop and phone
 - [ ] Pick List of sync options

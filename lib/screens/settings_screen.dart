@@ -3,7 +3,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 import '../config/sports.dart';
 import '../data/database.dart';
-import '../theme/app_colors.dart';
+import '../widgets/common.dart';
 import '../theme/app_theme.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -67,7 +67,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           children: [
             Text('Settings', style: text.headlineSmall),
             const SizedBox(height: Space.lg),
-            _Section(
+            SectionCard(
               icon: Icons.sports_baseball_outlined,
               title: 'Sports',
               subtitle: 'Turn on the sports your academy trains.',
@@ -90,7 +90,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ),
             ),
             const SizedBox(height: Space.md),
-            const _Section(
+            const SectionCard(
               icon: Icons.lock_outline,
               title: 'Privacy',
               subtitle:
@@ -98,78 +98,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   'Nothing is sent anywhere. PIN lock arrives in Phase 6.',
             ),
             const SizedBox(height: Space.md),
-            _Section(
+            SectionCard(
               icon: Icons.info_outline,
               title: 'About',
               subtitle: _version.isEmpty
                   ? 'MBSA Athlete Hub'
                   : 'MBSA Athlete Hub, version $_version',
             ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _Section extends StatelessWidget {
-  const _Section({
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-    this.child,
-  });
-
-  final IconData icon;
-  final String title;
-  final String subtitle;
-  final Widget? child;
-
-  @override
-  Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(Space.md + 4),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  width: 40,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: AppColors.accentAltSoft,
-                    borderRadius: BorderRadius.circular(Radii.sm),
-                  ),
-                  child: Icon(icon, size: 22, color: AppColors.accentAlt),
-                ),
-                const SizedBox(width: Space.md),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(title, style: text.titleMedium),
-                      const SizedBox(height: 2),
-                      Text(
-                        subtitle,
-                        style: text.bodyMedium?.copyWith(
-                          color: AppColors.textSecondary,
-                          height: 1.4,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            if (child != null) ...[
-              const SizedBox(height: Space.sm),
-              const Divider(),
-              child!,
-            ],
           ],
         ),
       ),

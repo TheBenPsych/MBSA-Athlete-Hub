@@ -3,6 +3,18 @@
 All notable changes to MBSA Athlete Hub. The newest version is at the top.
 The release workflow copies the section for each version into the GitHub Release "What's new".
 
+## [0.2.0] - 2026-12-08
+
+### Added
+- **Athletes:** add, edit and archive athletes (name, birth date with age and age group, positions, bats/throws, team, school, contact and parent/guardian info, notes). Search and filter by age group, team or archived.
+- **Athlete profile:** best result for every test with a green **PB** badge for new personal bests, full history for each test, FMS screens with change since last time, contacts and notes.
+- **Testing:** a library of 20 tests (30-yd, 60-yd, 5-10-5, home to 1st, exit velo, bat speed, throwing velocities, pop time, vertical, broad jump, med ball, max lifts, grip, height, weight, wingspan). Pick a test and enter results for the whole group on one screen.
+- **FMS movement screen:** score the 7 tests (left and right) and 3 clearing tests. The app totals the score out of 21 and flags pain, left/right differences and low totals.
+- **Program from an FMS score:** a 4-week plan with corrective drills for the weakest patterns (mobility first, then stability), lift swaps to avoid risky patterns, and a re-screen reminder.
+
+### Changed
+- The database upgrades itself from 0.1 and keeps your settings.
+
 ## [0.1.0] - 2026-12-08
 
 ### Added

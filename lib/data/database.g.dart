@@ -211,15 +211,2510 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
   }
 }
 
+class $AthletesTable extends Athletes with TableInfo<$AthletesTable, Athlete> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AthletesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _firstNameMeta = const VerificationMeta(
+    'firstName',
+  );
+  @override
+  late final GeneratedColumn<String> firstName = GeneratedColumn<String>(
+    'first_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _lastNameMeta = const VerificationMeta(
+    'lastName',
+  );
+  @override
+  late final GeneratedColumn<String> lastName = GeneratedColumn<String>(
+    'last_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _birthDateMeta = const VerificationMeta(
+    'birthDate',
+  );
+  @override
+  late final GeneratedColumn<DateTime> birthDate = GeneratedColumn<DateTime>(
+    'birth_date',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _sportIdMeta = const VerificationMeta(
+    'sportId',
+  );
+  @override
+  late final GeneratedColumn<String> sportId = GeneratedColumn<String>(
+    'sport_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('baseball'),
+  );
+  static const VerificationMeta _positionsMeta = const VerificationMeta(
+    'positions',
+  );
+  @override
+  late final GeneratedColumn<String> positions = GeneratedColumn<String>(
+    'positions',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _batsMeta = const VerificationMeta('bats');
+  @override
+  late final GeneratedColumn<String> bats = GeneratedColumn<String>(
+    'bats',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _throwsMeta = const VerificationMeta('throws');
+  @override
+  late final GeneratedColumn<String> throws = GeneratedColumn<String>(
+    'throws',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _teamMeta = const VerificationMeta('team');
+  @override
+  late final GeneratedColumn<String> team = GeneratedColumn<String>(
+    'team',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _schoolMeta = const VerificationMeta('school');
+  @override
+  late final GeneratedColumn<String> school = GeneratedColumn<String>(
+    'school',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _phoneMeta = const VerificationMeta('phone');
+  @override
+  late final GeneratedColumn<String> phone = GeneratedColumn<String>(
+    'phone',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _emailMeta = const VerificationMeta('email');
+  @override
+  late final GeneratedColumn<String> email = GeneratedColumn<String>(
+    'email',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _guardianNameMeta = const VerificationMeta(
+    'guardianName',
+  );
+  @override
+  late final GeneratedColumn<String> guardianName = GeneratedColumn<String>(
+    'guardian_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _guardianPhoneMeta = const VerificationMeta(
+    'guardianPhone',
+  );
+  @override
+  late final GeneratedColumn<String> guardianPhone = GeneratedColumn<String>(
+    'guardian_phone',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _guardianEmailMeta = const VerificationMeta(
+    'guardianEmail',
+  );
+  @override
+  late final GeneratedColumn<String> guardianEmail = GeneratedColumn<String>(
+    'guardian_email',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _archivedMeta = const VerificationMeta(
+    'archived',
+  );
+  @override
+  late final GeneratedColumn<bool> archived = GeneratedColumn<bool>(
+    'archived',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("archived" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    firstName,
+    lastName,
+    birthDate,
+    sportId,
+    positions,
+    bats,
+    throws,
+    team,
+    school,
+    phone,
+    email,
+    guardianName,
+    guardianPhone,
+    guardianEmail,
+    notes,
+    archived,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'athletes';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<Athlete> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('first_name')) {
+      context.handle(
+        _firstNameMeta,
+        firstName.isAcceptableOrUnknown(data['first_name']!, _firstNameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_firstNameMeta);
+    }
+    if (data.containsKey('last_name')) {
+      context.handle(
+        _lastNameMeta,
+        lastName.isAcceptableOrUnknown(data['last_name']!, _lastNameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_lastNameMeta);
+    }
+    if (data.containsKey('birth_date')) {
+      context.handle(
+        _birthDateMeta,
+        birthDate.isAcceptableOrUnknown(data['birth_date']!, _birthDateMeta),
+      );
+    }
+    if (data.containsKey('sport_id')) {
+      context.handle(
+        _sportIdMeta,
+        sportId.isAcceptableOrUnknown(data['sport_id']!, _sportIdMeta),
+      );
+    }
+    if (data.containsKey('positions')) {
+      context.handle(
+        _positionsMeta,
+        positions.isAcceptableOrUnknown(data['positions']!, _positionsMeta),
+      );
+    }
+    if (data.containsKey('bats')) {
+      context.handle(
+        _batsMeta,
+        bats.isAcceptableOrUnknown(data['bats']!, _batsMeta),
+      );
+    }
+    if (data.containsKey('throws')) {
+      context.handle(
+        _throwsMeta,
+        throws.isAcceptableOrUnknown(data['throws']!, _throwsMeta),
+      );
+    }
+    if (data.containsKey('team')) {
+      context.handle(
+        _teamMeta,
+        team.isAcceptableOrUnknown(data['team']!, _teamMeta),
+      );
+    }
+    if (data.containsKey('school')) {
+      context.handle(
+        _schoolMeta,
+        school.isAcceptableOrUnknown(data['school']!, _schoolMeta),
+      );
+    }
+    if (data.containsKey('phone')) {
+      context.handle(
+        _phoneMeta,
+        phone.isAcceptableOrUnknown(data['phone']!, _phoneMeta),
+      );
+    }
+    if (data.containsKey('email')) {
+      context.handle(
+        _emailMeta,
+        email.isAcceptableOrUnknown(data['email']!, _emailMeta),
+      );
+    }
+    if (data.containsKey('guardian_name')) {
+      context.handle(
+        _guardianNameMeta,
+        guardianName.isAcceptableOrUnknown(
+          data['guardian_name']!,
+          _guardianNameMeta,
+        ),
+      );
+    }
+    if (data.containsKey('guardian_phone')) {
+      context.handle(
+        _guardianPhoneMeta,
+        guardianPhone.isAcceptableOrUnknown(
+          data['guardian_phone']!,
+          _guardianPhoneMeta,
+        ),
+      );
+    }
+    if (data.containsKey('guardian_email')) {
+      context.handle(
+        _guardianEmailMeta,
+        guardianEmail.isAcceptableOrUnknown(
+          data['guardian_email']!,
+          _guardianEmailMeta,
+        ),
+      );
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    }
+    if (data.containsKey('archived')) {
+      context.handle(
+        _archivedMeta,
+        archived.isAcceptableOrUnknown(data['archived']!, _archivedMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  Athlete map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return Athlete(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      firstName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}first_name'],
+      )!,
+      lastName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}last_name'],
+      )!,
+      birthDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}birth_date'],
+      ),
+      sportId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sport_id'],
+      )!,
+      positions: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}positions'],
+      )!,
+      bats: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}bats'],
+      ),
+      throws: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}throws'],
+      ),
+      team: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}team'],
+      )!,
+      school: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}school'],
+      )!,
+      phone: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}phone'],
+      )!,
+      email: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}email'],
+      )!,
+      guardianName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}guardian_name'],
+      )!,
+      guardianPhone: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}guardian_phone'],
+      )!,
+      guardianEmail: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}guardian_email'],
+      )!,
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      )!,
+      archived: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}archived'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $AthletesTable createAlias(String alias) {
+    return $AthletesTable(attachedDatabase, alias);
+  }
+}
+
+class Athlete extends DataClass implements Insertable<Athlete> {
+  final int id;
+  final String firstName;
+  final String lastName;
+  final DateTime? birthDate;
+  final String sportId;
+
+  /// Comma-separated position codes, for example "SS,P".
+  final String positions;
+
+  /// R, L or S (switch).
+  final String? bats;
+
+  /// R or L.
+  final String? throws;
+  final String team;
+  final String school;
+  final String phone;
+  final String email;
+  final String guardianName;
+  final String guardianPhone;
+  final String guardianEmail;
+  final String notes;
+  final bool archived;
+  final DateTime createdAt;
+  const Athlete({
+    required this.id,
+    required this.firstName,
+    required this.lastName,
+    this.birthDate,
+    required this.sportId,
+    required this.positions,
+    this.bats,
+    this.throws,
+    required this.team,
+    required this.school,
+    required this.phone,
+    required this.email,
+    required this.guardianName,
+    required this.guardianPhone,
+    required this.guardianEmail,
+    required this.notes,
+    required this.archived,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['first_name'] = Variable<String>(firstName);
+    map['last_name'] = Variable<String>(lastName);
+    if (!nullToAbsent || birthDate != null) {
+      map['birth_date'] = Variable<DateTime>(birthDate);
+    }
+    map['sport_id'] = Variable<String>(sportId);
+    map['positions'] = Variable<String>(positions);
+    if (!nullToAbsent || bats != null) {
+      map['bats'] = Variable<String>(bats);
+    }
+    if (!nullToAbsent || throws != null) {
+      map['throws'] = Variable<String>(throws);
+    }
+    map['team'] = Variable<String>(team);
+    map['school'] = Variable<String>(school);
+    map['phone'] = Variable<String>(phone);
+    map['email'] = Variable<String>(email);
+    map['guardian_name'] = Variable<String>(guardianName);
+    map['guardian_phone'] = Variable<String>(guardianPhone);
+    map['guardian_email'] = Variable<String>(guardianEmail);
+    map['notes'] = Variable<String>(notes);
+    map['archived'] = Variable<bool>(archived);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  AthletesCompanion toCompanion(bool nullToAbsent) {
+    return AthletesCompanion(
+      id: Value(id),
+      firstName: Value(firstName),
+      lastName: Value(lastName),
+      birthDate: birthDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(birthDate),
+      sportId: Value(sportId),
+      positions: Value(positions),
+      bats: bats == null && nullToAbsent ? const Value.absent() : Value(bats),
+      throws: throws == null && nullToAbsent
+          ? const Value.absent()
+          : Value(throws),
+      team: Value(team),
+      school: Value(school),
+      phone: Value(phone),
+      email: Value(email),
+      guardianName: Value(guardianName),
+      guardianPhone: Value(guardianPhone),
+      guardianEmail: Value(guardianEmail),
+      notes: Value(notes),
+      archived: Value(archived),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory Athlete.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return Athlete(
+      id: serializer.fromJson<int>(json['id']),
+      firstName: serializer.fromJson<String>(json['firstName']),
+      lastName: serializer.fromJson<String>(json['lastName']),
+      birthDate: serializer.fromJson<DateTime?>(json['birthDate']),
+      sportId: serializer.fromJson<String>(json['sportId']),
+      positions: serializer.fromJson<String>(json['positions']),
+      bats: serializer.fromJson<String?>(json['bats']),
+      throws: serializer.fromJson<String?>(json['throws']),
+      team: serializer.fromJson<String>(json['team']),
+      school: serializer.fromJson<String>(json['school']),
+      phone: serializer.fromJson<String>(json['phone']),
+      email: serializer.fromJson<String>(json['email']),
+      guardianName: serializer.fromJson<String>(json['guardianName']),
+      guardianPhone: serializer.fromJson<String>(json['guardianPhone']),
+      guardianEmail: serializer.fromJson<String>(json['guardianEmail']),
+      notes: serializer.fromJson<String>(json['notes']),
+      archived: serializer.fromJson<bool>(json['archived']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'firstName': serializer.toJson<String>(firstName),
+      'lastName': serializer.toJson<String>(lastName),
+      'birthDate': serializer.toJson<DateTime?>(birthDate),
+      'sportId': serializer.toJson<String>(sportId),
+      'positions': serializer.toJson<String>(positions),
+      'bats': serializer.toJson<String?>(bats),
+      'throws': serializer.toJson<String?>(throws),
+      'team': serializer.toJson<String>(team),
+      'school': serializer.toJson<String>(school),
+      'phone': serializer.toJson<String>(phone),
+      'email': serializer.toJson<String>(email),
+      'guardianName': serializer.toJson<String>(guardianName),
+      'guardianPhone': serializer.toJson<String>(guardianPhone),
+      'guardianEmail': serializer.toJson<String>(guardianEmail),
+      'notes': serializer.toJson<String>(notes),
+      'archived': serializer.toJson<bool>(archived),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  Athlete copyWith({
+    int? id,
+    String? firstName,
+    String? lastName,
+    Value<DateTime?> birthDate = const Value.absent(),
+    String? sportId,
+    String? positions,
+    Value<String?> bats = const Value.absent(),
+    Value<String?> throws = const Value.absent(),
+    String? team,
+    String? school,
+    String? phone,
+    String? email,
+    String? guardianName,
+    String? guardianPhone,
+    String? guardianEmail,
+    String? notes,
+    bool? archived,
+    DateTime? createdAt,
+  }) => Athlete(
+    id: id ?? this.id,
+    firstName: firstName ?? this.firstName,
+    lastName: lastName ?? this.lastName,
+    birthDate: birthDate.present ? birthDate.value : this.birthDate,
+    sportId: sportId ?? this.sportId,
+    positions: positions ?? this.positions,
+    bats: bats.present ? bats.value : this.bats,
+    throws: throws.present ? throws.value : this.throws,
+    team: team ?? this.team,
+    school: school ?? this.school,
+    phone: phone ?? this.phone,
+    email: email ?? this.email,
+    guardianName: guardianName ?? this.guardianName,
+    guardianPhone: guardianPhone ?? this.guardianPhone,
+    guardianEmail: guardianEmail ?? this.guardianEmail,
+    notes: notes ?? this.notes,
+    archived: archived ?? this.archived,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  Athlete copyWithCompanion(AthletesCompanion data) {
+    return Athlete(
+      id: data.id.present ? data.id.value : this.id,
+      firstName: data.firstName.present ? data.firstName.value : this.firstName,
+      lastName: data.lastName.present ? data.lastName.value : this.lastName,
+      birthDate: data.birthDate.present ? data.birthDate.value : this.birthDate,
+      sportId: data.sportId.present ? data.sportId.value : this.sportId,
+      positions: data.positions.present ? data.positions.value : this.positions,
+      bats: data.bats.present ? data.bats.value : this.bats,
+      throws: data.throws.present ? data.throws.value : this.throws,
+      team: data.team.present ? data.team.value : this.team,
+      school: data.school.present ? data.school.value : this.school,
+      phone: data.phone.present ? data.phone.value : this.phone,
+      email: data.email.present ? data.email.value : this.email,
+      guardianName: data.guardianName.present
+          ? data.guardianName.value
+          : this.guardianName,
+      guardianPhone: data.guardianPhone.present
+          ? data.guardianPhone.value
+          : this.guardianPhone,
+      guardianEmail: data.guardianEmail.present
+          ? data.guardianEmail.value
+          : this.guardianEmail,
+      notes: data.notes.present ? data.notes.value : this.notes,
+      archived: data.archived.present ? data.archived.value : this.archived,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('Athlete(')
+          ..write('id: $id, ')
+          ..write('firstName: $firstName, ')
+          ..write('lastName: $lastName, ')
+          ..write('birthDate: $birthDate, ')
+          ..write('sportId: $sportId, ')
+          ..write('positions: $positions, ')
+          ..write('bats: $bats, ')
+          ..write('throws: $throws, ')
+          ..write('team: $team, ')
+          ..write('school: $school, ')
+          ..write('phone: $phone, ')
+          ..write('email: $email, ')
+          ..write('guardianName: $guardianName, ')
+          ..write('guardianPhone: $guardianPhone, ')
+          ..write('guardianEmail: $guardianEmail, ')
+          ..write('notes: $notes, ')
+          ..write('archived: $archived, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    firstName,
+    lastName,
+    birthDate,
+    sportId,
+    positions,
+    bats,
+    throws,
+    team,
+    school,
+    phone,
+    email,
+    guardianName,
+    guardianPhone,
+    guardianEmail,
+    notes,
+    archived,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is Athlete &&
+          other.id == this.id &&
+          other.firstName == this.firstName &&
+          other.lastName == this.lastName &&
+          other.birthDate == this.birthDate &&
+          other.sportId == this.sportId &&
+          other.positions == this.positions &&
+          other.bats == this.bats &&
+          other.throws == this.throws &&
+          other.team == this.team &&
+          other.school == this.school &&
+          other.phone == this.phone &&
+          other.email == this.email &&
+          other.guardianName == this.guardianName &&
+          other.guardianPhone == this.guardianPhone &&
+          other.guardianEmail == this.guardianEmail &&
+          other.notes == this.notes &&
+          other.archived == this.archived &&
+          other.createdAt == this.createdAt);
+}
+
+class AthletesCompanion extends UpdateCompanion<Athlete> {
+  final Value<int> id;
+  final Value<String> firstName;
+  final Value<String> lastName;
+  final Value<DateTime?> birthDate;
+  final Value<String> sportId;
+  final Value<String> positions;
+  final Value<String?> bats;
+  final Value<String?> throws;
+  final Value<String> team;
+  final Value<String> school;
+  final Value<String> phone;
+  final Value<String> email;
+  final Value<String> guardianName;
+  final Value<String> guardianPhone;
+  final Value<String> guardianEmail;
+  final Value<String> notes;
+  final Value<bool> archived;
+  final Value<DateTime> createdAt;
+  const AthletesCompanion({
+    this.id = const Value.absent(),
+    this.firstName = const Value.absent(),
+    this.lastName = const Value.absent(),
+    this.birthDate = const Value.absent(),
+    this.sportId = const Value.absent(),
+    this.positions = const Value.absent(),
+    this.bats = const Value.absent(),
+    this.throws = const Value.absent(),
+    this.team = const Value.absent(),
+    this.school = const Value.absent(),
+    this.phone = const Value.absent(),
+    this.email = const Value.absent(),
+    this.guardianName = const Value.absent(),
+    this.guardianPhone = const Value.absent(),
+    this.guardianEmail = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.archived = const Value.absent(),
+    this.createdAt = const Value.absent(),
+  });
+  AthletesCompanion.insert({
+    this.id = const Value.absent(),
+    required String firstName,
+    required String lastName,
+    this.birthDate = const Value.absent(),
+    this.sportId = const Value.absent(),
+    this.positions = const Value.absent(),
+    this.bats = const Value.absent(),
+    this.throws = const Value.absent(),
+    this.team = const Value.absent(),
+    this.school = const Value.absent(),
+    this.phone = const Value.absent(),
+    this.email = const Value.absent(),
+    this.guardianName = const Value.absent(),
+    this.guardianPhone = const Value.absent(),
+    this.guardianEmail = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.archived = const Value.absent(),
+    this.createdAt = const Value.absent(),
+  }) : firstName = Value(firstName),
+       lastName = Value(lastName);
+  static Insertable<Athlete> custom({
+    Expression<int>? id,
+    Expression<String>? firstName,
+    Expression<String>? lastName,
+    Expression<DateTime>? birthDate,
+    Expression<String>? sportId,
+    Expression<String>? positions,
+    Expression<String>? bats,
+    Expression<String>? throws,
+    Expression<String>? team,
+    Expression<String>? school,
+    Expression<String>? phone,
+    Expression<String>? email,
+    Expression<String>? guardianName,
+    Expression<String>? guardianPhone,
+    Expression<String>? guardianEmail,
+    Expression<String>? notes,
+    Expression<bool>? archived,
+    Expression<DateTime>? createdAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (firstName != null) 'first_name': firstName,
+      if (lastName != null) 'last_name': lastName,
+      if (birthDate != null) 'birth_date': birthDate,
+      if (sportId != null) 'sport_id': sportId,
+      if (positions != null) 'positions': positions,
+      if (bats != null) 'bats': bats,
+      if (throws != null) 'throws': throws,
+      if (team != null) 'team': team,
+      if (school != null) 'school': school,
+      if (phone != null) 'phone': phone,
+      if (email != null) 'email': email,
+      if (guardianName != null) 'guardian_name': guardianName,
+      if (guardianPhone != null) 'guardian_phone': guardianPhone,
+      if (guardianEmail != null) 'guardian_email': guardianEmail,
+      if (notes != null) 'notes': notes,
+      if (archived != null) 'archived': archived,
+      if (createdAt != null) 'created_at': createdAt,
+    });
+  }
+
+  AthletesCompanion copyWith({
+    Value<int>? id,
+    Value<String>? firstName,
+    Value<String>? lastName,
+    Value<DateTime?>? birthDate,
+    Value<String>? sportId,
+    Value<String>? positions,
+    Value<String?>? bats,
+    Value<String?>? throws,
+    Value<String>? team,
+    Value<String>? school,
+    Value<String>? phone,
+    Value<String>? email,
+    Value<String>? guardianName,
+    Value<String>? guardianPhone,
+    Value<String>? guardianEmail,
+    Value<String>? notes,
+    Value<bool>? archived,
+    Value<DateTime>? createdAt,
+  }) {
+    return AthletesCompanion(
+      id: id ?? this.id,
+      firstName: firstName ?? this.firstName,
+      lastName: lastName ?? this.lastName,
+      birthDate: birthDate ?? this.birthDate,
+      sportId: sportId ?? this.sportId,
+      positions: positions ?? this.positions,
+      bats: bats ?? this.bats,
+      throws: throws ?? this.throws,
+      team: team ?? this.team,
+      school: school ?? this.school,
+      phone: phone ?? this.phone,
+      email: email ?? this.email,
+      guardianName: guardianName ?? this.guardianName,
+      guardianPhone: guardianPhone ?? this.guardianPhone,
+      guardianEmail: guardianEmail ?? this.guardianEmail,
+      notes: notes ?? this.notes,
+      archived: archived ?? this.archived,
+      createdAt: createdAt ?? this.createdAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (firstName.present) {
+      map['first_name'] = Variable<String>(firstName.value);
+    }
+    if (lastName.present) {
+      map['last_name'] = Variable<String>(lastName.value);
+    }
+    if (birthDate.present) {
+      map['birth_date'] = Variable<DateTime>(birthDate.value);
+    }
+    if (sportId.present) {
+      map['sport_id'] = Variable<String>(sportId.value);
+    }
+    if (positions.present) {
+      map['positions'] = Variable<String>(positions.value);
+    }
+    if (bats.present) {
+      map['bats'] = Variable<String>(bats.value);
+    }
+    if (throws.present) {
+      map['throws'] = Variable<String>(throws.value);
+    }
+    if (team.present) {
+      map['team'] = Variable<String>(team.value);
+    }
+    if (school.present) {
+      map['school'] = Variable<String>(school.value);
+    }
+    if (phone.present) {
+      map['phone'] = Variable<String>(phone.value);
+    }
+    if (email.present) {
+      map['email'] = Variable<String>(email.value);
+    }
+    if (guardianName.present) {
+      map['guardian_name'] = Variable<String>(guardianName.value);
+    }
+    if (guardianPhone.present) {
+      map['guardian_phone'] = Variable<String>(guardianPhone.value);
+    }
+    if (guardianEmail.present) {
+      map['guardian_email'] = Variable<String>(guardianEmail.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (archived.present) {
+      map['archived'] = Variable<bool>(archived.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AthletesCompanion(')
+          ..write('id: $id, ')
+          ..write('firstName: $firstName, ')
+          ..write('lastName: $lastName, ')
+          ..write('birthDate: $birthDate, ')
+          ..write('sportId: $sportId, ')
+          ..write('positions: $positions, ')
+          ..write('bats: $bats, ')
+          ..write('throws: $throws, ')
+          ..write('team: $team, ')
+          ..write('school: $school, ')
+          ..write('phone: $phone, ')
+          ..write('email: $email, ')
+          ..write('guardianName: $guardianName, ')
+          ..write('guardianPhone: $guardianPhone, ')
+          ..write('guardianEmail: $guardianEmail, ')
+          ..write('notes: $notes, ')
+          ..write('archived: $archived, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $TestResultsTable extends TestResults
+    with TableInfo<$TestResultsTable, TestResult> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TestResultsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _athleteIdMeta = const VerificationMeta(
+    'athleteId',
+  );
+  @override
+  late final GeneratedColumn<int> athleteId = GeneratedColumn<int>(
+    'athlete_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES athletes (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _testIdMeta = const VerificationMeta('testId');
+  @override
+  late final GeneratedColumn<String> testId = GeneratedColumn<String>(
+    'test_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _valueMeta = const VerificationMeta('value');
+  @override
+  late final GeneratedColumn<double> value = GeneratedColumn<double>(
+    'value',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _testedOnMeta = const VerificationMeta(
+    'testedOn',
+  );
+  @override
+  late final GeneratedColumn<DateTime> testedOn = GeneratedColumn<DateTime>(
+    'tested_on',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    athleteId,
+    testId,
+    value,
+    testedOn,
+    note,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'test_results';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<TestResult> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('athlete_id')) {
+      context.handle(
+        _athleteIdMeta,
+        athleteId.isAcceptableOrUnknown(data['athlete_id']!, _athleteIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_athleteIdMeta);
+    }
+    if (data.containsKey('test_id')) {
+      context.handle(
+        _testIdMeta,
+        testId.isAcceptableOrUnknown(data['test_id']!, _testIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_testIdMeta);
+    }
+    if (data.containsKey('value')) {
+      context.handle(
+        _valueMeta,
+        value.isAcceptableOrUnknown(data['value']!, _valueMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_valueMeta);
+    }
+    if (data.containsKey('tested_on')) {
+      context.handle(
+        _testedOnMeta,
+        testedOn.isAcceptableOrUnknown(data['tested_on']!, _testedOnMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_testedOnMeta);
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  TestResult map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return TestResult(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      athleteId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}athlete_id'],
+      )!,
+      testId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}test_id'],
+      )!,
+      value: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}value'],
+      )!,
+      testedOn: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}tested_on'],
+      )!,
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      )!,
+    );
+  }
+
+  @override
+  $TestResultsTable createAlias(String alias) {
+    return $TestResultsTable(attachedDatabase, alias);
+  }
+}
+
+class TestResult extends DataClass implements Insertable<TestResult> {
+  final int id;
+  final int athleteId;
+
+  /// Id from lib/config/test_library.dart.
+  final String testId;
+  final double value;
+  final DateTime testedOn;
+  final String note;
+  const TestResult({
+    required this.id,
+    required this.athleteId,
+    required this.testId,
+    required this.value,
+    required this.testedOn,
+    required this.note,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['athlete_id'] = Variable<int>(athleteId);
+    map['test_id'] = Variable<String>(testId);
+    map['value'] = Variable<double>(value);
+    map['tested_on'] = Variable<DateTime>(testedOn);
+    map['note'] = Variable<String>(note);
+    return map;
+  }
+
+  TestResultsCompanion toCompanion(bool nullToAbsent) {
+    return TestResultsCompanion(
+      id: Value(id),
+      athleteId: Value(athleteId),
+      testId: Value(testId),
+      value: Value(value),
+      testedOn: Value(testedOn),
+      note: Value(note),
+    );
+  }
+
+  factory TestResult.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return TestResult(
+      id: serializer.fromJson<int>(json['id']),
+      athleteId: serializer.fromJson<int>(json['athleteId']),
+      testId: serializer.fromJson<String>(json['testId']),
+      value: serializer.fromJson<double>(json['value']),
+      testedOn: serializer.fromJson<DateTime>(json['testedOn']),
+      note: serializer.fromJson<String>(json['note']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'athleteId': serializer.toJson<int>(athleteId),
+      'testId': serializer.toJson<String>(testId),
+      'value': serializer.toJson<double>(value),
+      'testedOn': serializer.toJson<DateTime>(testedOn),
+      'note': serializer.toJson<String>(note),
+    };
+  }
+
+  TestResult copyWith({
+    int? id,
+    int? athleteId,
+    String? testId,
+    double? value,
+    DateTime? testedOn,
+    String? note,
+  }) => TestResult(
+    id: id ?? this.id,
+    athleteId: athleteId ?? this.athleteId,
+    testId: testId ?? this.testId,
+    value: value ?? this.value,
+    testedOn: testedOn ?? this.testedOn,
+    note: note ?? this.note,
+  );
+  TestResult copyWithCompanion(TestResultsCompanion data) {
+    return TestResult(
+      id: data.id.present ? data.id.value : this.id,
+      athleteId: data.athleteId.present ? data.athleteId.value : this.athleteId,
+      testId: data.testId.present ? data.testId.value : this.testId,
+      value: data.value.present ? data.value.value : this.value,
+      testedOn: data.testedOn.present ? data.testedOn.value : this.testedOn,
+      note: data.note.present ? data.note.value : this.note,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TestResult(')
+          ..write('id: $id, ')
+          ..write('athleteId: $athleteId, ')
+          ..write('testId: $testId, ')
+          ..write('value: $value, ')
+          ..write('testedOn: $testedOn, ')
+          ..write('note: $note')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, athleteId, testId, value, testedOn, note);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is TestResult &&
+          other.id == this.id &&
+          other.athleteId == this.athleteId &&
+          other.testId == this.testId &&
+          other.value == this.value &&
+          other.testedOn == this.testedOn &&
+          other.note == this.note);
+}
+
+class TestResultsCompanion extends UpdateCompanion<TestResult> {
+  final Value<int> id;
+  final Value<int> athleteId;
+  final Value<String> testId;
+  final Value<double> value;
+  final Value<DateTime> testedOn;
+  final Value<String> note;
+  const TestResultsCompanion({
+    this.id = const Value.absent(),
+    this.athleteId = const Value.absent(),
+    this.testId = const Value.absent(),
+    this.value = const Value.absent(),
+    this.testedOn = const Value.absent(),
+    this.note = const Value.absent(),
+  });
+  TestResultsCompanion.insert({
+    this.id = const Value.absent(),
+    required int athleteId,
+    required String testId,
+    required double value,
+    required DateTime testedOn,
+    this.note = const Value.absent(),
+  }) : athleteId = Value(athleteId),
+       testId = Value(testId),
+       value = Value(value),
+       testedOn = Value(testedOn);
+  static Insertable<TestResult> custom({
+    Expression<int>? id,
+    Expression<int>? athleteId,
+    Expression<String>? testId,
+    Expression<double>? value,
+    Expression<DateTime>? testedOn,
+    Expression<String>? note,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (athleteId != null) 'athlete_id': athleteId,
+      if (testId != null) 'test_id': testId,
+      if (value != null) 'value': value,
+      if (testedOn != null) 'tested_on': testedOn,
+      if (note != null) 'note': note,
+    });
+  }
+
+  TestResultsCompanion copyWith({
+    Value<int>? id,
+    Value<int>? athleteId,
+    Value<String>? testId,
+    Value<double>? value,
+    Value<DateTime>? testedOn,
+    Value<String>? note,
+  }) {
+    return TestResultsCompanion(
+      id: id ?? this.id,
+      athleteId: athleteId ?? this.athleteId,
+      testId: testId ?? this.testId,
+      value: value ?? this.value,
+      testedOn: testedOn ?? this.testedOn,
+      note: note ?? this.note,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (athleteId.present) {
+      map['athlete_id'] = Variable<int>(athleteId.value);
+    }
+    if (testId.present) {
+      map['test_id'] = Variable<String>(testId.value);
+    }
+    if (value.present) {
+      map['value'] = Variable<double>(value.value);
+    }
+    if (testedOn.present) {
+      map['tested_on'] = Variable<DateTime>(testedOn.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TestResultsCompanion(')
+          ..write('id: $id, ')
+          ..write('athleteId: $athleteId, ')
+          ..write('testId: $testId, ')
+          ..write('value: $value, ')
+          ..write('testedOn: $testedOn, ')
+          ..write('note: $note')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $FmsScreensTable extends FmsScreens
+    with TableInfo<$FmsScreensTable, FmsScreen> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $FmsScreensTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _athleteIdMeta = const VerificationMeta(
+    'athleteId',
+  );
+  @override
+  late final GeneratedColumn<int> athleteId = GeneratedColumn<int>(
+    'athlete_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES athletes (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _screenedOnMeta = const VerificationMeta(
+    'screenedOn',
+  );
+  @override
+  late final GeneratedColumn<DateTime> screenedOn = GeneratedColumn<DateTime>(
+    'screened_on',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deepSquatMeta = const VerificationMeta(
+    'deepSquat',
+  );
+  @override
+  late final GeneratedColumn<int> deepSquat = GeneratedColumn<int>(
+    'deep_squat',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _hurdleStepLMeta = const VerificationMeta(
+    'hurdleStepL',
+  );
+  @override
+  late final GeneratedColumn<int> hurdleStepL = GeneratedColumn<int>(
+    'hurdle_step_l',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _hurdleStepRMeta = const VerificationMeta(
+    'hurdleStepR',
+  );
+  @override
+  late final GeneratedColumn<int> hurdleStepR = GeneratedColumn<int>(
+    'hurdle_step_r',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _inlineLungeLMeta = const VerificationMeta(
+    'inlineLungeL',
+  );
+  @override
+  late final GeneratedColumn<int> inlineLungeL = GeneratedColumn<int>(
+    'inline_lunge_l',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _inlineLungeRMeta = const VerificationMeta(
+    'inlineLungeR',
+  );
+  @override
+  late final GeneratedColumn<int> inlineLungeR = GeneratedColumn<int>(
+    'inline_lunge_r',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _shoulderMobilityLMeta = const VerificationMeta(
+    'shoulderMobilityL',
+  );
+  @override
+  late final GeneratedColumn<int> shoulderMobilityL = GeneratedColumn<int>(
+    'shoulder_mobility_l',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _shoulderMobilityRMeta = const VerificationMeta(
+    'shoulderMobilityR',
+  );
+  @override
+  late final GeneratedColumn<int> shoulderMobilityR = GeneratedColumn<int>(
+    'shoulder_mobility_r',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _aslrLMeta = const VerificationMeta('aslrL');
+  @override
+  late final GeneratedColumn<int> aslrL = GeneratedColumn<int>(
+    'aslr_l',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _aslrRMeta = const VerificationMeta('aslrR');
+  @override
+  late final GeneratedColumn<int> aslrR = GeneratedColumn<int>(
+    'aslr_r',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _trunkStabilityPushUpMeta =
+      const VerificationMeta('trunkStabilityPushUp');
+  @override
+  late final GeneratedColumn<int> trunkStabilityPushUp = GeneratedColumn<int>(
+    'trunk_stability_push_up',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _rotaryStabilityLMeta = const VerificationMeta(
+    'rotaryStabilityL',
+  );
+  @override
+  late final GeneratedColumn<int> rotaryStabilityL = GeneratedColumn<int>(
+    'rotary_stability_l',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _rotaryStabilityRMeta = const VerificationMeta(
+    'rotaryStabilityR',
+  );
+  @override
+  late final GeneratedColumn<int> rotaryStabilityR = GeneratedColumn<int>(
+    'rotary_stability_r',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _shoulderClearingPainMeta =
+      const VerificationMeta('shoulderClearingPain');
+  @override
+  late final GeneratedColumn<bool> shoulderClearingPain = GeneratedColumn<bool>(
+    'shoulder_clearing_pain',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("shoulder_clearing_pain" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _extensionClearingPainMeta =
+      const VerificationMeta('extensionClearingPain');
+  @override
+  late final GeneratedColumn<bool> extensionClearingPain =
+      GeneratedColumn<bool>(
+        'extension_clearing_pain',
+        aliasedName,
+        false,
+        type: DriftSqlType.bool,
+        requiredDuringInsert: false,
+        defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'CHECK ("extension_clearing_pain" IN (0, 1))',
+        ),
+        defaultValue: const Constant(false),
+      );
+  static const VerificationMeta _flexionClearingPainMeta =
+      const VerificationMeta('flexionClearingPain');
+  @override
+  late final GeneratedColumn<bool> flexionClearingPain = GeneratedColumn<bool>(
+    'flexion_clearing_pain',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("flexion_clearing_pain" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    athleteId,
+    screenedOn,
+    deepSquat,
+    hurdleStepL,
+    hurdleStepR,
+    inlineLungeL,
+    inlineLungeR,
+    shoulderMobilityL,
+    shoulderMobilityR,
+    aslrL,
+    aslrR,
+    trunkStabilityPushUp,
+    rotaryStabilityL,
+    rotaryStabilityR,
+    shoulderClearingPain,
+    extensionClearingPain,
+    flexionClearingPain,
+    notes,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'fms_screens';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<FmsScreen> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('athlete_id')) {
+      context.handle(
+        _athleteIdMeta,
+        athleteId.isAcceptableOrUnknown(data['athlete_id']!, _athleteIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_athleteIdMeta);
+    }
+    if (data.containsKey('screened_on')) {
+      context.handle(
+        _screenedOnMeta,
+        screenedOn.isAcceptableOrUnknown(data['screened_on']!, _screenedOnMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_screenedOnMeta);
+    }
+    if (data.containsKey('deep_squat')) {
+      context.handle(
+        _deepSquatMeta,
+        deepSquat.isAcceptableOrUnknown(data['deep_squat']!, _deepSquatMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_deepSquatMeta);
+    }
+    if (data.containsKey('hurdle_step_l')) {
+      context.handle(
+        _hurdleStepLMeta,
+        hurdleStepL.isAcceptableOrUnknown(
+          data['hurdle_step_l']!,
+          _hurdleStepLMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_hurdleStepLMeta);
+    }
+    if (data.containsKey('hurdle_step_r')) {
+      context.handle(
+        _hurdleStepRMeta,
+        hurdleStepR.isAcceptableOrUnknown(
+          data['hurdle_step_r']!,
+          _hurdleStepRMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_hurdleStepRMeta);
+    }
+    if (data.containsKey('inline_lunge_l')) {
+      context.handle(
+        _inlineLungeLMeta,
+        inlineLungeL.isAcceptableOrUnknown(
+          data['inline_lunge_l']!,
+          _inlineLungeLMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_inlineLungeLMeta);
+    }
+    if (data.containsKey('inline_lunge_r')) {
+      context.handle(
+        _inlineLungeRMeta,
+        inlineLungeR.isAcceptableOrUnknown(
+          data['inline_lunge_r']!,
+          _inlineLungeRMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_inlineLungeRMeta);
+    }
+    if (data.containsKey('shoulder_mobility_l')) {
+      context.handle(
+        _shoulderMobilityLMeta,
+        shoulderMobilityL.isAcceptableOrUnknown(
+          data['shoulder_mobility_l']!,
+          _shoulderMobilityLMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_shoulderMobilityLMeta);
+    }
+    if (data.containsKey('shoulder_mobility_r')) {
+      context.handle(
+        _shoulderMobilityRMeta,
+        shoulderMobilityR.isAcceptableOrUnknown(
+          data['shoulder_mobility_r']!,
+          _shoulderMobilityRMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_shoulderMobilityRMeta);
+    }
+    if (data.containsKey('aslr_l')) {
+      context.handle(
+        _aslrLMeta,
+        aslrL.isAcceptableOrUnknown(data['aslr_l']!, _aslrLMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_aslrLMeta);
+    }
+    if (data.containsKey('aslr_r')) {
+      context.handle(
+        _aslrRMeta,
+        aslrR.isAcceptableOrUnknown(data['aslr_r']!, _aslrRMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_aslrRMeta);
+    }
+    if (data.containsKey('trunk_stability_push_up')) {
+      context.handle(
+        _trunkStabilityPushUpMeta,
+        trunkStabilityPushUp.isAcceptableOrUnknown(
+          data['trunk_stability_push_up']!,
+          _trunkStabilityPushUpMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_trunkStabilityPushUpMeta);
+    }
+    if (data.containsKey('rotary_stability_l')) {
+      context.handle(
+        _rotaryStabilityLMeta,
+        rotaryStabilityL.isAcceptableOrUnknown(
+          data['rotary_stability_l']!,
+          _rotaryStabilityLMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_rotaryStabilityLMeta);
+    }
+    if (data.containsKey('rotary_stability_r')) {
+      context.handle(
+        _rotaryStabilityRMeta,
+        rotaryStabilityR.isAcceptableOrUnknown(
+          data['rotary_stability_r']!,
+          _rotaryStabilityRMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_rotaryStabilityRMeta);
+    }
+    if (data.containsKey('shoulder_clearing_pain')) {
+      context.handle(
+        _shoulderClearingPainMeta,
+        shoulderClearingPain.isAcceptableOrUnknown(
+          data['shoulder_clearing_pain']!,
+          _shoulderClearingPainMeta,
+        ),
+      );
+    }
+    if (data.containsKey('extension_clearing_pain')) {
+      context.handle(
+        _extensionClearingPainMeta,
+        extensionClearingPain.isAcceptableOrUnknown(
+          data['extension_clearing_pain']!,
+          _extensionClearingPainMeta,
+        ),
+      );
+    }
+    if (data.containsKey('flexion_clearing_pain')) {
+      context.handle(
+        _flexionClearingPainMeta,
+        flexionClearingPain.isAcceptableOrUnknown(
+          data['flexion_clearing_pain']!,
+          _flexionClearingPainMeta,
+        ),
+      );
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  FmsScreen map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return FmsScreen(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      athleteId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}athlete_id'],
+      )!,
+      screenedOn: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}screened_on'],
+      )!,
+      deepSquat: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}deep_squat'],
+      )!,
+      hurdleStepL: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}hurdle_step_l'],
+      )!,
+      hurdleStepR: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}hurdle_step_r'],
+      )!,
+      inlineLungeL: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}inline_lunge_l'],
+      )!,
+      inlineLungeR: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}inline_lunge_r'],
+      )!,
+      shoulderMobilityL: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}shoulder_mobility_l'],
+      )!,
+      shoulderMobilityR: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}shoulder_mobility_r'],
+      )!,
+      aslrL: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}aslr_l'],
+      )!,
+      aslrR: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}aslr_r'],
+      )!,
+      trunkStabilityPushUp: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}trunk_stability_push_up'],
+      )!,
+      rotaryStabilityL: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}rotary_stability_l'],
+      )!,
+      rotaryStabilityR: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}rotary_stability_r'],
+      )!,
+      shoulderClearingPain: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}shoulder_clearing_pain'],
+      )!,
+      extensionClearingPain: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}extension_clearing_pain'],
+      )!,
+      flexionClearingPain: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}flexion_clearing_pain'],
+      )!,
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      )!,
+    );
+  }
+
+  @override
+  $FmsScreensTable createAlias(String alias) {
+    return $FmsScreensTable(attachedDatabase, alias);
+  }
+}
+
+class FmsScreen extends DataClass implements Insertable<FmsScreen> {
+  final int id;
+  final int athleteId;
+  final DateTime screenedOn;
+  final int deepSquat;
+  final int hurdleStepL;
+  final int hurdleStepR;
+  final int inlineLungeL;
+  final int inlineLungeR;
+  final int shoulderMobilityL;
+  final int shoulderMobilityR;
+  final int aslrL;
+  final int aslrR;
+  final int trunkStabilityPushUp;
+  final int rotaryStabilityL;
+  final int rotaryStabilityR;
+  final bool shoulderClearingPain;
+  final bool extensionClearingPain;
+  final bool flexionClearingPain;
+  final String notes;
+  const FmsScreen({
+    required this.id,
+    required this.athleteId,
+    required this.screenedOn,
+    required this.deepSquat,
+    required this.hurdleStepL,
+    required this.hurdleStepR,
+    required this.inlineLungeL,
+    required this.inlineLungeR,
+    required this.shoulderMobilityL,
+    required this.shoulderMobilityR,
+    required this.aslrL,
+    required this.aslrR,
+    required this.trunkStabilityPushUp,
+    required this.rotaryStabilityL,
+    required this.rotaryStabilityR,
+    required this.shoulderClearingPain,
+    required this.extensionClearingPain,
+    required this.flexionClearingPain,
+    required this.notes,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['athlete_id'] = Variable<int>(athleteId);
+    map['screened_on'] = Variable<DateTime>(screenedOn);
+    map['deep_squat'] = Variable<int>(deepSquat);
+    map['hurdle_step_l'] = Variable<int>(hurdleStepL);
+    map['hurdle_step_r'] = Variable<int>(hurdleStepR);
+    map['inline_lunge_l'] = Variable<int>(inlineLungeL);
+    map['inline_lunge_r'] = Variable<int>(inlineLungeR);
+    map['shoulder_mobility_l'] = Variable<int>(shoulderMobilityL);
+    map['shoulder_mobility_r'] = Variable<int>(shoulderMobilityR);
+    map['aslr_l'] = Variable<int>(aslrL);
+    map['aslr_r'] = Variable<int>(aslrR);
+    map['trunk_stability_push_up'] = Variable<int>(trunkStabilityPushUp);
+    map['rotary_stability_l'] = Variable<int>(rotaryStabilityL);
+    map['rotary_stability_r'] = Variable<int>(rotaryStabilityR);
+    map['shoulder_clearing_pain'] = Variable<bool>(shoulderClearingPain);
+    map['extension_clearing_pain'] = Variable<bool>(extensionClearingPain);
+    map['flexion_clearing_pain'] = Variable<bool>(flexionClearingPain);
+    map['notes'] = Variable<String>(notes);
+    return map;
+  }
+
+  FmsScreensCompanion toCompanion(bool nullToAbsent) {
+    return FmsScreensCompanion(
+      id: Value(id),
+      athleteId: Value(athleteId),
+      screenedOn: Value(screenedOn),
+      deepSquat: Value(deepSquat),
+      hurdleStepL: Value(hurdleStepL),
+      hurdleStepR: Value(hurdleStepR),
+      inlineLungeL: Value(inlineLungeL),
+      inlineLungeR: Value(inlineLungeR),
+      shoulderMobilityL: Value(shoulderMobilityL),
+      shoulderMobilityR: Value(shoulderMobilityR),
+      aslrL: Value(aslrL),
+      aslrR: Value(aslrR),
+      trunkStabilityPushUp: Value(trunkStabilityPushUp),
+      rotaryStabilityL: Value(rotaryStabilityL),
+      rotaryStabilityR: Value(rotaryStabilityR),
+      shoulderClearingPain: Value(shoulderClearingPain),
+      extensionClearingPain: Value(extensionClearingPain),
+      flexionClearingPain: Value(flexionClearingPain),
+      notes: Value(notes),
+    );
+  }
+
+  factory FmsScreen.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return FmsScreen(
+      id: serializer.fromJson<int>(json['id']),
+      athleteId: serializer.fromJson<int>(json['athleteId']),
+      screenedOn: serializer.fromJson<DateTime>(json['screenedOn']),
+      deepSquat: serializer.fromJson<int>(json['deepSquat']),
+      hurdleStepL: serializer.fromJson<int>(json['hurdleStepL']),
+      hurdleStepR: serializer.fromJson<int>(json['hurdleStepR']),
+      inlineLungeL: serializer.fromJson<int>(json['inlineLungeL']),
+      inlineLungeR: serializer.fromJson<int>(json['inlineLungeR']),
+      shoulderMobilityL: serializer.fromJson<int>(json['shoulderMobilityL']),
+      shoulderMobilityR: serializer.fromJson<int>(json['shoulderMobilityR']),
+      aslrL: serializer.fromJson<int>(json['aslrL']),
+      aslrR: serializer.fromJson<int>(json['aslrR']),
+      trunkStabilityPushUp: serializer.fromJson<int>(
+        json['trunkStabilityPushUp'],
+      ),
+      rotaryStabilityL: serializer.fromJson<int>(json['rotaryStabilityL']),
+      rotaryStabilityR: serializer.fromJson<int>(json['rotaryStabilityR']),
+      shoulderClearingPain: serializer.fromJson<bool>(
+        json['shoulderClearingPain'],
+      ),
+      extensionClearingPain: serializer.fromJson<bool>(
+        json['extensionClearingPain'],
+      ),
+      flexionClearingPain: serializer.fromJson<bool>(
+        json['flexionClearingPain'],
+      ),
+      notes: serializer.fromJson<String>(json['notes']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'athleteId': serializer.toJson<int>(athleteId),
+      'screenedOn': serializer.toJson<DateTime>(screenedOn),
+      'deepSquat': serializer.toJson<int>(deepSquat),
+      'hurdleStepL': serializer.toJson<int>(hurdleStepL),
+      'hurdleStepR': serializer.toJson<int>(hurdleStepR),
+      'inlineLungeL': serializer.toJson<int>(inlineLungeL),
+      'inlineLungeR': serializer.toJson<int>(inlineLungeR),
+      'shoulderMobilityL': serializer.toJson<int>(shoulderMobilityL),
+      'shoulderMobilityR': serializer.toJson<int>(shoulderMobilityR),
+      'aslrL': serializer.toJson<int>(aslrL),
+      'aslrR': serializer.toJson<int>(aslrR),
+      'trunkStabilityPushUp': serializer.toJson<int>(trunkStabilityPushUp),
+      'rotaryStabilityL': serializer.toJson<int>(rotaryStabilityL),
+      'rotaryStabilityR': serializer.toJson<int>(rotaryStabilityR),
+      'shoulderClearingPain': serializer.toJson<bool>(shoulderClearingPain),
+      'extensionClearingPain': serializer.toJson<bool>(extensionClearingPain),
+      'flexionClearingPain': serializer.toJson<bool>(flexionClearingPain),
+      'notes': serializer.toJson<String>(notes),
+    };
+  }
+
+  FmsScreen copyWith({
+    int? id,
+    int? athleteId,
+    DateTime? screenedOn,
+    int? deepSquat,
+    int? hurdleStepL,
+    int? hurdleStepR,
+    int? inlineLungeL,
+    int? inlineLungeR,
+    int? shoulderMobilityL,
+    int? shoulderMobilityR,
+    int? aslrL,
+    int? aslrR,
+    int? trunkStabilityPushUp,
+    int? rotaryStabilityL,
+    int? rotaryStabilityR,
+    bool? shoulderClearingPain,
+    bool? extensionClearingPain,
+    bool? flexionClearingPain,
+    String? notes,
+  }) => FmsScreen(
+    id: id ?? this.id,
+    athleteId: athleteId ?? this.athleteId,
+    screenedOn: screenedOn ?? this.screenedOn,
+    deepSquat: deepSquat ?? this.deepSquat,
+    hurdleStepL: hurdleStepL ?? this.hurdleStepL,
+    hurdleStepR: hurdleStepR ?? this.hurdleStepR,
+    inlineLungeL: inlineLungeL ?? this.inlineLungeL,
+    inlineLungeR: inlineLungeR ?? this.inlineLungeR,
+    shoulderMobilityL: shoulderMobilityL ?? this.shoulderMobilityL,
+    shoulderMobilityR: shoulderMobilityR ?? this.shoulderMobilityR,
+    aslrL: aslrL ?? this.aslrL,
+    aslrR: aslrR ?? this.aslrR,
+    trunkStabilityPushUp: trunkStabilityPushUp ?? this.trunkStabilityPushUp,
+    rotaryStabilityL: rotaryStabilityL ?? this.rotaryStabilityL,
+    rotaryStabilityR: rotaryStabilityR ?? this.rotaryStabilityR,
+    shoulderClearingPain: shoulderClearingPain ?? this.shoulderClearingPain,
+    extensionClearingPain: extensionClearingPain ?? this.extensionClearingPain,
+    flexionClearingPain: flexionClearingPain ?? this.flexionClearingPain,
+    notes: notes ?? this.notes,
+  );
+  FmsScreen copyWithCompanion(FmsScreensCompanion data) {
+    return FmsScreen(
+      id: data.id.present ? data.id.value : this.id,
+      athleteId: data.athleteId.present ? data.athleteId.value : this.athleteId,
+      screenedOn: data.screenedOn.present
+          ? data.screenedOn.value
+          : this.screenedOn,
+      deepSquat: data.deepSquat.present ? data.deepSquat.value : this.deepSquat,
+      hurdleStepL: data.hurdleStepL.present
+          ? data.hurdleStepL.value
+          : this.hurdleStepL,
+      hurdleStepR: data.hurdleStepR.present
+          ? data.hurdleStepR.value
+          : this.hurdleStepR,
+      inlineLungeL: data.inlineLungeL.present
+          ? data.inlineLungeL.value
+          : this.inlineLungeL,
+      inlineLungeR: data.inlineLungeR.present
+          ? data.inlineLungeR.value
+          : this.inlineLungeR,
+      shoulderMobilityL: data.shoulderMobilityL.present
+          ? data.shoulderMobilityL.value
+          : this.shoulderMobilityL,
+      shoulderMobilityR: data.shoulderMobilityR.present
+          ? data.shoulderMobilityR.value
+          : this.shoulderMobilityR,
+      aslrL: data.aslrL.present ? data.aslrL.value : this.aslrL,
+      aslrR: data.aslrR.present ? data.aslrR.value : this.aslrR,
+      trunkStabilityPushUp: data.trunkStabilityPushUp.present
+          ? data.trunkStabilityPushUp.value
+          : this.trunkStabilityPushUp,
+      rotaryStabilityL: data.rotaryStabilityL.present
+          ? data.rotaryStabilityL.value
+          : this.rotaryStabilityL,
+      rotaryStabilityR: data.rotaryStabilityR.present
+          ? data.rotaryStabilityR.value
+          : this.rotaryStabilityR,
+      shoulderClearingPain: data.shoulderClearingPain.present
+          ? data.shoulderClearingPain.value
+          : this.shoulderClearingPain,
+      extensionClearingPain: data.extensionClearingPain.present
+          ? data.extensionClearingPain.value
+          : this.extensionClearingPain,
+      flexionClearingPain: data.flexionClearingPain.present
+          ? data.flexionClearingPain.value
+          : this.flexionClearingPain,
+      notes: data.notes.present ? data.notes.value : this.notes,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FmsScreen(')
+          ..write('id: $id, ')
+          ..write('athleteId: $athleteId, ')
+          ..write('screenedOn: $screenedOn, ')
+          ..write('deepSquat: $deepSquat, ')
+          ..write('hurdleStepL: $hurdleStepL, ')
+          ..write('hurdleStepR: $hurdleStepR, ')
+          ..write('inlineLungeL: $inlineLungeL, ')
+          ..write('inlineLungeR: $inlineLungeR, ')
+          ..write('shoulderMobilityL: $shoulderMobilityL, ')
+          ..write('shoulderMobilityR: $shoulderMobilityR, ')
+          ..write('aslrL: $aslrL, ')
+          ..write('aslrR: $aslrR, ')
+          ..write('trunkStabilityPushUp: $trunkStabilityPushUp, ')
+          ..write('rotaryStabilityL: $rotaryStabilityL, ')
+          ..write('rotaryStabilityR: $rotaryStabilityR, ')
+          ..write('shoulderClearingPain: $shoulderClearingPain, ')
+          ..write('extensionClearingPain: $extensionClearingPain, ')
+          ..write('flexionClearingPain: $flexionClearingPain, ')
+          ..write('notes: $notes')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    athleteId,
+    screenedOn,
+    deepSquat,
+    hurdleStepL,
+    hurdleStepR,
+    inlineLungeL,
+    inlineLungeR,
+    shoulderMobilityL,
+    shoulderMobilityR,
+    aslrL,
+    aslrR,
+    trunkStabilityPushUp,
+    rotaryStabilityL,
+    rotaryStabilityR,
+    shoulderClearingPain,
+    extensionClearingPain,
+    flexionClearingPain,
+    notes,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is FmsScreen &&
+          other.id == this.id &&
+          other.athleteId == this.athleteId &&
+          other.screenedOn == this.screenedOn &&
+          other.deepSquat == this.deepSquat &&
+          other.hurdleStepL == this.hurdleStepL &&
+          other.hurdleStepR == this.hurdleStepR &&
+          other.inlineLungeL == this.inlineLungeL &&
+          other.inlineLungeR == this.inlineLungeR &&
+          other.shoulderMobilityL == this.shoulderMobilityL &&
+          other.shoulderMobilityR == this.shoulderMobilityR &&
+          other.aslrL == this.aslrL &&
+          other.aslrR == this.aslrR &&
+          other.trunkStabilityPushUp == this.trunkStabilityPushUp &&
+          other.rotaryStabilityL == this.rotaryStabilityL &&
+          other.rotaryStabilityR == this.rotaryStabilityR &&
+          other.shoulderClearingPain == this.shoulderClearingPain &&
+          other.extensionClearingPain == this.extensionClearingPain &&
+          other.flexionClearingPain == this.flexionClearingPain &&
+          other.notes == this.notes);
+}
+
+class FmsScreensCompanion extends UpdateCompanion<FmsScreen> {
+  final Value<int> id;
+  final Value<int> athleteId;
+  final Value<DateTime> screenedOn;
+  final Value<int> deepSquat;
+  final Value<int> hurdleStepL;
+  final Value<int> hurdleStepR;
+  final Value<int> inlineLungeL;
+  final Value<int> inlineLungeR;
+  final Value<int> shoulderMobilityL;
+  final Value<int> shoulderMobilityR;
+  final Value<int> aslrL;
+  final Value<int> aslrR;
+  final Value<int> trunkStabilityPushUp;
+  final Value<int> rotaryStabilityL;
+  final Value<int> rotaryStabilityR;
+  final Value<bool> shoulderClearingPain;
+  final Value<bool> extensionClearingPain;
+  final Value<bool> flexionClearingPain;
+  final Value<String> notes;
+  const FmsScreensCompanion({
+    this.id = const Value.absent(),
+    this.athleteId = const Value.absent(),
+    this.screenedOn = const Value.absent(),
+    this.deepSquat = const Value.absent(),
+    this.hurdleStepL = const Value.absent(),
+    this.hurdleStepR = const Value.absent(),
+    this.inlineLungeL = const Value.absent(),
+    this.inlineLungeR = const Value.absent(),
+    this.shoulderMobilityL = const Value.absent(),
+    this.shoulderMobilityR = const Value.absent(),
+    this.aslrL = const Value.absent(),
+    this.aslrR = const Value.absent(),
+    this.trunkStabilityPushUp = const Value.absent(),
+    this.rotaryStabilityL = const Value.absent(),
+    this.rotaryStabilityR = const Value.absent(),
+    this.shoulderClearingPain = const Value.absent(),
+    this.extensionClearingPain = const Value.absent(),
+    this.flexionClearingPain = const Value.absent(),
+    this.notes = const Value.absent(),
+  });
+  FmsScreensCompanion.insert({
+    this.id = const Value.absent(),
+    required int athleteId,
+    required DateTime screenedOn,
+    required int deepSquat,
+    required int hurdleStepL,
+    required int hurdleStepR,
+    required int inlineLungeL,
+    required int inlineLungeR,
+    required int shoulderMobilityL,
+    required int shoulderMobilityR,
+    required int aslrL,
+    required int aslrR,
+    required int trunkStabilityPushUp,
+    required int rotaryStabilityL,
+    required int rotaryStabilityR,
+    this.shoulderClearingPain = const Value.absent(),
+    this.extensionClearingPain = const Value.absent(),
+    this.flexionClearingPain = const Value.absent(),
+    this.notes = const Value.absent(),
+  }) : athleteId = Value(athleteId),
+       screenedOn = Value(screenedOn),
+       deepSquat = Value(deepSquat),
+       hurdleStepL = Value(hurdleStepL),
+       hurdleStepR = Value(hurdleStepR),
+       inlineLungeL = Value(inlineLungeL),
+       inlineLungeR = Value(inlineLungeR),
+       shoulderMobilityL = Value(shoulderMobilityL),
+       shoulderMobilityR = Value(shoulderMobilityR),
+       aslrL = Value(aslrL),
+       aslrR = Value(aslrR),
+       trunkStabilityPushUp = Value(trunkStabilityPushUp),
+       rotaryStabilityL = Value(rotaryStabilityL),
+       rotaryStabilityR = Value(rotaryStabilityR);
+  static Insertable<FmsScreen> custom({
+    Expression<int>? id,
+    Expression<int>? athleteId,
+    Expression<DateTime>? screenedOn,
+    Expression<int>? deepSquat,
+    Expression<int>? hurdleStepL,
+    Expression<int>? hurdleStepR,
+    Expression<int>? inlineLungeL,
+    Expression<int>? inlineLungeR,
+    Expression<int>? shoulderMobilityL,
+    Expression<int>? shoulderMobilityR,
+    Expression<int>? aslrL,
+    Expression<int>? aslrR,
+    Expression<int>? trunkStabilityPushUp,
+    Expression<int>? rotaryStabilityL,
+    Expression<int>? rotaryStabilityR,
+    Expression<bool>? shoulderClearingPain,
+    Expression<bool>? extensionClearingPain,
+    Expression<bool>? flexionClearingPain,
+    Expression<String>? notes,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (athleteId != null) 'athlete_id': athleteId,
+      if (screenedOn != null) 'screened_on': screenedOn,
+      if (deepSquat != null) 'deep_squat': deepSquat,
+      if (hurdleStepL != null) 'hurdle_step_l': hurdleStepL,
+      if (hurdleStepR != null) 'hurdle_step_r': hurdleStepR,
+      if (inlineLungeL != null) 'inline_lunge_l': inlineLungeL,
+      if (inlineLungeR != null) 'inline_lunge_r': inlineLungeR,
+      if (shoulderMobilityL != null) 'shoulder_mobility_l': shoulderMobilityL,
+      if (shoulderMobilityR != null) 'shoulder_mobility_r': shoulderMobilityR,
+      if (aslrL != null) 'aslr_l': aslrL,
+      if (aslrR != null) 'aslr_r': aslrR,
+      if (trunkStabilityPushUp != null)
+        'trunk_stability_push_up': trunkStabilityPushUp,
+      if (rotaryStabilityL != null) 'rotary_stability_l': rotaryStabilityL,
+      if (rotaryStabilityR != null) 'rotary_stability_r': rotaryStabilityR,
+      if (shoulderClearingPain != null)
+        'shoulder_clearing_pain': shoulderClearingPain,
+      if (extensionClearingPain != null)
+        'extension_clearing_pain': extensionClearingPain,
+      if (flexionClearingPain != null)
+        'flexion_clearing_pain': flexionClearingPain,
+      if (notes != null) 'notes': notes,
+    });
+  }
+
+  FmsScreensCompanion copyWith({
+    Value<int>? id,
+    Value<int>? athleteId,
+    Value<DateTime>? screenedOn,
+    Value<int>? deepSquat,
+    Value<int>? hurdleStepL,
+    Value<int>? hurdleStepR,
+    Value<int>? inlineLungeL,
+    Value<int>? inlineLungeR,
+    Value<int>? shoulderMobilityL,
+    Value<int>? shoulderMobilityR,
+    Value<int>? aslrL,
+    Value<int>? aslrR,
+    Value<int>? trunkStabilityPushUp,
+    Value<int>? rotaryStabilityL,
+    Value<int>? rotaryStabilityR,
+    Value<bool>? shoulderClearingPain,
+    Value<bool>? extensionClearingPain,
+    Value<bool>? flexionClearingPain,
+    Value<String>? notes,
+  }) {
+    return FmsScreensCompanion(
+      id: id ?? this.id,
+      athleteId: athleteId ?? this.athleteId,
+      screenedOn: screenedOn ?? this.screenedOn,
+      deepSquat: deepSquat ?? this.deepSquat,
+      hurdleStepL: hurdleStepL ?? this.hurdleStepL,
+      hurdleStepR: hurdleStepR ?? this.hurdleStepR,
+      inlineLungeL: inlineLungeL ?? this.inlineLungeL,
+      inlineLungeR: inlineLungeR ?? this.inlineLungeR,
+      shoulderMobilityL: shoulderMobilityL ?? this.shoulderMobilityL,
+      shoulderMobilityR: shoulderMobilityR ?? this.shoulderMobilityR,
+      aslrL: aslrL ?? this.aslrL,
+      aslrR: aslrR ?? this.aslrR,
+      trunkStabilityPushUp: trunkStabilityPushUp ?? this.trunkStabilityPushUp,
+      rotaryStabilityL: rotaryStabilityL ?? this.rotaryStabilityL,
+      rotaryStabilityR: rotaryStabilityR ?? this.rotaryStabilityR,
+      shoulderClearingPain: shoulderClearingPain ?? this.shoulderClearingPain,
+      extensionClearingPain:
+          extensionClearingPain ?? this.extensionClearingPain,
+      flexionClearingPain: flexionClearingPain ?? this.flexionClearingPain,
+      notes: notes ?? this.notes,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (athleteId.present) {
+      map['athlete_id'] = Variable<int>(athleteId.value);
+    }
+    if (screenedOn.present) {
+      map['screened_on'] = Variable<DateTime>(screenedOn.value);
+    }
+    if (deepSquat.present) {
+      map['deep_squat'] = Variable<int>(deepSquat.value);
+    }
+    if (hurdleStepL.present) {
+      map['hurdle_step_l'] = Variable<int>(hurdleStepL.value);
+    }
+    if (hurdleStepR.present) {
+      map['hurdle_step_r'] = Variable<int>(hurdleStepR.value);
+    }
+    if (inlineLungeL.present) {
+      map['inline_lunge_l'] = Variable<int>(inlineLungeL.value);
+    }
+    if (inlineLungeR.present) {
+      map['inline_lunge_r'] = Variable<int>(inlineLungeR.value);
+    }
+    if (shoulderMobilityL.present) {
+      map['shoulder_mobility_l'] = Variable<int>(shoulderMobilityL.value);
+    }
+    if (shoulderMobilityR.present) {
+      map['shoulder_mobility_r'] = Variable<int>(shoulderMobilityR.value);
+    }
+    if (aslrL.present) {
+      map['aslr_l'] = Variable<int>(aslrL.value);
+    }
+    if (aslrR.present) {
+      map['aslr_r'] = Variable<int>(aslrR.value);
+    }
+    if (trunkStabilityPushUp.present) {
+      map['trunk_stability_push_up'] = Variable<int>(
+        trunkStabilityPushUp.value,
+      );
+    }
+    if (rotaryStabilityL.present) {
+      map['rotary_stability_l'] = Variable<int>(rotaryStabilityL.value);
+    }
+    if (rotaryStabilityR.present) {
+      map['rotary_stability_r'] = Variable<int>(rotaryStabilityR.value);
+    }
+    if (shoulderClearingPain.present) {
+      map['shoulder_clearing_pain'] = Variable<bool>(
+        shoulderClearingPain.value,
+      );
+    }
+    if (extensionClearingPain.present) {
+      map['extension_clearing_pain'] = Variable<bool>(
+        extensionClearingPain.value,
+      );
+    }
+    if (flexionClearingPain.present) {
+      map['flexion_clearing_pain'] = Variable<bool>(flexionClearingPain.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FmsScreensCompanion(')
+          ..write('id: $id, ')
+          ..write('athleteId: $athleteId, ')
+          ..write('screenedOn: $screenedOn, ')
+          ..write('deepSquat: $deepSquat, ')
+          ..write('hurdleStepL: $hurdleStepL, ')
+          ..write('hurdleStepR: $hurdleStepR, ')
+          ..write('inlineLungeL: $inlineLungeL, ')
+          ..write('inlineLungeR: $inlineLungeR, ')
+          ..write('shoulderMobilityL: $shoulderMobilityL, ')
+          ..write('shoulderMobilityR: $shoulderMobilityR, ')
+          ..write('aslrL: $aslrL, ')
+          ..write('aslrR: $aslrR, ')
+          ..write('trunkStabilityPushUp: $trunkStabilityPushUp, ')
+          ..write('rotaryStabilityL: $rotaryStabilityL, ')
+          ..write('rotaryStabilityR: $rotaryStabilityR, ')
+          ..write('shoulderClearingPain: $shoulderClearingPain, ')
+          ..write('extensionClearingPain: $extensionClearingPain, ')
+          ..write('flexionClearingPain: $flexionClearingPain, ')
+          ..write('notes: $notes')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $AppSettingsTable appSettings = $AppSettingsTable(this);
+  late final $AthletesTable athletes = $AthletesTable(this);
+  late final $TestResultsTable testResults = $TestResultsTable(this);
+  late final $FmsScreensTable fmsScreens = $FmsScreensTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
-  List<DatabaseSchemaEntity> get allSchemaEntities => [appSettings];
+  List<DatabaseSchemaEntity> get allSchemaEntities => [
+    appSettings,
+    athletes,
+    testResults,
+    fmsScreens,
+  ];
+  @override
+  StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'athletes',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('test_results', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'athletes',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('fms_screens', kind: UpdateKind.delete)],
+    ),
+  ]);
 }
 
 typedef $$AppSettingsTableCreateCompanionBuilder =
@@ -369,10 +2864,1582 @@ typedef $$AppSettingsTableProcessedTableManager =
       AppSetting,
       PrefetchHooks Function()
     >;
+typedef $$AthletesTableCreateCompanionBuilder = AthletesCompanion Function({
+  Value<int> id,
+  required String firstName,
+  required String lastName,
+  Value<DateTime?> birthDate,
+  Value<String> sportId,
+  Value<String> positions,
+  Value<String?> bats,
+  Value<String?> throws,
+  Value<String> team,
+  Value<String> school,
+  Value<String> phone,
+  Value<String> email,
+  Value<String> guardianName,
+  Value<String> guardianPhone,
+  Value<String> guardianEmail,
+  Value<String> notes,
+  Value<bool> archived,
+  Value<DateTime> createdAt,
+});
+typedef $$AthletesTableUpdateCompanionBuilder = AthletesCompanion Function({
+  Value<int> id,
+  Value<String> firstName,
+  Value<String> lastName,
+  Value<DateTime?> birthDate,
+  Value<String> sportId,
+  Value<String> positions,
+  Value<String?> bats,
+  Value<String?> throws,
+  Value<String> team,
+  Value<String> school,
+  Value<String> phone,
+  Value<String> email,
+  Value<String> guardianName,
+  Value<String> guardianPhone,
+  Value<String> guardianEmail,
+  Value<String> notes,
+  Value<bool> archived,
+  Value<DateTime> createdAt,
+});
+
+final class $$AthletesTableReferences
+    extends BaseReferences<_$AppDatabase, $AthletesTable, Athlete> {
+  $$AthletesTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static MultiTypedResultKey<$TestResultsTable, List<TestResult>>
+  _testResultsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.testResults,
+    aliasName: 'athletes__id__test_results__athlete_id',
+  );
+
+  $$TestResultsTableProcessedTableManager get testResultsRefs {
+    final manager = $$TestResultsTableTableManager(
+      $_db,
+      $_db.testResults,
+    ).filter((f) => f.athleteId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_testResultsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$FmsScreensTable, List<FmsScreen>>
+  _fmsScreensRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.fmsScreens,
+    aliasName: 'athletes__id__fms_screens__athlete_id',
+  );
+
+  $$FmsScreensTableProcessedTableManager get fmsScreensRefs {
+    final manager = $$FmsScreensTableTableManager(
+      $_db,
+      $_db.fmsScreens,
+    ).filter((f) => f.athleteId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_fmsScreensRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$AthletesTableFilterComposer
+    extends Composer<_$AppDatabase, $AthletesTable> {
+  $$AthletesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get firstName => $composableBuilder(
+    column: $table.firstName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get lastName => $composableBuilder(
+    column: $table.lastName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get birthDate => $composableBuilder(
+    column: $table.birthDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sportId => $composableBuilder(
+    column: $table.sportId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get positions => $composableBuilder(
+    column: $table.positions,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get bats => $composableBuilder(
+    column: $table.bats,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get throws => $composableBuilder(
+    column: $table.throws,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get team => $composableBuilder(
+    column: $table.team,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get school => $composableBuilder(
+    column: $table.school,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get phone => $composableBuilder(
+    column: $table.phone,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get email => $composableBuilder(
+    column: $table.email,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get guardianName => $composableBuilder(
+    column: $table.guardianName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get guardianPhone => $composableBuilder(
+    column: $table.guardianPhone,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get guardianEmail => $composableBuilder(
+    column: $table.guardianEmail,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get archived => $composableBuilder(
+    column: $table.archived,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> testResultsRefs(
+    Expression<bool> Function($$TestResultsTableFilterComposer f) f,
+  ) {
+    final $$TestResultsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.testResults,
+      getReferencedColumn: (t) => t.athleteId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$TestResultsTableFilterComposer(
+            $db: $db,
+            $table: $db.testResults,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> fmsScreensRefs(
+    Expression<bool> Function($$FmsScreensTableFilterComposer f) f,
+  ) {
+    final $$FmsScreensTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.fmsScreens,
+      getReferencedColumn: (t) => t.athleteId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$FmsScreensTableFilterComposer(
+            $db: $db,
+            $table: $db.fmsScreens,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$AthletesTableOrderingComposer
+    extends Composer<_$AppDatabase, $AthletesTable> {
+  $$AthletesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get firstName => $composableBuilder(
+    column: $table.firstName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get lastName => $composableBuilder(
+    column: $table.lastName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get birthDate => $composableBuilder(
+    column: $table.birthDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sportId => $composableBuilder(
+    column: $table.sportId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get positions => $composableBuilder(
+    column: $table.positions,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get bats => $composableBuilder(
+    column: $table.bats,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get throws => $composableBuilder(
+    column: $table.throws,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get team => $composableBuilder(
+    column: $table.team,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get school => $composableBuilder(
+    column: $table.school,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get phone => $composableBuilder(
+    column: $table.phone,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get email => $composableBuilder(
+    column: $table.email,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get guardianName => $composableBuilder(
+    column: $table.guardianName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get guardianPhone => $composableBuilder(
+    column: $table.guardianPhone,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get guardianEmail => $composableBuilder(
+    column: $table.guardianEmail,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get archived => $composableBuilder(
+    column: $table.archived,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$AthletesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $AthletesTable> {
+  $$AthletesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get firstName =>
+      $composableBuilder(column: $table.firstName, builder: (column) => column);
+
+  GeneratedColumn<String> get lastName =>
+      $composableBuilder(column: $table.lastName, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get birthDate =>
+      $composableBuilder(column: $table.birthDate, builder: (column) => column);
+
+  GeneratedColumn<String> get sportId =>
+      $composableBuilder(column: $table.sportId, builder: (column) => column);
+
+  GeneratedColumn<String> get positions =>
+      $composableBuilder(column: $table.positions, builder: (column) => column);
+
+  GeneratedColumn<String> get bats =>
+      $composableBuilder(column: $table.bats, builder: (column) => column);
+
+  GeneratedColumn<String> get throws =>
+      $composableBuilder(column: $table.throws, builder: (column) => column);
+
+  GeneratedColumn<String> get team =>
+      $composableBuilder(column: $table.team, builder: (column) => column);
+
+  GeneratedColumn<String> get school =>
+      $composableBuilder(column: $table.school, builder: (column) => column);
+
+  GeneratedColumn<String> get phone =>
+      $composableBuilder(column: $table.phone, builder: (column) => column);
+
+  GeneratedColumn<String> get email =>
+      $composableBuilder(column: $table.email, builder: (column) => column);
+
+  GeneratedColumn<String> get guardianName => $composableBuilder(
+    column: $table.guardianName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get guardianPhone => $composableBuilder(
+    column: $table.guardianPhone,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get guardianEmail => $composableBuilder(
+    column: $table.guardianEmail,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<bool> get archived =>
+      $composableBuilder(column: $table.archived, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  Expression<T> testResultsRefs<T extends Object>(
+    Expression<T> Function($$TestResultsTableAnnotationComposer a) f,
+  ) {
+    final $$TestResultsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.testResults,
+      getReferencedColumn: (t) => t.athleteId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$TestResultsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.testResults,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> fmsScreensRefs<T extends Object>(
+    Expression<T> Function($$FmsScreensTableAnnotationComposer a) f,
+  ) {
+    final $$FmsScreensTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.fmsScreens,
+      getReferencedColumn: (t) => t.athleteId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$FmsScreensTableAnnotationComposer(
+            $db: $db,
+            $table: $db.fmsScreens,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$AthletesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $AthletesTable,
+          Athlete,
+          $$AthletesTableFilterComposer,
+          $$AthletesTableOrderingComposer,
+          $$AthletesTableAnnotationComposer,
+          $$AthletesTableCreateCompanionBuilder,
+          $$AthletesTableUpdateCompanionBuilder,
+          (Athlete, $$AthletesTableReferences),
+          Athlete,
+          PrefetchHooks Function({bool testResultsRefs, bool fmsScreensRefs})
+        > {
+  $$AthletesTableTableManager(_$AppDatabase db, $AthletesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AthletesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AthletesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AthletesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> firstName = const Value.absent(),
+                Value<String> lastName = const Value.absent(),
+                Value<DateTime?> birthDate = const Value.absent(),
+                Value<String> sportId = const Value.absent(),
+                Value<String> positions = const Value.absent(),
+                Value<String?> bats = const Value.absent(),
+                Value<String?> throws = const Value.absent(),
+                Value<String> team = const Value.absent(),
+                Value<String> school = const Value.absent(),
+                Value<String> phone = const Value.absent(),
+                Value<String> email = const Value.absent(),
+                Value<String> guardianName = const Value.absent(),
+                Value<String> guardianPhone = const Value.absent(),
+                Value<String> guardianEmail = const Value.absent(),
+                Value<String> notes = const Value.absent(),
+                Value<bool> archived = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+              }) => AthletesCompanion(
+                id: id,
+                firstName: firstName,
+                lastName: lastName,
+                birthDate: birthDate,
+                sportId: sportId,
+                positions: positions,
+                bats: bats,
+                throws: throws,
+                team: team,
+                school: school,
+                phone: phone,
+                email: email,
+                guardianName: guardianName,
+                guardianPhone: guardianPhone,
+                guardianEmail: guardianEmail,
+                notes: notes,
+                archived: archived,
+                createdAt: createdAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String firstName,
+                required String lastName,
+                Value<DateTime?> birthDate = const Value.absent(),
+                Value<String> sportId = const Value.absent(),
+                Value<String> positions = const Value.absent(),
+                Value<String?> bats = const Value.absent(),
+                Value<String?> throws = const Value.absent(),
+                Value<String> team = const Value.absent(),
+                Value<String> school = const Value.absent(),
+                Value<String> phone = const Value.absent(),
+                Value<String> email = const Value.absent(),
+                Value<String> guardianName = const Value.absent(),
+                Value<String> guardianPhone = const Value.absent(),
+                Value<String> guardianEmail = const Value.absent(),
+                Value<String> notes = const Value.absent(),
+                Value<bool> archived = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+              }) => AthletesCompanion.insert(
+                id: id,
+                firstName: firstName,
+                lastName: lastName,
+                birthDate: birthDate,
+                sportId: sportId,
+                positions: positions,
+                bats: bats,
+                throws: throws,
+                team: team,
+                school: school,
+                phone: phone,
+                email: email,
+                guardianName: guardianName,
+                guardianPhone: guardianPhone,
+                guardianEmail: guardianEmail,
+                notes: notes,
+                archived: archived,
+                createdAt: createdAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$AthletesTable, Athlete>(table),
+                  $$AthletesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({testResultsRefs = false, fmsScreensRefs = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (testResultsRefs) db.testResults,
+                    if (fmsScreensRefs) db.fmsScreens,
+                  ],
+                  addJoins: null,
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (testResultsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          Athlete,
+                          $AthletesTable,
+                          TestResult,
+                          $TestResultsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$AthletesTableReferences
+                              ._testResultsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$AthletesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).testResultsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'athlete_id',
+                          typedResults: items,
+                        ),
+                      if (fmsScreensRefs)
+                        await $_getPrefetchedDataByColumns<
+                          Athlete,
+                          $AthletesTable,
+                          FmsScreen,
+                          $FmsScreensTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$AthletesTableReferences
+                              ._fmsScreensRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$AthletesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).fmsScreensRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'athlete_id',
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$AthletesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $AthletesTable,
+      Athlete,
+      $$AthletesTableFilterComposer,
+      $$AthletesTableOrderingComposer,
+      $$AthletesTableAnnotationComposer,
+      $$AthletesTableCreateCompanionBuilder,
+      $$AthletesTableUpdateCompanionBuilder,
+      (Athlete, $$AthletesTableReferences),
+      Athlete,
+      PrefetchHooks Function({bool testResultsRefs, bool fmsScreensRefs})
+    >;
+typedef $$TestResultsTableCreateCompanionBuilder =
+    TestResultsCompanion Function({
+      Value<int> id,
+      required int athleteId,
+      required String testId,
+      required double value,
+      required DateTime testedOn,
+      Value<String> note,
+    });
+typedef $$TestResultsTableUpdateCompanionBuilder =
+    TestResultsCompanion Function({
+      Value<int> id,
+      Value<int> athleteId,
+      Value<String> testId,
+      Value<double> value,
+      Value<DateTime> testedOn,
+      Value<String> note,
+    });
+
+final class $$TestResultsTableReferences
+    extends BaseReferences<_$AppDatabase, $TestResultsTable, TestResult> {
+  $$TestResultsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $AthletesTable _athleteIdTable(_$AppDatabase db) =>
+      db.athletes.createAlias('test_results__athlete_id__athletes__id');
+
+  $$AthletesTableProcessedTableManager get athleteId {
+    final $_column = $_itemColumn<int>('athlete_id')!;
+
+    final manager = $$AthletesTableTableManager(
+      $_db,
+      $_db.athletes,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_athleteIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$TestResultsTableFilterComposer
+    extends Composer<_$AppDatabase, $TestResultsTable> {
+  $$TestResultsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get testId => $composableBuilder(
+    column: $table.testId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get value => $composableBuilder(
+    column: $table.value,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get testedOn => $composableBuilder(
+    column: $table.testedOn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$AthletesTableFilterComposer get athleteId {
+    final $$AthletesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.athleteId,
+      referencedTable: $db.athletes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AthletesTableFilterComposer(
+            $db: $db,
+            $table: $db.athletes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$TestResultsTableOrderingComposer
+    extends Composer<_$AppDatabase, $TestResultsTable> {
+  $$TestResultsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get testId => $composableBuilder(
+    column: $table.testId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get value => $composableBuilder(
+    column: $table.value,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get testedOn => $composableBuilder(
+    column: $table.testedOn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$AthletesTableOrderingComposer get athleteId {
+    final $$AthletesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.athleteId,
+      referencedTable: $db.athletes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AthletesTableOrderingComposer(
+            $db: $db,
+            $table: $db.athletes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$TestResultsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $TestResultsTable> {
+  $$TestResultsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get testId =>
+      $composableBuilder(column: $table.testId, builder: (column) => column);
+
+  GeneratedColumn<double> get value =>
+      $composableBuilder(column: $table.value, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get testedOn =>
+      $composableBuilder(column: $table.testedOn, builder: (column) => column);
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  $$AthletesTableAnnotationComposer get athleteId {
+    final $$AthletesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.athleteId,
+      referencedTable: $db.athletes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AthletesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.athletes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$TestResultsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $TestResultsTable,
+          TestResult,
+          $$TestResultsTableFilterComposer,
+          $$TestResultsTableOrderingComposer,
+          $$TestResultsTableAnnotationComposer,
+          $$TestResultsTableCreateCompanionBuilder,
+          $$TestResultsTableUpdateCompanionBuilder,
+          (TestResult, $$TestResultsTableReferences),
+          TestResult,
+          PrefetchHooks Function({bool athleteId})
+        > {
+  $$TestResultsTableTableManager(_$AppDatabase db, $TestResultsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$TestResultsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$TestResultsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$TestResultsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> athleteId = const Value.absent(),
+                Value<String> testId = const Value.absent(),
+                Value<double> value = const Value.absent(),
+                Value<DateTime> testedOn = const Value.absent(),
+                Value<String> note = const Value.absent(),
+              }) => TestResultsCompanion(
+                id: id,
+                athleteId: athleteId,
+                testId: testId,
+                value: value,
+                testedOn: testedOn,
+                note: note,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int athleteId,
+                required String testId,
+                required double value,
+                required DateTime testedOn,
+                Value<String> note = const Value.absent(),
+              }) => TestResultsCompanion.insert(
+                id: id,
+                athleteId: athleteId,
+                testId: testId,
+                value: value,
+                testedOn: testedOn,
+                note: note,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$TestResultsTable, TestResult>(table),
+                  $$TestResultsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({athleteId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (athleteId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.athleteId,
+                        referencedTable: $$TestResultsTableReferences
+                            ._athleteIdTable(db),
+                        referencedColumn: $$TestResultsTableReferences
+                            ._athleteIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$TestResultsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $TestResultsTable,
+      TestResult,
+      $$TestResultsTableFilterComposer,
+      $$TestResultsTableOrderingComposer,
+      $$TestResultsTableAnnotationComposer,
+      $$TestResultsTableCreateCompanionBuilder,
+      $$TestResultsTableUpdateCompanionBuilder,
+      (TestResult, $$TestResultsTableReferences),
+      TestResult,
+      PrefetchHooks Function({bool athleteId})
+    >;
+typedef $$FmsScreensTableCreateCompanionBuilder = FmsScreensCompanion Function({
+  Value<int> id,
+  required int athleteId,
+  required DateTime screenedOn,
+  required int deepSquat,
+  required int hurdleStepL,
+  required int hurdleStepR,
+  required int inlineLungeL,
+  required int inlineLungeR,
+  required int shoulderMobilityL,
+  required int shoulderMobilityR,
+  required int aslrL,
+  required int aslrR,
+  required int trunkStabilityPushUp,
+  required int rotaryStabilityL,
+  required int rotaryStabilityR,
+  Value<bool> shoulderClearingPain,
+  Value<bool> extensionClearingPain,
+  Value<bool> flexionClearingPain,
+  Value<String> notes,
+});
+typedef $$FmsScreensTableUpdateCompanionBuilder = FmsScreensCompanion Function({
+  Value<int> id,
+  Value<int> athleteId,
+  Value<DateTime> screenedOn,
+  Value<int> deepSquat,
+  Value<int> hurdleStepL,
+  Value<int> hurdleStepR,
+  Value<int> inlineLungeL,
+  Value<int> inlineLungeR,
+  Value<int> shoulderMobilityL,
+  Value<int> shoulderMobilityR,
+  Value<int> aslrL,
+  Value<int> aslrR,
+  Value<int> trunkStabilityPushUp,
+  Value<int> rotaryStabilityL,
+  Value<int> rotaryStabilityR,
+  Value<bool> shoulderClearingPain,
+  Value<bool> extensionClearingPain,
+  Value<bool> flexionClearingPain,
+  Value<String> notes,
+});
+
+final class $$FmsScreensTableReferences
+    extends BaseReferences<_$AppDatabase, $FmsScreensTable, FmsScreen> {
+  $$FmsScreensTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $AthletesTable _athleteIdTable(_$AppDatabase db) =>
+      db.athletes.createAlias('fms_screens__athlete_id__athletes__id');
+
+  $$AthletesTableProcessedTableManager get athleteId {
+    final $_column = $_itemColumn<int>('athlete_id')!;
+
+    final manager = $$AthletesTableTableManager(
+      $_db,
+      $_db.athletes,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_athleteIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$FmsScreensTableFilterComposer
+    extends Composer<_$AppDatabase, $FmsScreensTable> {
+  $$FmsScreensTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get screenedOn => $composableBuilder(
+    column: $table.screenedOn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get deepSquat => $composableBuilder(
+    column: $table.deepSquat,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get hurdleStepL => $composableBuilder(
+    column: $table.hurdleStepL,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get hurdleStepR => $composableBuilder(
+    column: $table.hurdleStepR,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get inlineLungeL => $composableBuilder(
+    column: $table.inlineLungeL,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get inlineLungeR => $composableBuilder(
+    column: $table.inlineLungeR,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get shoulderMobilityL => $composableBuilder(
+    column: $table.shoulderMobilityL,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get shoulderMobilityR => $composableBuilder(
+    column: $table.shoulderMobilityR,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get aslrL => $composableBuilder(
+    column: $table.aslrL,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get aslrR => $composableBuilder(
+    column: $table.aslrR,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get trunkStabilityPushUp => $composableBuilder(
+    column: $table.trunkStabilityPushUp,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get rotaryStabilityL => $composableBuilder(
+    column: $table.rotaryStabilityL,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get rotaryStabilityR => $composableBuilder(
+    column: $table.rotaryStabilityR,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get shoulderClearingPain => $composableBuilder(
+    column: $table.shoulderClearingPain,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get extensionClearingPain => $composableBuilder(
+    column: $table.extensionClearingPain,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get flexionClearingPain => $composableBuilder(
+    column: $table.flexionClearingPain,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$AthletesTableFilterComposer get athleteId {
+    final $$AthletesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.athleteId,
+      referencedTable: $db.athletes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AthletesTableFilterComposer(
+            $db: $db,
+            $table: $db.athletes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$FmsScreensTableOrderingComposer
+    extends Composer<_$AppDatabase, $FmsScreensTable> {
+  $$FmsScreensTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get screenedOn => $composableBuilder(
+    column: $table.screenedOn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get deepSquat => $composableBuilder(
+    column: $table.deepSquat,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get hurdleStepL => $composableBuilder(
+    column: $table.hurdleStepL,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get hurdleStepR => $composableBuilder(
+    column: $table.hurdleStepR,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get inlineLungeL => $composableBuilder(
+    column: $table.inlineLungeL,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get inlineLungeR => $composableBuilder(
+    column: $table.inlineLungeR,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get shoulderMobilityL => $composableBuilder(
+    column: $table.shoulderMobilityL,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get shoulderMobilityR => $composableBuilder(
+    column: $table.shoulderMobilityR,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get aslrL => $composableBuilder(
+    column: $table.aslrL,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get aslrR => $composableBuilder(
+    column: $table.aslrR,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get trunkStabilityPushUp => $composableBuilder(
+    column: $table.trunkStabilityPushUp,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get rotaryStabilityL => $composableBuilder(
+    column: $table.rotaryStabilityL,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get rotaryStabilityR => $composableBuilder(
+    column: $table.rotaryStabilityR,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get shoulderClearingPain => $composableBuilder(
+    column: $table.shoulderClearingPain,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get extensionClearingPain => $composableBuilder(
+    column: $table.extensionClearingPain,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get flexionClearingPain => $composableBuilder(
+    column: $table.flexionClearingPain,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$AthletesTableOrderingComposer get athleteId {
+    final $$AthletesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.athleteId,
+      referencedTable: $db.athletes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AthletesTableOrderingComposer(
+            $db: $db,
+            $table: $db.athletes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$FmsScreensTableAnnotationComposer
+    extends Composer<_$AppDatabase, $FmsScreensTable> {
+  $$FmsScreensTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get screenedOn => $composableBuilder(
+    column: $table.screenedOn,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get deepSquat =>
+      $composableBuilder(column: $table.deepSquat, builder: (column) => column);
+
+  GeneratedColumn<int> get hurdleStepL => $composableBuilder(
+    column: $table.hurdleStepL,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get hurdleStepR => $composableBuilder(
+    column: $table.hurdleStepR,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get inlineLungeL => $composableBuilder(
+    column: $table.inlineLungeL,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get inlineLungeR => $composableBuilder(
+    column: $table.inlineLungeR,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get shoulderMobilityL => $composableBuilder(
+    column: $table.shoulderMobilityL,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get shoulderMobilityR => $composableBuilder(
+    column: $table.shoulderMobilityR,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get aslrL =>
+      $composableBuilder(column: $table.aslrL, builder: (column) => column);
+
+  GeneratedColumn<int> get aslrR =>
+      $composableBuilder(column: $table.aslrR, builder: (column) => column);
+
+  GeneratedColumn<int> get trunkStabilityPushUp => $composableBuilder(
+    column: $table.trunkStabilityPushUp,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get rotaryStabilityL => $composableBuilder(
+    column: $table.rotaryStabilityL,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get rotaryStabilityR => $composableBuilder(
+    column: $table.rotaryStabilityR,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get shoulderClearingPain => $composableBuilder(
+    column: $table.shoulderClearingPain,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get extensionClearingPain => $composableBuilder(
+    column: $table.extensionClearingPain,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get flexionClearingPain => $composableBuilder(
+    column: $table.flexionClearingPain,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  $$AthletesTableAnnotationComposer get athleteId {
+    final $$AthletesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.athleteId,
+      referencedTable: $db.athletes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AthletesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.athletes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$FmsScreensTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $FmsScreensTable,
+          FmsScreen,
+          $$FmsScreensTableFilterComposer,
+          $$FmsScreensTableOrderingComposer,
+          $$FmsScreensTableAnnotationComposer,
+          $$FmsScreensTableCreateCompanionBuilder,
+          $$FmsScreensTableUpdateCompanionBuilder,
+          (FmsScreen, $$FmsScreensTableReferences),
+          FmsScreen,
+          PrefetchHooks Function({bool athleteId})
+        > {
+  $$FmsScreensTableTableManager(_$AppDatabase db, $FmsScreensTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$FmsScreensTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$FmsScreensTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$FmsScreensTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> athleteId = const Value.absent(),
+                Value<DateTime> screenedOn = const Value.absent(),
+                Value<int> deepSquat = const Value.absent(),
+                Value<int> hurdleStepL = const Value.absent(),
+                Value<int> hurdleStepR = const Value.absent(),
+                Value<int> inlineLungeL = const Value.absent(),
+                Value<int> inlineLungeR = const Value.absent(),
+                Value<int> shoulderMobilityL = const Value.absent(),
+                Value<int> shoulderMobilityR = const Value.absent(),
+                Value<int> aslrL = const Value.absent(),
+                Value<int> aslrR = const Value.absent(),
+                Value<int> trunkStabilityPushUp = const Value.absent(),
+                Value<int> rotaryStabilityL = const Value.absent(),
+                Value<int> rotaryStabilityR = const Value.absent(),
+                Value<bool> shoulderClearingPain = const Value.absent(),
+                Value<bool> extensionClearingPain = const Value.absent(),
+                Value<bool> flexionClearingPain = const Value.absent(),
+                Value<String> notes = const Value.absent(),
+              }) => FmsScreensCompanion(
+                id: id,
+                athleteId: athleteId,
+                screenedOn: screenedOn,
+                deepSquat: deepSquat,
+                hurdleStepL: hurdleStepL,
+                hurdleStepR: hurdleStepR,
+                inlineLungeL: inlineLungeL,
+                inlineLungeR: inlineLungeR,
+                shoulderMobilityL: shoulderMobilityL,
+                shoulderMobilityR: shoulderMobilityR,
+                aslrL: aslrL,
+                aslrR: aslrR,
+                trunkStabilityPushUp: trunkStabilityPushUp,
+                rotaryStabilityL: rotaryStabilityL,
+                rotaryStabilityR: rotaryStabilityR,
+                shoulderClearingPain: shoulderClearingPain,
+                extensionClearingPain: extensionClearingPain,
+                flexionClearingPain: flexionClearingPain,
+                notes: notes,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int athleteId,
+                required DateTime screenedOn,
+                required int deepSquat,
+                required int hurdleStepL,
+                required int hurdleStepR,
+                required int inlineLungeL,
+                required int inlineLungeR,
+                required int shoulderMobilityL,
+                required int shoulderMobilityR,
+                required int aslrL,
+                required int aslrR,
+                required int trunkStabilityPushUp,
+                required int rotaryStabilityL,
+                required int rotaryStabilityR,
+                Value<bool> shoulderClearingPain = const Value.absent(),
+                Value<bool> extensionClearingPain = const Value.absent(),
+                Value<bool> flexionClearingPain = const Value.absent(),
+                Value<String> notes = const Value.absent(),
+              }) => FmsScreensCompanion.insert(
+                id: id,
+                athleteId: athleteId,
+                screenedOn: screenedOn,
+                deepSquat: deepSquat,
+                hurdleStepL: hurdleStepL,
+                hurdleStepR: hurdleStepR,
+                inlineLungeL: inlineLungeL,
+                inlineLungeR: inlineLungeR,
+                shoulderMobilityL: shoulderMobilityL,
+                shoulderMobilityR: shoulderMobilityR,
+                aslrL: aslrL,
+                aslrR: aslrR,
+                trunkStabilityPushUp: trunkStabilityPushUp,
+                rotaryStabilityL: rotaryStabilityL,
+                rotaryStabilityR: rotaryStabilityR,
+                shoulderClearingPain: shoulderClearingPain,
+                extensionClearingPain: extensionClearingPain,
+                flexionClearingPain: flexionClearingPain,
+                notes: notes,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$FmsScreensTable, FmsScreen>(table),
+                  $$FmsScreensTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({athleteId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (athleteId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.athleteId,
+                        referencedTable: $$FmsScreensTableReferences
+                            ._athleteIdTable(db),
+                        referencedColumn: $$FmsScreensTableReferences
+                            ._athleteIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$FmsScreensTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $FmsScreensTable,
+      FmsScreen,
+      $$FmsScreensTableFilterComposer,
+      $$FmsScreensTableOrderingComposer,
+      $$FmsScreensTableAnnotationComposer,
+      $$FmsScreensTableCreateCompanionBuilder,
+      $$FmsScreensTableUpdateCompanionBuilder,
+      (FmsScreen, $$FmsScreensTableReferences),
+      FmsScreen,
+      PrefetchHooks Function({bool athleteId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
   $AppDatabaseManager(this._db);
   $$AppSettingsTableTableManager get appSettings =>
       $$AppSettingsTableTableManager(_db, _db.appSettings);
+  $$AthletesTableTableManager get athletes =>
+      $$AthletesTableTableManager(_db, _db.athletes);
+  $$TestResultsTableTableManager get testResults =>
+      $$TestResultsTableTableManager(_db, _db.testResults);
+  $$FmsScreensTableTableManager get fmsScreens =>
+      $$FmsScreensTableTableManager(_db, _db.fmsScreens);
 }

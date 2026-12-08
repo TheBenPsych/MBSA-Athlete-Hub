@@ -4,7 +4,7 @@ The athlete tracking and training program app for **MBSA (Munoz Baseball Softbal
 
 It runs on **Windows computers** and **Android phones/tablets**. All athlete data is saved **only on your device**. Nothing is sent to the internet.
 
-> **Status:** Early version (Phase 1). The app opens and you can move between screens, but most screens say "Coming soon". See the [roadmap](docs/roadmap.md).
+> **Status:** Version 0.2. Add athletes, record tests (30-yd, 5-10-5, exit velo and more), run an FMS screen and get a 4-week corrective program. Progress charts, full program builder and backups are coming. See the [roadmap](docs/roadmap.md).
 
 ---
 
@@ -33,6 +33,13 @@ No admin password is needed. To uninstall: **Settings → Apps → Installed app
 3. If asked, tap **Settings** and turn on **Allow from this source**, then go back and tap **Install**.
 4. If Google Play Protect warns you, tap **More details → Install anyway**.
 5. Open **MBSA Athlete Hub** from your apps.
+
+## Quick start
+
+1. **Athletes** tab → **Add athlete**. Only first and last name are required.
+2. **Testing** tab → tap a test (for example **30-yd sprint**) → type each athlete's result → **Save**.
+3. **Testing** tab → **FMS movement screen** → pick an athlete → tap a score for each test → **Save and see program**.
+4. Open an athlete to see their best results, personal bests, FMS history and program.
 
 ## Updating
 
