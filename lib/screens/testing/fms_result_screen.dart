@@ -12,6 +12,7 @@ import '../../theme/app_theme.dart';
 import '../../util/format.dart';
 import '../../widgets/common.dart';
 import '../athletes/athlete_detail_screen.dart' show confirmDelete;
+import '../programs/start_program.dart';
 import 'fms_guide_screen.dart';
 
 /// Scores, flags and the corrective program for one screen.
@@ -45,6 +46,12 @@ class FmsResultScreen extends StatelessWidget {
       appBar: AppBar(
         title: Text('FMS · ${athlete.fullName}'),
         actions: [
+          StartProgramButton(
+            athleteId: athlete.id,
+            kind: 'fms',
+            sourceRef: screen.syncId,
+            title: 'FMS corrective program',
+          ),
           IconButton(
             tooltip: 'Print or save program',
             icon: const Icon(Icons.picture_as_pdf_outlined),

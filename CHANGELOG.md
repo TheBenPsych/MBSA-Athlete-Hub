@@ -3,6 +3,17 @@
 All notable changes to MBSA Athlete Hub. The newest version is at the top.
 The release workflow copies the section for each version into the GitHub Release "What's new".
 
+## [0.11.0] - 2026-12-08
+
+### Added
+- **Programs tab is live.** Tap **Start a program**, pick an athlete, then their FMS or skill program. You can also start one with the ▶ button on an FMS or skill result.
+- **Track sessions:** tap **+** after each session (3 a week for 4 weeks). The tab shows each athlete's week and progress, and moves programs to the top when it's time to re-screen or regrade.
+- **Your own drills and notes** on each program.
+- **Backup and restore** in Settings: save a password-locked backup file anywhere you like (USB stick, a folder) and bring it back on any device. Restoring adds and updates records, it never deletes. Settings reminds you if it has been 14 days.
+
+### Changed
+- Your database is upgraded automatically with one new table for programs. Nothing you already saved changes.
+
 ## [0.10.0] - 2026-12-08
 
 ### Added

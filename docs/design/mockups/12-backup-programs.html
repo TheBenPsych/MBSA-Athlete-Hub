@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MBSA backup and programs</title>
+<meta name="claude:search" content="Design Sheet 12 for MBSA Athlete Hub in black, gold and teal: Programs tab with running programs and progress bars, a program page with sessions done and coach drills, and the Settings backup and restore card. Sample names are made up.">
+<style>
+:root{color-scheme:dark;--bg:#0B0B0C;--sf:#141416;--sr:#1C1C1F;--bd:#26262B;--ink:#F5F5F4;--mut:#A1A1AA;--acc:#F5B700;--acc2:#2DD4BF;--ok:#4ADE80;--warn:#FB923C;--page:#050506}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 "Segoe UI",Roboto,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1400px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0 0 8px}
+.lead{color:var(--mut);margin:0 0 6px;max-width:66ch}.sample{color:var(--mut);font-size:13px;margin:0 0 22px}
+.row{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+figure{margin:0;width:min(340px,100%)}
+.dev{background:var(--bg);border:1px solid var(--bd);border-radius:28px;padding:12px;box-shadow:0 20px 50px #0008}
+.scr{background:var(--bg);border-radius:18px;overflow:hidden;position:relative}
+.bar{padding:14px 16px;border-bottom:1px solid var(--bd);font-weight:600}
+.body{padding:14px;display:flex;flex-direction:column;gap:10px}
+.h{font-size:22px;font-weight:700}.m{color:var(--mut);font-size:13px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:12px}
+.li{display:flex;align-items:center;gap:10px}.av{width:34px;height:34px;border-radius:50%;background:var(--sr);display:grid;place-items:center;font-size:12px;color:var(--acc);flex:none}
+.li .t{flex:1}.li b{display:block;font-size:15px}
+.pill{font-size:11px;border-radius:6px;padding:2px 7px;font-weight:600;white-space:nowrap}.wk{background:#2DD4BF26;color:var(--acc2)}.due{background:#F5B70026;color:var(--acc)}
+.pb{display:flex;align-items:center;gap:8px;margin-top:8px}.track{flex:1;height:6px;background:var(--sr);border-radius:4px;overflow:hidden}.fill{height:100%;background:var(--acc)}
+.fab{position:absolute;right:14px;bottom:14px;background:var(--acc);color:#0B0B0C;border-radius:16px;padding:12px 16px;font-weight:700}
+.big{font-size:32px;font-weight:800;color:var(--acc)}.big small{font-size:20px;color:var(--mut);font-weight:400}
+.btns{display:flex;gap:8px}.b{border:1px solid var(--bd);border-radius:10px;padding:6px 12px}.bf{background:var(--acc);color:#0B0B0C;border-radius:10px;padding:6px 12px;font-weight:700}
+.flag{background:#F5B7001f;border:1px solid #F5B70055;border-radius:14px;padding:12px;font-size:14px}
+.ta{background:var(--sr);border:1px solid var(--bd);border-radius:8px;padding:8px;font-size:13px;color:var(--ink);white-space:pre-line}
+.warn{color:var(--warn);font-weight:600;font-size:14px}
+figcaption{color:var(--mut);font-size:13px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="band">
+<h1>Programs you can track, and backups you control</h1>
+<p class="lead">Start a program from an FMS screen or a skill grading, tick off sessions, add your own drills, and get told when it is time to re-check. Plus a password-locked backup file.</p>
+<p class="sample">Sample names are made up.</p>
+<div class="row">
+<figure><div class="dev"><div class="scr" style="min-height:520px"><div class="bar">Programs</div><div class="body">
+<div class="h">Programs</div><div class="m">3 running · 1 ready to re-check</div>
+<div class="card"><div class="li"><span class="av">JR</span><div class="t"><b>Jordan Reyes</b><span class="m">FMS corrective program</span></div><span class="pill due">Re-screen (FMS)</span></div><div class="pb"><div class="track"><div class="fill" style="width:100%"></div></div><span class="m">12/12 sessions</span></div></div>
+<div class="card"><div class="li"><span class="av">MK</span><div class="t"><b>Maya Kim</b><span class="m">Skill development program</span></div><span class="pill wk">Week 2 of 4</span></div><div class="pb"><div class="track"><div class="fill" style="width:42%"></div></div><span class="m">5/12 sessions</span></div></div>
+<div class="card"><div class="li"><span class="av">TB</span><div class="t"><b>Theo Brooks</b><span class="m">FMS corrective program</span></div><span class="pill wk">Week 1 of 4</span></div><div class="pb"><div class="track"><div class="fill" style="width:8%"></div></div><span class="m">1/12 sessions</span></div></div>
+</div><span class="fab">▶ Start a program</span></div></div><figcaption>Programs tab: programs ready to re-check sit at the top.</figcaption></figure>
+
+<figure><div class="dev"><div class="scr"><div class="bar">Maya Kim</div><div class="body">
+<div class="h" style="font-size:19px">Skill development program</div><div class="m">Started Dec 1, 2026 · Week 2 of 4</div>
+<div class="card"><b>Sessions done</b><div class="m">3 a week for 4 weeks. Tap + after each session.</div>
+<div class="li" style="margin-top:6px"><span class="big">5 <small>/ 12</small></span><span style="flex:1"></span><span class="b">−</span><span class="bf">+</span></div>
+<div class="pb"><div class="track"><div class="fill" style="width:42%"></div></div></div></div>
+<div class="b" style="text-align:center">Open the full plan (print from there)</div>
+<div class="card"><b>Your drills and notes</b><div class="ta">Tee work, 3 x 10 middle-away
+Band pull-aparts 2 x 15</div></div>
+</div></div></div><figcaption>Program page: sessions, the full plan, your own drills. When it ends, a gold banner offers the re-screen or regrade.</figcaption></figure>
+
+<figure><div class="dev"><div class="scr"><div class="bar">Settings</div><div class="body">
+<div class="card"><b>Backup and restore</b><div class="m">A password-locked file with everything in the app. Keep it on a USB stick or in a folder you trust.</div>
+<p class="warn" style="margin:8px 0 2px">Last backup: Nov 20, 2026</p><div class="warn" style="font-weight:400">Time for a backup. It takes a few seconds.</div>
+<div class="btns" style="margin-top:10px"><span class="bf">Make a backup</span><span class="b">Restore</span></div></div>
+<div class="flag"><b>Lock the backup</b><br><span class="m">Pick a password for this file. Write it down: without it nobody can open the backup.</span></div>
+</div></div></div><figcaption>Settings: backup reminder after 14 days. Restore adds and updates, never deletes.</figcaption></figure>
+</div></div>
+</body>
+</html>

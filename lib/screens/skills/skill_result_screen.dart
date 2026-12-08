@@ -12,6 +12,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../../util/format.dart';
 import '../../widgets/common.dart';
+import '../programs/start_program.dart';
 
 /// Grades from one session, change since the last one, and the program.
 class SkillResultScreen extends StatelessWidget {
@@ -83,6 +84,13 @@ class _Result extends StatelessWidget {
       appBar: AppBar(
         title: Text('${athlete.firstName}: skill grades'),
         actions: [
+          if (program.drills.isNotEmpty)
+            StartProgramButton(
+              athleteId: athlete.id,
+              kind: 'skill',
+              sourceRef: now.sessionId,
+              title: 'Skill development program',
+            ),
           IconButton(
             tooltip: 'Print or save program',
             icon: const Icon(Icons.picture_as_pdf_outlined),

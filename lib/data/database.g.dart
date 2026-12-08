@@ -7592,6 +7592,855 @@ class ContactLogsCompanion extends UpdateCompanion<ContactLog> {
   }
 }
 
+class $AssignedProgramsTable extends AssignedPrograms
+    with TableInfo<$AssignedProgramsTable, AssignedProgram> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AssignedProgramsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _syncIdMeta = const VerificationMeta('syncId');
+  @override
+  late final GeneratedColumn<String> syncId = GeneratedColumn<String>(
+    'sync_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: newSyncId,
+  );
+  static const VerificationMeta _changedAtMeta = const VerificationMeta(
+    'changedAt',
+  );
+  @override
+  late final GeneratedColumn<int> changedAt = GeneratedColumn<int>(
+    'changed_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    clientDefault: nowMs,
+  );
+  static const VerificationMeta _deletedMeta = const VerificationMeta(
+    'deleted',
+  );
+  @override
+  late final GeneratedColumn<bool> deleted = GeneratedColumn<bool>(
+    'deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("deleted" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _athleteIdMeta = const VerificationMeta(
+    'athleteId',
+  );
+  @override
+  late final GeneratedColumn<int> athleteId = GeneratedColumn<int>(
+    'athlete_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES athletes (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sourceRefMeta = const VerificationMeta(
+    'sourceRef',
+  );
+  @override
+  late final GeneratedColumn<String> sourceRef = GeneratedColumn<String>(
+    'source_ref',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _startedOnMeta = const VerificationMeta(
+    'startedOn',
+  );
+  @override
+  late final GeneratedColumn<DateTime> startedOn = GeneratedColumn<DateTime>(
+    'started_on',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _weeksMeta = const VerificationMeta('weeks');
+  @override
+  late final GeneratedColumn<int> weeks = GeneratedColumn<int>(
+    'weeks',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(4),
+  );
+  static const VerificationMeta _sessionsPerWeekMeta = const VerificationMeta(
+    'sessionsPerWeek',
+  );
+  @override
+  late final GeneratedColumn<int> sessionsPerWeek = GeneratedColumn<int>(
+    'sessions_per_week',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(3),
+  );
+  static const VerificationMeta _sessionsDoneMeta = const VerificationMeta(
+    'sessionsDone',
+  );
+  @override
+  late final GeneratedColumn<int> sessionsDone = GeneratedColumn<int>(
+    'sessions_done',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _finishedOnMeta = const VerificationMeta(
+    'finishedOn',
+  );
+  @override
+  late final GeneratedColumn<DateTime> finishedOn = GeneratedColumn<DateTime>(
+    'finished_on',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _coachDrillsMeta = const VerificationMeta(
+    'coachDrills',
+  );
+  @override
+  late final GeneratedColumn<String> coachDrills = GeneratedColumn<String>(
+    'coach_drills',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    syncId,
+    changedAt,
+    deleted,
+    id,
+    athleteId,
+    kind,
+    sourceRef,
+    title,
+    startedOn,
+    weeks,
+    sessionsPerWeek,
+    sessionsDone,
+    finishedOn,
+    coachDrills,
+    notes,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'assigned_programs';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AssignedProgram> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('sync_id')) {
+      context.handle(
+        _syncIdMeta,
+        syncId.isAcceptableOrUnknown(data['sync_id']!, _syncIdMeta),
+      );
+    }
+    if (data.containsKey('changed_at')) {
+      context.handle(
+        _changedAtMeta,
+        changedAt.isAcceptableOrUnknown(data['changed_at']!, _changedAtMeta),
+      );
+    }
+    if (data.containsKey('deleted')) {
+      context.handle(
+        _deletedMeta,
+        deleted.isAcceptableOrUnknown(data['deleted']!, _deletedMeta),
+      );
+    }
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('athlete_id')) {
+      context.handle(
+        _athleteIdMeta,
+        athleteId.isAcceptableOrUnknown(data['athlete_id']!, _athleteIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_athleteIdMeta);
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('source_ref')) {
+      context.handle(
+        _sourceRefMeta,
+        sourceRef.isAcceptableOrUnknown(data['source_ref']!, _sourceRefMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sourceRefMeta);
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('started_on')) {
+      context.handle(
+        _startedOnMeta,
+        startedOn.isAcceptableOrUnknown(data['started_on']!, _startedOnMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_startedOnMeta);
+    }
+    if (data.containsKey('weeks')) {
+      context.handle(
+        _weeksMeta,
+        weeks.isAcceptableOrUnknown(data['weeks']!, _weeksMeta),
+      );
+    }
+    if (data.containsKey('sessions_per_week')) {
+      context.handle(
+        _sessionsPerWeekMeta,
+        sessionsPerWeek.isAcceptableOrUnknown(
+          data['sessions_per_week']!,
+          _sessionsPerWeekMeta,
+        ),
+      );
+    }
+    if (data.containsKey('sessions_done')) {
+      context.handle(
+        _sessionsDoneMeta,
+        sessionsDone.isAcceptableOrUnknown(
+          data['sessions_done']!,
+          _sessionsDoneMeta,
+        ),
+      );
+    }
+    if (data.containsKey('finished_on')) {
+      context.handle(
+        _finishedOnMeta,
+        finishedOn.isAcceptableOrUnknown(data['finished_on']!, _finishedOnMeta),
+      );
+    }
+    if (data.containsKey('coach_drills')) {
+      context.handle(
+        _coachDrillsMeta,
+        coachDrills.isAcceptableOrUnknown(
+          data['coach_drills']!,
+          _coachDrillsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  AssignedProgram map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AssignedProgram(
+      syncId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sync_id'],
+      )!,
+      changedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}changed_at'],
+      )!,
+      deleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}deleted'],
+      )!,
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      athleteId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}athlete_id'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      sourceRef: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source_ref'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      startedOn: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}started_on'],
+      )!,
+      weeks: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}weeks'],
+      )!,
+      sessionsPerWeek: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sessions_per_week'],
+      )!,
+      sessionsDone: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sessions_done'],
+      )!,
+      finishedOn: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}finished_on'],
+      ),
+      coachDrills: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}coach_drills'],
+      )!,
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      )!,
+    );
+  }
+
+  @override
+  $AssignedProgramsTable createAlias(String alias) {
+    return $AssignedProgramsTable(attachedDatabase, alias);
+  }
+}
+
+class AssignedProgram extends DataClass implements Insertable<AssignedProgram> {
+  /// Same id on every device. See [newSyncId].
+  final String syncId;
+
+  /// When this record last changed, in milliseconds. The newest change wins.
+  final int changedAt;
+
+  /// Deleted records are kept (hidden) so the delete can reach other devices.
+  final bool deleted;
+  final int id;
+  final int athleteId;
+
+  /// fms or skill.
+  final String kind;
+
+  /// The FMS screen's sync id, or the skill grading's session id.
+  final String sourceRef;
+  final String title;
+  final DateTime startedOn;
+  final int weeks;
+  final int sessionsPerWeek;
+  final int sessionsDone;
+
+  /// Set when the coach marks the program finished.
+  final DateTime? finishedOn;
+
+  /// Extra drills from the coach, one per line.
+  final String coachDrills;
+  final String notes;
+  const AssignedProgram({
+    required this.syncId,
+    required this.changedAt,
+    required this.deleted,
+    required this.id,
+    required this.athleteId,
+    required this.kind,
+    required this.sourceRef,
+    required this.title,
+    required this.startedOn,
+    required this.weeks,
+    required this.sessionsPerWeek,
+    required this.sessionsDone,
+    this.finishedOn,
+    required this.coachDrills,
+    required this.notes,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['sync_id'] = Variable<String>(syncId);
+    map['changed_at'] = Variable<int>(changedAt);
+    map['deleted'] = Variable<bool>(deleted);
+    map['id'] = Variable<int>(id);
+    map['athlete_id'] = Variable<int>(athleteId);
+    map['kind'] = Variable<String>(kind);
+    map['source_ref'] = Variable<String>(sourceRef);
+    map['title'] = Variable<String>(title);
+    map['started_on'] = Variable<DateTime>(startedOn);
+    map['weeks'] = Variable<int>(weeks);
+    map['sessions_per_week'] = Variable<int>(sessionsPerWeek);
+    map['sessions_done'] = Variable<int>(sessionsDone);
+    if (!nullToAbsent || finishedOn != null) {
+      map['finished_on'] = Variable<DateTime>(finishedOn);
+    }
+    map['coach_drills'] = Variable<String>(coachDrills);
+    map['notes'] = Variable<String>(notes);
+    return map;
+  }
+
+  AssignedProgramsCompanion toCompanion(bool nullToAbsent) {
+    return AssignedProgramsCompanion(
+      syncId: Value(syncId),
+      changedAt: Value(changedAt),
+      deleted: Value(deleted),
+      id: Value(id),
+      athleteId: Value(athleteId),
+      kind: Value(kind),
+      sourceRef: Value(sourceRef),
+      title: Value(title),
+      startedOn: Value(startedOn),
+      weeks: Value(weeks),
+      sessionsPerWeek: Value(sessionsPerWeek),
+      sessionsDone: Value(sessionsDone),
+      finishedOn: finishedOn == null && nullToAbsent
+          ? const Value.absent()
+          : Value(finishedOn),
+      coachDrills: Value(coachDrills),
+      notes: Value(notes),
+    );
+  }
+
+  factory AssignedProgram.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AssignedProgram(
+      syncId: serializer.fromJson<String>(json['syncId']),
+      changedAt: serializer.fromJson<int>(json['changedAt']),
+      deleted: serializer.fromJson<bool>(json['deleted']),
+      id: serializer.fromJson<int>(json['id']),
+      athleteId: serializer.fromJson<int>(json['athleteId']),
+      kind: serializer.fromJson<String>(json['kind']),
+      sourceRef: serializer.fromJson<String>(json['sourceRef']),
+      title: serializer.fromJson<String>(json['title']),
+      startedOn: serializer.fromJson<DateTime>(json['startedOn']),
+      weeks: serializer.fromJson<int>(json['weeks']),
+      sessionsPerWeek: serializer.fromJson<int>(json['sessionsPerWeek']),
+      sessionsDone: serializer.fromJson<int>(json['sessionsDone']),
+      finishedOn: serializer.fromJson<DateTime?>(json['finishedOn']),
+      coachDrills: serializer.fromJson<String>(json['coachDrills']),
+      notes: serializer.fromJson<String>(json['notes']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'syncId': serializer.toJson<String>(syncId),
+      'changedAt': serializer.toJson<int>(changedAt),
+      'deleted': serializer.toJson<bool>(deleted),
+      'id': serializer.toJson<int>(id),
+      'athleteId': serializer.toJson<int>(athleteId),
+      'kind': serializer.toJson<String>(kind),
+      'sourceRef': serializer.toJson<String>(sourceRef),
+      'title': serializer.toJson<String>(title),
+      'startedOn': serializer.toJson<DateTime>(startedOn),
+      'weeks': serializer.toJson<int>(weeks),
+      'sessionsPerWeek': serializer.toJson<int>(sessionsPerWeek),
+      'sessionsDone': serializer.toJson<int>(sessionsDone),
+      'finishedOn': serializer.toJson<DateTime?>(finishedOn),
+      'coachDrills': serializer.toJson<String>(coachDrills),
+      'notes': serializer.toJson<String>(notes),
+    };
+  }
+
+  AssignedProgram copyWith({
+    String? syncId,
+    int? changedAt,
+    bool? deleted,
+    int? id,
+    int? athleteId,
+    String? kind,
+    String? sourceRef,
+    String? title,
+    DateTime? startedOn,
+    int? weeks,
+    int? sessionsPerWeek,
+    int? sessionsDone,
+    Value<DateTime?> finishedOn = const Value.absent(),
+    String? coachDrills,
+    String? notes,
+  }) => AssignedProgram(
+    syncId: syncId ?? this.syncId,
+    changedAt: changedAt ?? this.changedAt,
+    deleted: deleted ?? this.deleted,
+    id: id ?? this.id,
+    athleteId: athleteId ?? this.athleteId,
+    kind: kind ?? this.kind,
+    sourceRef: sourceRef ?? this.sourceRef,
+    title: title ?? this.title,
+    startedOn: startedOn ?? this.startedOn,
+    weeks: weeks ?? this.weeks,
+    sessionsPerWeek: sessionsPerWeek ?? this.sessionsPerWeek,
+    sessionsDone: sessionsDone ?? this.sessionsDone,
+    finishedOn: finishedOn.present ? finishedOn.value : this.finishedOn,
+    coachDrills: coachDrills ?? this.coachDrills,
+    notes: notes ?? this.notes,
+  );
+  AssignedProgram copyWithCompanion(AssignedProgramsCompanion data) {
+    return AssignedProgram(
+      syncId: data.syncId.present ? data.syncId.value : this.syncId,
+      changedAt: data.changedAt.present ? data.changedAt.value : this.changedAt,
+      deleted: data.deleted.present ? data.deleted.value : this.deleted,
+      id: data.id.present ? data.id.value : this.id,
+      athleteId: data.athleteId.present ? data.athleteId.value : this.athleteId,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      sourceRef: data.sourceRef.present ? data.sourceRef.value : this.sourceRef,
+      title: data.title.present ? data.title.value : this.title,
+      startedOn: data.startedOn.present ? data.startedOn.value : this.startedOn,
+      weeks: data.weeks.present ? data.weeks.value : this.weeks,
+      sessionsPerWeek: data.sessionsPerWeek.present
+          ? data.sessionsPerWeek.value
+          : this.sessionsPerWeek,
+      sessionsDone: data.sessionsDone.present
+          ? data.sessionsDone.value
+          : this.sessionsDone,
+      finishedOn: data.finishedOn.present
+          ? data.finishedOn.value
+          : this.finishedOn,
+      coachDrills: data.coachDrills.present
+          ? data.coachDrills.value
+          : this.coachDrills,
+      notes: data.notes.present ? data.notes.value : this.notes,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AssignedProgram(')
+          ..write('syncId: $syncId, ')
+          ..write('changedAt: $changedAt, ')
+          ..write('deleted: $deleted, ')
+          ..write('id: $id, ')
+          ..write('athleteId: $athleteId, ')
+          ..write('kind: $kind, ')
+          ..write('sourceRef: $sourceRef, ')
+          ..write('title: $title, ')
+          ..write('startedOn: $startedOn, ')
+          ..write('weeks: $weeks, ')
+          ..write('sessionsPerWeek: $sessionsPerWeek, ')
+          ..write('sessionsDone: $sessionsDone, ')
+          ..write('finishedOn: $finishedOn, ')
+          ..write('coachDrills: $coachDrills, ')
+          ..write('notes: $notes')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    syncId,
+    changedAt,
+    deleted,
+    id,
+    athleteId,
+    kind,
+    sourceRef,
+    title,
+    startedOn,
+    weeks,
+    sessionsPerWeek,
+    sessionsDone,
+    finishedOn,
+    coachDrills,
+    notes,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AssignedProgram &&
+          other.syncId == this.syncId &&
+          other.changedAt == this.changedAt &&
+          other.deleted == this.deleted &&
+          other.id == this.id &&
+          other.athleteId == this.athleteId &&
+          other.kind == this.kind &&
+          other.sourceRef == this.sourceRef &&
+          other.title == this.title &&
+          other.startedOn == this.startedOn &&
+          other.weeks == this.weeks &&
+          other.sessionsPerWeek == this.sessionsPerWeek &&
+          other.sessionsDone == this.sessionsDone &&
+          other.finishedOn == this.finishedOn &&
+          other.coachDrills == this.coachDrills &&
+          other.notes == this.notes);
+}
+
+class AssignedProgramsCompanion extends UpdateCompanion<AssignedProgram> {
+  final Value<String> syncId;
+  final Value<int> changedAt;
+  final Value<bool> deleted;
+  final Value<int> id;
+  final Value<int> athleteId;
+  final Value<String> kind;
+  final Value<String> sourceRef;
+  final Value<String> title;
+  final Value<DateTime> startedOn;
+  final Value<int> weeks;
+  final Value<int> sessionsPerWeek;
+  final Value<int> sessionsDone;
+  final Value<DateTime?> finishedOn;
+  final Value<String> coachDrills;
+  final Value<String> notes;
+  const AssignedProgramsCompanion({
+    this.syncId = const Value.absent(),
+    this.changedAt = const Value.absent(),
+    this.deleted = const Value.absent(),
+    this.id = const Value.absent(),
+    this.athleteId = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.sourceRef = const Value.absent(),
+    this.title = const Value.absent(),
+    this.startedOn = const Value.absent(),
+    this.weeks = const Value.absent(),
+    this.sessionsPerWeek = const Value.absent(),
+    this.sessionsDone = const Value.absent(),
+    this.finishedOn = const Value.absent(),
+    this.coachDrills = const Value.absent(),
+    this.notes = const Value.absent(),
+  });
+  AssignedProgramsCompanion.insert({
+    this.syncId = const Value.absent(),
+    this.changedAt = const Value.absent(),
+    this.deleted = const Value.absent(),
+    this.id = const Value.absent(),
+    required int athleteId,
+    required String kind,
+    required String sourceRef,
+    required String title,
+    required DateTime startedOn,
+    this.weeks = const Value.absent(),
+    this.sessionsPerWeek = const Value.absent(),
+    this.sessionsDone = const Value.absent(),
+    this.finishedOn = const Value.absent(),
+    this.coachDrills = const Value.absent(),
+    this.notes = const Value.absent(),
+  }) : athleteId = Value(athleteId),
+       kind = Value(kind),
+       sourceRef = Value(sourceRef),
+       title = Value(title),
+       startedOn = Value(startedOn);
+  static Insertable<AssignedProgram> custom({
+    Expression<String>? syncId,
+    Expression<int>? changedAt,
+    Expression<bool>? deleted,
+    Expression<int>? id,
+    Expression<int>? athleteId,
+    Expression<String>? kind,
+    Expression<String>? sourceRef,
+    Expression<String>? title,
+    Expression<DateTime>? startedOn,
+    Expression<int>? weeks,
+    Expression<int>? sessionsPerWeek,
+    Expression<int>? sessionsDone,
+    Expression<DateTime>? finishedOn,
+    Expression<String>? coachDrills,
+    Expression<String>? notes,
+  }) {
+    return RawValuesInsertable({
+      if (syncId != null) 'sync_id': syncId,
+      if (changedAt != null) 'changed_at': changedAt,
+      if (deleted != null) 'deleted': deleted,
+      if (id != null) 'id': id,
+      if (athleteId != null) 'athlete_id': athleteId,
+      if (kind != null) 'kind': kind,
+      if (sourceRef != null) 'source_ref': sourceRef,
+      if (title != null) 'title': title,
+      if (startedOn != null) 'started_on': startedOn,
+      if (weeks != null) 'weeks': weeks,
+      if (sessionsPerWeek != null) 'sessions_per_week': sessionsPerWeek,
+      if (sessionsDone != null) 'sessions_done': sessionsDone,
+      if (finishedOn != null) 'finished_on': finishedOn,
+      if (coachDrills != null) 'coach_drills': coachDrills,
+      if (notes != null) 'notes': notes,
+    });
+  }
+
+  AssignedProgramsCompanion copyWith({
+    Value<String>? syncId,
+    Value<int>? changedAt,
+    Value<bool>? deleted,
+    Value<int>? id,
+    Value<int>? athleteId,
+    Value<String>? kind,
+    Value<String>? sourceRef,
+    Value<String>? title,
+    Value<DateTime>? startedOn,
+    Value<int>? weeks,
+    Value<int>? sessionsPerWeek,
+    Value<int>? sessionsDone,
+    Value<DateTime?>? finishedOn,
+    Value<String>? coachDrills,
+    Value<String>? notes,
+  }) {
+    return AssignedProgramsCompanion(
+      syncId: syncId ?? this.syncId,
+      changedAt: changedAt ?? this.changedAt,
+      deleted: deleted ?? this.deleted,
+      id: id ?? this.id,
+      athleteId: athleteId ?? this.athleteId,
+      kind: kind ?? this.kind,
+      sourceRef: sourceRef ?? this.sourceRef,
+      title: title ?? this.title,
+      startedOn: startedOn ?? this.startedOn,
+      weeks: weeks ?? this.weeks,
+      sessionsPerWeek: sessionsPerWeek ?? this.sessionsPerWeek,
+      sessionsDone: sessionsDone ?? this.sessionsDone,
+      finishedOn: finishedOn ?? this.finishedOn,
+      coachDrills: coachDrills ?? this.coachDrills,
+      notes: notes ?? this.notes,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (syncId.present) {
+      map['sync_id'] = Variable<String>(syncId.value);
+    }
+    if (changedAt.present) {
+      map['changed_at'] = Variable<int>(changedAt.value);
+    }
+    if (deleted.present) {
+      map['deleted'] = Variable<bool>(deleted.value);
+    }
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (athleteId.present) {
+      map['athlete_id'] = Variable<int>(athleteId.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (sourceRef.present) {
+      map['source_ref'] = Variable<String>(sourceRef.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (startedOn.present) {
+      map['started_on'] = Variable<DateTime>(startedOn.value);
+    }
+    if (weeks.present) {
+      map['weeks'] = Variable<int>(weeks.value);
+    }
+    if (sessionsPerWeek.present) {
+      map['sessions_per_week'] = Variable<int>(sessionsPerWeek.value);
+    }
+    if (sessionsDone.present) {
+      map['sessions_done'] = Variable<int>(sessionsDone.value);
+    }
+    if (finishedOn.present) {
+      map['finished_on'] = Variable<DateTime>(finishedOn.value);
+    }
+    if (coachDrills.present) {
+      map['coach_drills'] = Variable<String>(coachDrills.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AssignedProgramsCompanion(')
+          ..write('syncId: $syncId, ')
+          ..write('changedAt: $changedAt, ')
+          ..write('deleted: $deleted, ')
+          ..write('id: $id, ')
+          ..write('athleteId: $athleteId, ')
+          ..write('kind: $kind, ')
+          ..write('sourceRef: $sourceRef, ')
+          ..write('title: $title, ')
+          ..write('startedOn: $startedOn, ')
+          ..write('weeks: $weeks, ')
+          ..write('sessionsPerWeek: $sessionsPerWeek, ')
+          ..write('sessionsDone: $sessionsDone, ')
+          ..write('finishedOn: $finishedOn, ')
+          ..write('coachDrills: $coachDrills, ')
+          ..write('notes: $notes')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -7605,6 +8454,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $ClientContactsTable clientContacts = $ClientContactsTable(this);
   late final $FollowUpsTable followUps = $FollowUpsTable(this);
   late final $ContactLogsTable contactLogs = $ContactLogsTable(this);
+  late final $AssignedProgramsTable assignedPrograms = $AssignedProgramsTable(
+    this,
+  );
   late final Index athletesSyncId = Index(
     'athletes_sync_id',
     'CREATE UNIQUE INDEX athletes_sync_id ON athletes (sync_id)',
@@ -7645,6 +8497,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'contact_logs_sync_id',
     'CREATE UNIQUE INDEX contact_logs_sync_id ON contact_logs (sync_id)',
   );
+  late final Index assignedProgramsSyncId = Index(
+    'assigned_programs_sync_id',
+    'CREATE UNIQUE INDEX assigned_programs_sync_id ON assigned_programs (sync_id)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -7660,6 +8516,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     clientContacts,
     followUps,
     contactLogs,
+    assignedPrograms,
     athletesSyncId,
     testResultsSyncId,
     fmsScreensSyncId,
@@ -7670,6 +8527,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     clientContactsSyncId,
     followUpsSyncId,
     contactLogsSyncId,
+    assignedProgramsSyncId,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -7728,6 +8586,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('contact_logs', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'athletes',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('assigned_programs', kind: UpdateKind.delete)],
     ),
   ]);
 }
@@ -8078,6 +8943,26 @@ final class $$AthletesTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<$AssignedProgramsTable, List<AssignedProgram>>
+  _assignedProgramsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.assignedPrograms,
+    aliasName: 'athletes__id__assigned_programs__athlete_id',
+  );
+
+  $$AssignedProgramsTableProcessedTableManager get assignedProgramsRefs {
+    final manager = $$AssignedProgramsTableTableManager(
+      $_db,
+      $_db.assignedPrograms,
+    ).filter((f) => f.athleteId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _assignedProgramsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$AthletesTableFilterComposer
@@ -8395,6 +9280,31 @@ class $$AthletesTableFilterComposer
           }) => $$ContactLogsTableFilterComposer(
             $db: $db,
             $table: $db.contactLogs,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> assignedProgramsRefs(
+    Expression<bool> Function($$AssignedProgramsTableFilterComposer f) f,
+  ) {
+    final $$AssignedProgramsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.assignedPrograms,
+      getReferencedColumn: (t) => t.athleteId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AssignedProgramsTableFilterComposer(
+            $db: $db,
+            $table: $db.assignedPrograms,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -8815,6 +9725,31 @@ class $$AthletesTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> assignedProgramsRefs<T extends Object>(
+    Expression<T> Function($$AssignedProgramsTableAnnotationComposer a) f,
+  ) {
+    final $$AssignedProgramsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.assignedPrograms,
+      getReferencedColumn: (t) => t.athleteId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AssignedProgramsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.assignedPrograms,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$AthletesTableTableManager
@@ -8839,6 +9774,7 @@ class $$AthletesTableTableManager
             bool clientContactsRefs,
             bool followUpsRefs,
             bool contactLogsRefs,
+            bool assignedProgramsRefs,
           })
         > {
   $$AthletesTableTableManager(_$AppDatabase db, $AthletesTable table)
@@ -8970,6 +9906,7 @@ class $$AthletesTableTableManager
                 clientContactsRefs = false,
                 followUpsRefs = false,
                 contactLogsRefs = false,
+                assignedProgramsRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -8982,6 +9919,7 @@ class $$AthletesTableTableManager
                     if (clientContactsRefs) db.clientContacts,
                     if (followUpsRefs) db.followUps,
                     if (contactLogsRefs) db.contactLogs,
+                    if (assignedProgramsRefs) db.assignedPrograms,
                   ],
                   addJoins: null,
                   getPrefetchedDataCallback: (items) async {
@@ -9146,6 +10084,26 @@ class $$AthletesTableTableManager
                           referencedColumn: 'athlete_id',
                           typedResults: items,
                         ),
+                      if (assignedProgramsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          Athlete,
+                          $AthletesTable,
+                          AssignedProgram,
+                          $AssignedProgramsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$AthletesTableReferences
+                              ._assignedProgramsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$AthletesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).assignedProgramsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'athlete_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -9175,6 +10133,7 @@ typedef $$AthletesTableProcessedTableManager =
         bool clientContactsRefs,
         bool followUpsRefs,
         bool contactLogsRefs,
+        bool assignedProgramsRefs,
       })
     >;
 typedef $$TestResultsTableCreateCompanionBuilder =
@@ -12925,6 +13884,520 @@ typedef $$ContactLogsTableProcessedTableManager =
       ContactLog,
       PrefetchHooks Function({bool athleteId})
     >;
+typedef $$AssignedProgramsTableCreateCompanionBuilder =
+    AssignedProgramsCompanion Function({
+      Value<String> syncId,
+      Value<int> changedAt,
+      Value<bool> deleted,
+      Value<int> id,
+      required int athleteId,
+      required String kind,
+      required String sourceRef,
+      required String title,
+      required DateTime startedOn,
+      Value<int> weeks,
+      Value<int> sessionsPerWeek,
+      Value<int> sessionsDone,
+      Value<DateTime?> finishedOn,
+      Value<String> coachDrills,
+      Value<String> notes,
+    });
+typedef $$AssignedProgramsTableUpdateCompanionBuilder =
+    AssignedProgramsCompanion Function({
+      Value<String> syncId,
+      Value<int> changedAt,
+      Value<bool> deleted,
+      Value<int> id,
+      Value<int> athleteId,
+      Value<String> kind,
+      Value<String> sourceRef,
+      Value<String> title,
+      Value<DateTime> startedOn,
+      Value<int> weeks,
+      Value<int> sessionsPerWeek,
+      Value<int> sessionsDone,
+      Value<DateTime?> finishedOn,
+      Value<String> coachDrills,
+      Value<String> notes,
+    });
+
+final class $$AssignedProgramsTableReferences
+    extends
+        BaseReferences<_$AppDatabase, $AssignedProgramsTable, AssignedProgram> {
+  $$AssignedProgramsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $AthletesTable _athleteIdTable(_$AppDatabase db) =>
+      db.athletes.createAlias('assigned_programs__athlete_id__athletes__id');
+
+  $$AthletesTableProcessedTableManager get athleteId {
+    final $_column = $_itemColumn<int>('athlete_id')!;
+
+    final manager = $$AthletesTableTableManager(
+      $_db,
+      $_db.athletes,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_athleteIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$AssignedProgramsTableFilterComposer
+    extends Composer<_$AppDatabase, $AssignedProgramsTable> {
+  $$AssignedProgramsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get syncId => $composableBuilder(
+    column: $table.syncId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get changedAt => $composableBuilder(
+    column: $table.changedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sourceRef => $composableBuilder(
+    column: $table.sourceRef,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get startedOn => $composableBuilder(
+    column: $table.startedOn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get weeks => $composableBuilder(
+    column: $table.weeks,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sessionsPerWeek => $composableBuilder(
+    column: $table.sessionsPerWeek,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sessionsDone => $composableBuilder(
+    column: $table.sessionsDone,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get finishedOn => $composableBuilder(
+    column: $table.finishedOn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get coachDrills => $composableBuilder(
+    column: $table.coachDrills,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$AthletesTableFilterComposer get athleteId {
+    final $$AthletesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.athleteId,
+      referencedTable: $db.athletes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AthletesTableFilterComposer(
+            $db: $db,
+            $table: $db.athletes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$AssignedProgramsTableOrderingComposer
+    extends Composer<_$AppDatabase, $AssignedProgramsTable> {
+  $$AssignedProgramsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get syncId => $composableBuilder(
+    column: $table.syncId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get changedAt => $composableBuilder(
+    column: $table.changedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sourceRef => $composableBuilder(
+    column: $table.sourceRef,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get startedOn => $composableBuilder(
+    column: $table.startedOn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get weeks => $composableBuilder(
+    column: $table.weeks,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sessionsPerWeek => $composableBuilder(
+    column: $table.sessionsPerWeek,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sessionsDone => $composableBuilder(
+    column: $table.sessionsDone,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get finishedOn => $composableBuilder(
+    column: $table.finishedOn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get coachDrills => $composableBuilder(
+    column: $table.coachDrills,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$AthletesTableOrderingComposer get athleteId {
+    final $$AthletesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.athleteId,
+      referencedTable: $db.athletes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AthletesTableOrderingComposer(
+            $db: $db,
+            $table: $db.athletes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$AssignedProgramsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $AssignedProgramsTable> {
+  $$AssignedProgramsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get syncId =>
+      $composableBuilder(column: $table.syncId, builder: (column) => column);
+
+  GeneratedColumn<int> get changedAt =>
+      $composableBuilder(column: $table.changedAt, builder: (column) => column);
+
+  GeneratedColumn<bool> get deleted =>
+      $composableBuilder(column: $table.deleted, builder: (column) => column);
+
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<String> get sourceRef =>
+      $composableBuilder(column: $table.sourceRef, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get startedOn =>
+      $composableBuilder(column: $table.startedOn, builder: (column) => column);
+
+  GeneratedColumn<int> get weeks =>
+      $composableBuilder(column: $table.weeks, builder: (column) => column);
+
+  GeneratedColumn<int> get sessionsPerWeek => $composableBuilder(
+    column: $table.sessionsPerWeek,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get sessionsDone => $composableBuilder(
+    column: $table.sessionsDone,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get finishedOn => $composableBuilder(
+    column: $table.finishedOn,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get coachDrills => $composableBuilder(
+    column: $table.coachDrills,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  $$AthletesTableAnnotationComposer get athleteId {
+    final $$AthletesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.athleteId,
+      referencedTable: $db.athletes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AthletesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.athletes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$AssignedProgramsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $AssignedProgramsTable,
+          AssignedProgram,
+          $$AssignedProgramsTableFilterComposer,
+          $$AssignedProgramsTableOrderingComposer,
+          $$AssignedProgramsTableAnnotationComposer,
+          $$AssignedProgramsTableCreateCompanionBuilder,
+          $$AssignedProgramsTableUpdateCompanionBuilder,
+          (AssignedProgram, $$AssignedProgramsTableReferences),
+          AssignedProgram,
+          PrefetchHooks Function({bool athleteId})
+        > {
+  $$AssignedProgramsTableTableManager(
+    _$AppDatabase db,
+    $AssignedProgramsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AssignedProgramsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AssignedProgramsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AssignedProgramsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> syncId = const Value.absent(),
+                Value<int> changedAt = const Value.absent(),
+                Value<bool> deleted = const Value.absent(),
+                Value<int> id = const Value.absent(),
+                Value<int> athleteId = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<String> sourceRef = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<DateTime> startedOn = const Value.absent(),
+                Value<int> weeks = const Value.absent(),
+                Value<int> sessionsPerWeek = const Value.absent(),
+                Value<int> sessionsDone = const Value.absent(),
+                Value<DateTime?> finishedOn = const Value.absent(),
+                Value<String> coachDrills = const Value.absent(),
+                Value<String> notes = const Value.absent(),
+              }) => AssignedProgramsCompanion(
+                syncId: syncId,
+                changedAt: changedAt,
+                deleted: deleted,
+                id: id,
+                athleteId: athleteId,
+                kind: kind,
+                sourceRef: sourceRef,
+                title: title,
+                startedOn: startedOn,
+                weeks: weeks,
+                sessionsPerWeek: sessionsPerWeek,
+                sessionsDone: sessionsDone,
+                finishedOn: finishedOn,
+                coachDrills: coachDrills,
+                notes: notes,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> syncId = const Value.absent(),
+                Value<int> changedAt = const Value.absent(),
+                Value<bool> deleted = const Value.absent(),
+                Value<int> id = const Value.absent(),
+                required int athleteId,
+                required String kind,
+                required String sourceRef,
+                required String title,
+                required DateTime startedOn,
+                Value<int> weeks = const Value.absent(),
+                Value<int> sessionsPerWeek = const Value.absent(),
+                Value<int> sessionsDone = const Value.absent(),
+                Value<DateTime?> finishedOn = const Value.absent(),
+                Value<String> coachDrills = const Value.absent(),
+                Value<String> notes = const Value.absent(),
+              }) => AssignedProgramsCompanion.insert(
+                syncId: syncId,
+                changedAt: changedAt,
+                deleted: deleted,
+                id: id,
+                athleteId: athleteId,
+                kind: kind,
+                sourceRef: sourceRef,
+                title: title,
+                startedOn: startedOn,
+                weeks: weeks,
+                sessionsPerWeek: sessionsPerWeek,
+                sessionsDone: sessionsDone,
+                finishedOn: finishedOn,
+                coachDrills: coachDrills,
+                notes: notes,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$AssignedProgramsTable, AssignedProgram>(table),
+                  $$AssignedProgramsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({athleteId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (athleteId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.athleteId,
+                        referencedTable: $$AssignedProgramsTableReferences
+                            ._athleteIdTable(db),
+                        referencedColumn: $$AssignedProgramsTableReferences
+                            ._athleteIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$AssignedProgramsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $AssignedProgramsTable,
+      AssignedProgram,
+      $$AssignedProgramsTableFilterComposer,
+      $$AssignedProgramsTableOrderingComposer,
+      $$AssignedProgramsTableAnnotationComposer,
+      $$AssignedProgramsTableCreateCompanionBuilder,
+      $$AssignedProgramsTableUpdateCompanionBuilder,
+      (AssignedProgram, $$AssignedProgramsTableReferences),
+      AssignedProgram,
+      PrefetchHooks Function({bool athleteId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -12949,4 +14422,6 @@ class $AppDatabaseManager {
       $$FollowUpsTableTableManager(_db, _db.followUps);
   $$ContactLogsTableTableManager get contactLogs =>
       $$ContactLogsTableTableManager(_db, _db.contactLogs);
+  $$AssignedProgramsTableTableManager get assignedPrograms =>
+      $$AssignedProgramsTableTableManager(_db, _db.assignedPrograms);
 }
