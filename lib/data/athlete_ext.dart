@@ -2,6 +2,13 @@ import '../config/sports.dart';
 import '../util/format.dart';
 import 'database.dart';
 
+/// 'Female', 'Male' or 'not set'.
+String sexLabel(String? code) => switch (code) {
+  'F' => 'Female',
+  'M' => 'Male',
+  _ => 'not set',
+};
+
 extension AthleteInfo on Athlete {
   String get fullName => '$firstName $lastName'.trim();
 

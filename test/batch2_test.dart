@@ -8,6 +8,31 @@ import 'package:mbsa_athlete_hub/data/database.dart';
 import 'package:mbsa_athlete_hub/sync/sync_data.dart';
 import 'package:sqlite3/sqlite3.dart';
 
+/// Undo what database version 5 added, to fake an older database.
+void dropVersion5(Database raw) {
+  raw.execute('DROP TABLE skill_grades;');
+  raw.execute('ALTER TABLE athletes DROP COLUMN sex;');
+  for (final c in const [
+    'tibia_height',
+    'hand_length',
+    'shoulder_clearing_pain_l',
+    'shoulder_clearing_pain_r',
+    'ankle_clearing_pain_l',
+    'ankle_clearing_pain_r',
+    'ankle_mobility_l',
+    'ankle_mobility_r',
+    'comment_deep_squat',
+    'comment_hurdle_step',
+    'comment_inline_lunge',
+    'comment_shoulder_mobility',
+    'comment_aslr',
+    'comment_push_up',
+    'comment_rotary_stability',
+  ]) {
+    raw.execute('ALTER TABLE fms_screens DROP COLUMN $c;');
+  }
+}
+
 AppDatabase memoryDb() => AppDatabase(NativeDatabase.memory());
 
 void main() {
@@ -27,6 +52,7 @@ void main() {
       final raw = sqlite3.open(file.path);
       raw.execute('DROP TABLE injuries;');
       raw.execute('DROP TABLE coach_notes;');
+      dropVersion5(raw);
       raw.execute('PRAGMA user_version = 3;');
       raw.close();
 

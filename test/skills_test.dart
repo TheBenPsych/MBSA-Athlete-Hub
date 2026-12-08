@@ -1,12 +1,19 @@
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
+
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbsa_athlete_hub/data/database.dart';
 import 'package:mbsa_athlete_hub/export/pdf_reports.dart';
+import 'package:mbsa_athlete_hub/fms/fms.dart';
 import 'package:mbsa_athlete_hub/skills/grading.dart';
 import 'package:mbsa_athlete_hub/skills/sessions.dart';
 import 'package:mbsa_athlete_hub/skills/skill_library.dart';
 import 'package:mbsa_athlete_hub/sync/sync_data.dart';
+import 'package:sqlite3/sqlite3.dart';
+
+import 'batch2_test.dart' show dropVersion5;
 
 AppDatabase memoryDb() => AppDatabase(NativeDatabase.memory());
 
@@ -126,6 +133,95 @@ void main() {
     );
     await db.close();
   });
+
+  test(
+    'score sheet: per-side shoulder clearing, ankle flags, comments',
+    () async {
+      final db = memoryDb();
+      final id = await db.addAthlete(
+        AthletesCompanion.insert(firstName: 'Ava', lastName: 'Lopez'),
+      );
+      const scores = FmsScores(
+        deepSquat: 2,
+        hurdleStepL: 2,
+        hurdleStepR: 2,
+        inlineLungeL: 2,
+        inlineLungeR: 3,
+        shoulderMobilityL: 3,
+        shoulderMobilityR: 3,
+        aslrL: 2,
+        aslrR: 2,
+        trunkStabilityPushUp: 2,
+        rotaryStabilityL: 2,
+        rotaryStabilityR: 2,
+        ankleClearingPainR: true,
+        ankleMobilityL: 'red',
+      );
+      final screenId = await db.addFmsScreen(
+        fmsCompanion(
+          athleteId: id,
+          screenedOn: DateTime(2026, 12, 8),
+          s: scores,
+          shoulderClearingPainL: false,
+          shoulderClearingPainR: true,
+          tibiaHeight: 18.5,
+          handLength: 7.5,
+          comments: {FmsTest.deepSquat: 'Heels rise'},
+        ),
+      );
+      final saved = await db.getFmsScreen(screenId);
+      expect(saved.shoulderClearingPain, isTrue);
+      expect(saved.comment(FmsTest.deepSquat), 'Heels rise');
+      final s = saved.toScores();
+      expect(s.score(FmsTest.shoulderMobility), 0);
+      // Ankle pain does not change the lunge score.
+      expect(s.score(FmsTest.inlineLunge), 2);
+      final flags = fmsFlags(s).map((f) => f.message).join('\n');
+      expect(flags, contains('right ankle clearing'));
+      expect(flags, contains('Left ankle mobility is red'));
+      final pdf = await fmsProgramPdf(
+        (await db.activeAthletes()).single,
+        saved,
+      );
+      expect(pdf.length, greaterThan(1000));
+      await db.close();
+    },
+  );
+
+  test(
+    'upgrading from version 4 keeps FMS screens and adds the fields',
+    () async {
+      final dir = await Directory.systemTemp.createTemp('mbsa');
+      final file = File('${dir.path}/v4.sqlite');
+      var db = AppDatabase(NativeDatabase(file));
+      final id = await db.addAthlete(
+        AthletesCompanion.insert(firstName: 'Ava', lastName: 'Lopez'),
+      );
+      await db.customStatement(
+        'INSERT INTO fms_screens (athlete_id, screened_on, deep_squat, '
+        'hurdle_step_l, hurdle_step_r, inline_lunge_l, inline_lunge_r, '
+        'shoulder_mobility_l, shoulder_mobility_r, aslr_l, aslr_r, '
+        'trunk_stability_push_up, rotary_stability_l, rotary_stability_r, '
+        'shoulder_clearing_pain, sync_id, changed_at) VALUES '
+        "($id, 1765152000, 2, 2, 2, 2, 2, 3, 3, 2, 2, 2, 2, 2, 1, 'abc', 1)",
+      );
+      await db.close();
+      final raw = sqlite3.open(file.path);
+      dropVersion5(raw);
+      raw.execute('PRAGMA user_version = 4;');
+      raw.close();
+
+      db = AppDatabase(NativeDatabase(file));
+      final screen = (await db.allFmsScreens()).single;
+      expect(screen.shoulderClearingPain, isTrue);
+      expect(screen.shoulderClearingPainL, isNull);
+      expect(screen.toScores().score(FmsTest.shoulderMobility), 0);
+      expect(screen.comment(FmsTest.deepSquat), '');
+      expect((await db.activeAthletes()).single.sex, isNull);
+      await db.close();
+      await dir.delete(recursive: true);
+    },
+  );
 
   test('skill grades sync between two devices', () async {
     final pc = memoryDb();

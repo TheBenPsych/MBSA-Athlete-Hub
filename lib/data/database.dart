@@ -67,6 +67,9 @@ class Athletes extends Table with SyncColumns {
   TextColumn get guardianPhone => text().withDefault(const Constant(''))();
   TextColumn get guardianEmail => text().withDefault(const Constant(''))();
   TextColumn get notes => text().withDefault(const Constant(''))();
+
+  /// 'M', 'F' or null (not set). Added in database version 5.
+  TextColumn get sex => text().nullable()();
   BoolColumn get archived => boolean().withDefault(const Constant(false))();
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
 }
@@ -111,6 +114,37 @@ class FmsScreens extends Table with SyncColumns {
   BoolColumn get flexionClearingPain =>
       boolean().withDefault(const Constant(false))();
   TextColumn get notes => text().withDefault(const Constant(''))();
+
+  // Added in database version 5 to match the FMS score sheet (Ben OK'd
+  // 2026-12-08). All empty on screens saved before that.
+
+  /// Inches, measured for the hurdle step and inline lunge set-up.
+  RealColumn get tibiaHeight => real().nullable()();
+
+  /// Inches, used for the shoulder mobility score.
+  RealColumn get handLength => real().nullable()();
+
+  /// Shoulder clearing pain per side. [shoulderClearingPain] stays true if
+  /// either side was painful, so older app versions still score it right.
+  BoolColumn get shoulderClearingPainL => boolean().nullable()();
+  BoolColumn get shoulderClearingPainR => boolean().nullable()();
+  BoolColumn get ankleClearingPainL => boolean().nullable()();
+  BoolColumn get ankleClearingPainR => boolean().nullable()();
+
+  /// 'red', 'yellow' or 'green'.
+  TextColumn get ankleMobilityL => text().nullable()();
+  TextColumn get ankleMobilityR => text().nullable()();
+
+  /// Comments per test, as on the score sheet.
+  TextColumn get commentDeepSquat => text().withDefault(const Constant(''))();
+  TextColumn get commentHurdleStep => text().withDefault(const Constant(''))();
+  TextColumn get commentInlineLunge => text().withDefault(const Constant(''))();
+  TextColumn get commentShoulderMobility =>
+      text().withDefault(const Constant(''))();
+  TextColumn get commentAslr => text().withDefault(const Constant(''))();
+  TextColumn get commentPushUp => text().withDefault(const Constant(''))();
+  TextColumn get commentRotaryStability =>
+      text().withDefault(const Constant(''))();
 }
 
 /// An injury or soreness that may limit training.
@@ -239,6 +273,31 @@ class AppDatabase extends _$AppDatabase {
       if (from < 5) {
         await m.createTable(skillGrades);
         await m.createIndex(skillGradesSession);
+      }
+      // Version 4 -> 5: score-sheet fields on FMS screens and Sex on
+      // athletes (Ben OK'd 2026-12-08). Only adds empty columns. Tables made
+      // in the version 1 -> 2 step above already have them.
+      if (from >= 2 && from < 5) {
+        await m.addColumn(athletes, athletes.sex);
+        for (final c in [
+          fmsScreens.tibiaHeight,
+          fmsScreens.handLength,
+          fmsScreens.shoulderClearingPainL,
+          fmsScreens.shoulderClearingPainR,
+          fmsScreens.ankleClearingPainL,
+          fmsScreens.ankleClearingPainR,
+          fmsScreens.ankleMobilityL,
+          fmsScreens.ankleMobilityR,
+          fmsScreens.commentDeepSquat,
+          fmsScreens.commentHurdleStep,
+          fmsScreens.commentInlineLunge,
+          fmsScreens.commentShoulderMobility,
+          fmsScreens.commentAslr,
+          fmsScreens.commentPushUp,
+          fmsScreens.commentRotaryStability,
+        ]) {
+          await m.addColumn(fmsScreens, c);
+        }
       }
     },
     beforeOpen: (details) async {
@@ -578,10 +637,28 @@ extension FmsScreenScores on FmsScreen {
     trunkStabilityPushUp: trunkStabilityPushUp,
     rotaryStabilityL: rotaryStabilityL,
     rotaryStabilityR: rotaryStabilityR,
-    shoulderClearingPain: shoulderClearingPain,
+    shoulderClearingPain:
+        shoulderClearingPain ||
+        (shoulderClearingPainL ?? false) ||
+        (shoulderClearingPainR ?? false),
     extensionClearingPain: extensionClearingPain,
     flexionClearingPain: flexionClearingPain,
+    ankleClearingPainL: ankleClearingPainL ?? false,
+    ankleClearingPainR: ankleClearingPainR ?? false,
+    ankleMobilityL: ankleMobilityL,
+    ankleMobilityR: ankleMobilityR,
   );
+
+  /// Comment for [t] from the score sheet ('' if none).
+  String comment(FmsTest t) => switch (t) {
+    FmsTest.deepSquat => commentDeepSquat,
+    FmsTest.hurdleStep => commentHurdleStep,
+    FmsTest.inlineLunge => commentInlineLunge,
+    FmsTest.shoulderMobility => commentShoulderMobility,
+    FmsTest.activeStraightLegRaise => commentAslr,
+    FmsTest.trunkStabilityPushUp => commentPushUp,
+    FmsTest.rotaryStability => commentRotaryStability,
+  };
 }
 
 FmsScreensCompanion fmsCompanion({
@@ -589,6 +666,11 @@ FmsScreensCompanion fmsCompanion({
   required DateTime screenedOn,
   required FmsScores s,
   String notes = '',
+  bool? shoulderClearingPainL,
+  bool? shoulderClearingPainR,
+  double? tibiaHeight,
+  double? handLength,
+  Map<FmsTest, String> comments = const {},
 }) => FmsScreensCompanion.insert(
   athleteId: athleteId,
   screenedOn: screenedOn,
@@ -604,8 +686,27 @@ FmsScreensCompanion fmsCompanion({
   trunkStabilityPushUp: s.trunkStabilityPushUp,
   rotaryStabilityL: s.rotaryStabilityL,
   rotaryStabilityR: s.rotaryStabilityR,
-  shoulderClearingPain: Value(s.shoulderClearingPain),
+  shoulderClearingPain: Value(
+    s.shoulderClearingPain ||
+        (shoulderClearingPainL ?? false) ||
+        (shoulderClearingPainR ?? false),
+  ),
   extensionClearingPain: Value(s.extensionClearingPain),
   flexionClearingPain: Value(s.flexionClearingPain),
   notes: Value(notes),
+  tibiaHeight: Value(tibiaHeight),
+  handLength: Value(handLength),
+  shoulderClearingPainL: Value(shoulderClearingPainL),
+  shoulderClearingPainR: Value(shoulderClearingPainR),
+  ankleClearingPainL: Value(s.ankleClearingPainL),
+  ankleClearingPainR: Value(s.ankleClearingPainR),
+  ankleMobilityL: Value(s.ankleMobilityL),
+  ankleMobilityR: Value(s.ankleMobilityR),
+  commentDeepSquat: Value(comments[FmsTest.deepSquat] ?? ''),
+  commentHurdleStep: Value(comments[FmsTest.hurdleStep] ?? ''),
+  commentInlineLunge: Value(comments[FmsTest.inlineLunge] ?? ''),
+  commentShoulderMobility: Value(comments[FmsTest.shoulderMobility] ?? ''),
+  commentAslr: Value(comments[FmsTest.activeStraightLegRaise] ?? ''),
+  commentPushUp: Value(comments[FmsTest.trunkStabilityPushUp] ?? ''),
+  commentRotaryStability: Value(comments[FmsTest.rotaryStability] ?? ''),
 );

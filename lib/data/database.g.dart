@@ -427,6 +427,15 @@ class $AthletesTable extends Athletes with TableInfo<$AthletesTable, Athlete> {
     requiredDuringInsert: false,
     defaultValue: const Constant(''),
   );
+  static const VerificationMeta _sexMeta = const VerificationMeta('sex');
+  @override
+  late final GeneratedColumn<String> sex = GeneratedColumn<String>(
+    'sex',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _archivedMeta = const VerificationMeta(
     'archived',
   );
@@ -475,6 +484,7 @@ class $AthletesTable extends Athletes with TableInfo<$AthletesTable, Athlete> {
     guardianPhone,
     guardianEmail,
     notes,
+    sex,
     archived,
     createdAt,
   ];
@@ -614,6 +624,12 @@ class $AthletesTable extends Athletes with TableInfo<$AthletesTable, Athlete> {
         notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
       );
     }
+    if (data.containsKey('sex')) {
+      context.handle(
+        _sexMeta,
+        sex.isAcceptableOrUnknown(data['sex']!, _sexMeta),
+      );
+    }
     if (data.containsKey('archived')) {
       context.handle(
         _archivedMeta,
@@ -711,6 +727,10 @@ class $AthletesTable extends Athletes with TableInfo<$AthletesTable, Athlete> {
         DriftSqlType.string,
         data['${effectivePrefix}notes'],
       )!,
+      sex: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sex'],
+      ),
       archived: attachedDatabase.typeMapping.read(
         DriftSqlType.bool,
         data['${effectivePrefix}archived'],
@@ -759,6 +779,9 @@ class Athlete extends DataClass implements Insertable<Athlete> {
   final String guardianPhone;
   final String guardianEmail;
   final String notes;
+
+  /// 'M', 'F' or null (not set). Added in database version 5.
+  final String? sex;
   final bool archived;
   final DateTime createdAt;
   const Athlete({
@@ -781,6 +804,7 @@ class Athlete extends DataClass implements Insertable<Athlete> {
     required this.guardianPhone,
     required this.guardianEmail,
     required this.notes,
+    this.sex,
     required this.archived,
     required this.createdAt,
   });
@@ -812,6 +836,9 @@ class Athlete extends DataClass implements Insertable<Athlete> {
     map['guardian_phone'] = Variable<String>(guardianPhone);
     map['guardian_email'] = Variable<String>(guardianEmail);
     map['notes'] = Variable<String>(notes);
+    if (!nullToAbsent || sex != null) {
+      map['sex'] = Variable<String>(sex);
+    }
     map['archived'] = Variable<bool>(archived);
     map['created_at'] = Variable<DateTime>(createdAt);
     return map;
@@ -842,6 +869,7 @@ class Athlete extends DataClass implements Insertable<Athlete> {
       guardianPhone: Value(guardianPhone),
       guardianEmail: Value(guardianEmail),
       notes: Value(notes),
+      sex: sex == null && nullToAbsent ? const Value.absent() : Value(sex),
       archived: Value(archived),
       createdAt: Value(createdAt),
     );
@@ -872,6 +900,7 @@ class Athlete extends DataClass implements Insertable<Athlete> {
       guardianPhone: serializer.fromJson<String>(json['guardianPhone']),
       guardianEmail: serializer.fromJson<String>(json['guardianEmail']),
       notes: serializer.fromJson<String>(json['notes']),
+      sex: serializer.fromJson<String?>(json['sex']),
       archived: serializer.fromJson<bool>(json['archived']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
     );
@@ -899,6 +928,7 @@ class Athlete extends DataClass implements Insertable<Athlete> {
       'guardianPhone': serializer.toJson<String>(guardianPhone),
       'guardianEmail': serializer.toJson<String>(guardianEmail),
       'notes': serializer.toJson<String>(notes),
+      'sex': serializer.toJson<String?>(sex),
       'archived': serializer.toJson<bool>(archived),
       'createdAt': serializer.toJson<DateTime>(createdAt),
     };
@@ -924,6 +954,7 @@ class Athlete extends DataClass implements Insertable<Athlete> {
     String? guardianPhone,
     String? guardianEmail,
     String? notes,
+    Value<String?> sex = const Value.absent(),
     bool? archived,
     DateTime? createdAt,
   }) => Athlete(
@@ -946,6 +977,7 @@ class Athlete extends DataClass implements Insertable<Athlete> {
     guardianPhone: guardianPhone ?? this.guardianPhone,
     guardianEmail: guardianEmail ?? this.guardianEmail,
     notes: notes ?? this.notes,
+    sex: sex.present ? sex.value : this.sex,
     archived: archived ?? this.archived,
     createdAt: createdAt ?? this.createdAt,
   );
@@ -976,6 +1008,7 @@ class Athlete extends DataClass implements Insertable<Athlete> {
           ? data.guardianEmail.value
           : this.guardianEmail,
       notes: data.notes.present ? data.notes.value : this.notes,
+      sex: data.sex.present ? data.sex.value : this.sex,
       archived: data.archived.present ? data.archived.value : this.archived,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
     );
@@ -1003,6 +1036,7 @@ class Athlete extends DataClass implements Insertable<Athlete> {
           ..write('guardianPhone: $guardianPhone, ')
           ..write('guardianEmail: $guardianEmail, ')
           ..write('notes: $notes, ')
+          ..write('sex: $sex, ')
           ..write('archived: $archived, ')
           ..write('createdAt: $createdAt')
           ..write(')'))
@@ -1030,6 +1064,7 @@ class Athlete extends DataClass implements Insertable<Athlete> {
     guardianPhone,
     guardianEmail,
     notes,
+    sex,
     archived,
     createdAt,
   ]);
@@ -1056,6 +1091,7 @@ class Athlete extends DataClass implements Insertable<Athlete> {
           other.guardianPhone == this.guardianPhone &&
           other.guardianEmail == this.guardianEmail &&
           other.notes == this.notes &&
+          other.sex == this.sex &&
           other.archived == this.archived &&
           other.createdAt == this.createdAt);
 }
@@ -1080,6 +1116,7 @@ class AthletesCompanion extends UpdateCompanion<Athlete> {
   final Value<String> guardianPhone;
   final Value<String> guardianEmail;
   final Value<String> notes;
+  final Value<String?> sex;
   final Value<bool> archived;
   final Value<DateTime> createdAt;
   const AthletesCompanion({
@@ -1102,6 +1139,7 @@ class AthletesCompanion extends UpdateCompanion<Athlete> {
     this.guardianPhone = const Value.absent(),
     this.guardianEmail = const Value.absent(),
     this.notes = const Value.absent(),
+    this.sex = const Value.absent(),
     this.archived = const Value.absent(),
     this.createdAt = const Value.absent(),
   });
@@ -1125,6 +1163,7 @@ class AthletesCompanion extends UpdateCompanion<Athlete> {
     this.guardianPhone = const Value.absent(),
     this.guardianEmail = const Value.absent(),
     this.notes = const Value.absent(),
+    this.sex = const Value.absent(),
     this.archived = const Value.absent(),
     this.createdAt = const Value.absent(),
   }) : firstName = Value(firstName),
@@ -1149,6 +1188,7 @@ class AthletesCompanion extends UpdateCompanion<Athlete> {
     Expression<String>? guardianPhone,
     Expression<String>? guardianEmail,
     Expression<String>? notes,
+    Expression<String>? sex,
     Expression<bool>? archived,
     Expression<DateTime>? createdAt,
   }) {
@@ -1172,6 +1212,7 @@ class AthletesCompanion extends UpdateCompanion<Athlete> {
       if (guardianPhone != null) 'guardian_phone': guardianPhone,
       if (guardianEmail != null) 'guardian_email': guardianEmail,
       if (notes != null) 'notes': notes,
+      if (sex != null) 'sex': sex,
       if (archived != null) 'archived': archived,
       if (createdAt != null) 'created_at': createdAt,
     });
@@ -1197,6 +1238,7 @@ class AthletesCompanion extends UpdateCompanion<Athlete> {
     Value<String>? guardianPhone,
     Value<String>? guardianEmail,
     Value<String>? notes,
+    Value<String?>? sex,
     Value<bool>? archived,
     Value<DateTime>? createdAt,
   }) {
@@ -1220,6 +1262,7 @@ class AthletesCompanion extends UpdateCompanion<Athlete> {
       guardianPhone: guardianPhone ?? this.guardianPhone,
       guardianEmail: guardianEmail ?? this.guardianEmail,
       notes: notes ?? this.notes,
+      sex: sex ?? this.sex,
       archived: archived ?? this.archived,
       createdAt: createdAt ?? this.createdAt,
     );
@@ -1285,6 +1328,9 @@ class AthletesCompanion extends UpdateCompanion<Athlete> {
     if (notes.present) {
       map['notes'] = Variable<String>(notes.value);
     }
+    if (sex.present) {
+      map['sex'] = Variable<String>(sex.value);
+    }
     if (archived.present) {
       map['archived'] = Variable<bool>(archived.value);
     }
@@ -1316,6 +1362,7 @@ class AthletesCompanion extends UpdateCompanion<Athlete> {
           ..write('guardianPhone: $guardianPhone, ')
           ..write('guardianEmail: $guardianEmail, ')
           ..write('notes: $notes, ')
+          ..write('sex: $sex, ')
           ..write('archived: $archived, ')
           ..write('createdAt: $createdAt')
           ..write(')'))
@@ -2131,6 +2178,189 @@ class $FmsScreensTable extends FmsScreens
     requiredDuringInsert: false,
     defaultValue: const Constant(''),
   );
+  static const VerificationMeta _tibiaHeightMeta = const VerificationMeta(
+    'tibiaHeight',
+  );
+  @override
+  late final GeneratedColumn<double> tibiaHeight = GeneratedColumn<double>(
+    'tibia_height',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _handLengthMeta = const VerificationMeta(
+    'handLength',
+  );
+  @override
+  late final GeneratedColumn<double> handLength = GeneratedColumn<double>(
+    'hand_length',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _shoulderClearingPainLMeta =
+      const VerificationMeta('shoulderClearingPainL');
+  @override
+  late final GeneratedColumn<bool> shoulderClearingPainL =
+      GeneratedColumn<bool>(
+        'shoulder_clearing_pain_l',
+        aliasedName,
+        true,
+        type: DriftSqlType.bool,
+        requiredDuringInsert: false,
+        defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'CHECK ("shoulder_clearing_pain_l" IN (0, 1))',
+        ),
+      );
+  static const VerificationMeta _shoulderClearingPainRMeta =
+      const VerificationMeta('shoulderClearingPainR');
+  @override
+  late final GeneratedColumn<bool> shoulderClearingPainR =
+      GeneratedColumn<bool>(
+        'shoulder_clearing_pain_r',
+        aliasedName,
+        true,
+        type: DriftSqlType.bool,
+        requiredDuringInsert: false,
+        defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'CHECK ("shoulder_clearing_pain_r" IN (0, 1))',
+        ),
+      );
+  static const VerificationMeta _ankleClearingPainLMeta =
+      const VerificationMeta('ankleClearingPainL');
+  @override
+  late final GeneratedColumn<bool> ankleClearingPainL = GeneratedColumn<bool>(
+    'ankle_clearing_pain_l',
+    aliasedName,
+    true,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("ankle_clearing_pain_l" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _ankleClearingPainRMeta =
+      const VerificationMeta('ankleClearingPainR');
+  @override
+  late final GeneratedColumn<bool> ankleClearingPainR = GeneratedColumn<bool>(
+    'ankle_clearing_pain_r',
+    aliasedName,
+    true,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("ankle_clearing_pain_r" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _ankleMobilityLMeta = const VerificationMeta(
+    'ankleMobilityL',
+  );
+  @override
+  late final GeneratedColumn<String> ankleMobilityL = GeneratedColumn<String>(
+    'ankle_mobility_l',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _ankleMobilityRMeta = const VerificationMeta(
+    'ankleMobilityR',
+  );
+  @override
+  late final GeneratedColumn<String> ankleMobilityR = GeneratedColumn<String>(
+    'ankle_mobility_r',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _commentDeepSquatMeta = const VerificationMeta(
+    'commentDeepSquat',
+  );
+  @override
+  late final GeneratedColumn<String> commentDeepSquat = GeneratedColumn<String>(
+    'comment_deep_squat',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _commentHurdleStepMeta = const VerificationMeta(
+    'commentHurdleStep',
+  );
+  @override
+  late final GeneratedColumn<String> commentHurdleStep =
+      GeneratedColumn<String>(
+        'comment_hurdle_step',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultValue: const Constant(''),
+      );
+  static const VerificationMeta _commentInlineLungeMeta =
+      const VerificationMeta('commentInlineLunge');
+  @override
+  late final GeneratedColumn<String> commentInlineLunge =
+      GeneratedColumn<String>(
+        'comment_inline_lunge',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultValue: const Constant(''),
+      );
+  static const VerificationMeta _commentShoulderMobilityMeta =
+      const VerificationMeta('commentShoulderMobility');
+  @override
+  late final GeneratedColumn<String> commentShoulderMobility =
+      GeneratedColumn<String>(
+        'comment_shoulder_mobility',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultValue: const Constant(''),
+      );
+  static const VerificationMeta _commentAslrMeta = const VerificationMeta(
+    'commentAslr',
+  );
+  @override
+  late final GeneratedColumn<String> commentAslr = GeneratedColumn<String>(
+    'comment_aslr',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _commentPushUpMeta = const VerificationMeta(
+    'commentPushUp',
+  );
+  @override
+  late final GeneratedColumn<String> commentPushUp = GeneratedColumn<String>(
+    'comment_push_up',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _commentRotaryStabilityMeta =
+      const VerificationMeta('commentRotaryStability');
+  @override
+  late final GeneratedColumn<String> commentRotaryStability =
+      GeneratedColumn<String>(
+        'comment_rotary_stability',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultValue: const Constant(''),
+      );
   @override
   List<GeneratedColumn> get $columns => [
     syncId,
@@ -2155,6 +2385,21 @@ class $FmsScreensTable extends FmsScreens
     extensionClearingPain,
     flexionClearingPain,
     notes,
+    tibiaHeight,
+    handLength,
+    shoulderClearingPainL,
+    shoulderClearingPainR,
+    ankleClearingPainL,
+    ankleClearingPainR,
+    ankleMobilityL,
+    ankleMobilityR,
+    commentDeepSquat,
+    commentHurdleStep,
+    commentInlineLunge,
+    commentShoulderMobility,
+    commentAslr,
+    commentPushUp,
+    commentRotaryStability,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -2361,6 +2606,138 @@ class $FmsScreensTable extends FmsScreens
         notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
       );
     }
+    if (data.containsKey('tibia_height')) {
+      context.handle(
+        _tibiaHeightMeta,
+        tibiaHeight.isAcceptableOrUnknown(
+          data['tibia_height']!,
+          _tibiaHeightMeta,
+        ),
+      );
+    }
+    if (data.containsKey('hand_length')) {
+      context.handle(
+        _handLengthMeta,
+        handLength.isAcceptableOrUnknown(data['hand_length']!, _handLengthMeta),
+      );
+    }
+    if (data.containsKey('shoulder_clearing_pain_l')) {
+      context.handle(
+        _shoulderClearingPainLMeta,
+        shoulderClearingPainL.isAcceptableOrUnknown(
+          data['shoulder_clearing_pain_l']!,
+          _shoulderClearingPainLMeta,
+        ),
+      );
+    }
+    if (data.containsKey('shoulder_clearing_pain_r')) {
+      context.handle(
+        _shoulderClearingPainRMeta,
+        shoulderClearingPainR.isAcceptableOrUnknown(
+          data['shoulder_clearing_pain_r']!,
+          _shoulderClearingPainRMeta,
+        ),
+      );
+    }
+    if (data.containsKey('ankle_clearing_pain_l')) {
+      context.handle(
+        _ankleClearingPainLMeta,
+        ankleClearingPainL.isAcceptableOrUnknown(
+          data['ankle_clearing_pain_l']!,
+          _ankleClearingPainLMeta,
+        ),
+      );
+    }
+    if (data.containsKey('ankle_clearing_pain_r')) {
+      context.handle(
+        _ankleClearingPainRMeta,
+        ankleClearingPainR.isAcceptableOrUnknown(
+          data['ankle_clearing_pain_r']!,
+          _ankleClearingPainRMeta,
+        ),
+      );
+    }
+    if (data.containsKey('ankle_mobility_l')) {
+      context.handle(
+        _ankleMobilityLMeta,
+        ankleMobilityL.isAcceptableOrUnknown(
+          data['ankle_mobility_l']!,
+          _ankleMobilityLMeta,
+        ),
+      );
+    }
+    if (data.containsKey('ankle_mobility_r')) {
+      context.handle(
+        _ankleMobilityRMeta,
+        ankleMobilityR.isAcceptableOrUnknown(
+          data['ankle_mobility_r']!,
+          _ankleMobilityRMeta,
+        ),
+      );
+    }
+    if (data.containsKey('comment_deep_squat')) {
+      context.handle(
+        _commentDeepSquatMeta,
+        commentDeepSquat.isAcceptableOrUnknown(
+          data['comment_deep_squat']!,
+          _commentDeepSquatMeta,
+        ),
+      );
+    }
+    if (data.containsKey('comment_hurdle_step')) {
+      context.handle(
+        _commentHurdleStepMeta,
+        commentHurdleStep.isAcceptableOrUnknown(
+          data['comment_hurdle_step']!,
+          _commentHurdleStepMeta,
+        ),
+      );
+    }
+    if (data.containsKey('comment_inline_lunge')) {
+      context.handle(
+        _commentInlineLungeMeta,
+        commentInlineLunge.isAcceptableOrUnknown(
+          data['comment_inline_lunge']!,
+          _commentInlineLungeMeta,
+        ),
+      );
+    }
+    if (data.containsKey('comment_shoulder_mobility')) {
+      context.handle(
+        _commentShoulderMobilityMeta,
+        commentShoulderMobility.isAcceptableOrUnknown(
+          data['comment_shoulder_mobility']!,
+          _commentShoulderMobilityMeta,
+        ),
+      );
+    }
+    if (data.containsKey('comment_aslr')) {
+      context.handle(
+        _commentAslrMeta,
+        commentAslr.isAcceptableOrUnknown(
+          data['comment_aslr']!,
+          _commentAslrMeta,
+        ),
+      );
+    }
+    if (data.containsKey('comment_push_up')) {
+      context.handle(
+        _commentPushUpMeta,
+        commentPushUp.isAcceptableOrUnknown(
+          data['comment_push_up']!,
+          _commentPushUpMeta,
+        ),
+      );
+    }
+    if (data.containsKey('comment_rotary_stability')) {
+      context.handle(
+        _commentRotaryStabilityMeta,
+        commentRotaryStability.isAcceptableOrUnknown(
+          data['comment_rotary_stability']!,
+          _commentRotaryStabilityMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -2458,6 +2835,66 @@ class $FmsScreensTable extends FmsScreens
         DriftSqlType.string,
         data['${effectivePrefix}notes'],
       )!,
+      tibiaHeight: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}tibia_height'],
+      ),
+      handLength: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}hand_length'],
+      ),
+      shoulderClearingPainL: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}shoulder_clearing_pain_l'],
+      ),
+      shoulderClearingPainR: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}shoulder_clearing_pain_r'],
+      ),
+      ankleClearingPainL: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}ankle_clearing_pain_l'],
+      ),
+      ankleClearingPainR: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}ankle_clearing_pain_r'],
+      ),
+      ankleMobilityL: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}ankle_mobility_l'],
+      ),
+      ankleMobilityR: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}ankle_mobility_r'],
+      ),
+      commentDeepSquat: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}comment_deep_squat'],
+      )!,
+      commentHurdleStep: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}comment_hurdle_step'],
+      )!,
+      commentInlineLunge: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}comment_inline_lunge'],
+      )!,
+      commentShoulderMobility: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}comment_shoulder_mobility'],
+      )!,
+      commentAslr: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}comment_aslr'],
+      )!,
+      commentPushUp: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}comment_push_up'],
+      )!,
+      commentRotaryStability: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}comment_rotary_stability'],
+      )!,
     );
   }
 
@@ -2495,6 +2932,32 @@ class FmsScreen extends DataClass implements Insertable<FmsScreen> {
   final bool extensionClearingPain;
   final bool flexionClearingPain;
   final String notes;
+
+  /// Inches, measured for the hurdle step and inline lunge set-up.
+  final double? tibiaHeight;
+
+  /// Inches, used for the shoulder mobility score.
+  final double? handLength;
+
+  /// Shoulder clearing pain per side. [shoulderClearingPain] stays true if
+  /// either side was painful, so older app versions still score it right.
+  final bool? shoulderClearingPainL;
+  final bool? shoulderClearingPainR;
+  final bool? ankleClearingPainL;
+  final bool? ankleClearingPainR;
+
+  /// 'red', 'yellow' or 'green'.
+  final String? ankleMobilityL;
+  final String? ankleMobilityR;
+
+  /// Comments per test, as on the score sheet.
+  final String commentDeepSquat;
+  final String commentHurdleStep;
+  final String commentInlineLunge;
+  final String commentShoulderMobility;
+  final String commentAslr;
+  final String commentPushUp;
+  final String commentRotaryStability;
   const FmsScreen({
     required this.syncId,
     required this.changedAt,
@@ -2518,6 +2981,21 @@ class FmsScreen extends DataClass implements Insertable<FmsScreen> {
     required this.extensionClearingPain,
     required this.flexionClearingPain,
     required this.notes,
+    this.tibiaHeight,
+    this.handLength,
+    this.shoulderClearingPainL,
+    this.shoulderClearingPainR,
+    this.ankleClearingPainL,
+    this.ankleClearingPainR,
+    this.ankleMobilityL,
+    this.ankleMobilityR,
+    required this.commentDeepSquat,
+    required this.commentHurdleStep,
+    required this.commentInlineLunge,
+    required this.commentShoulderMobility,
+    required this.commentAslr,
+    required this.commentPushUp,
+    required this.commentRotaryStability,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -2544,6 +3022,39 @@ class FmsScreen extends DataClass implements Insertable<FmsScreen> {
     map['extension_clearing_pain'] = Variable<bool>(extensionClearingPain);
     map['flexion_clearing_pain'] = Variable<bool>(flexionClearingPain);
     map['notes'] = Variable<String>(notes);
+    if (!nullToAbsent || tibiaHeight != null) {
+      map['tibia_height'] = Variable<double>(tibiaHeight);
+    }
+    if (!nullToAbsent || handLength != null) {
+      map['hand_length'] = Variable<double>(handLength);
+    }
+    if (!nullToAbsent || shoulderClearingPainL != null) {
+      map['shoulder_clearing_pain_l'] = Variable<bool>(shoulderClearingPainL);
+    }
+    if (!nullToAbsent || shoulderClearingPainR != null) {
+      map['shoulder_clearing_pain_r'] = Variable<bool>(shoulderClearingPainR);
+    }
+    if (!nullToAbsent || ankleClearingPainL != null) {
+      map['ankle_clearing_pain_l'] = Variable<bool>(ankleClearingPainL);
+    }
+    if (!nullToAbsent || ankleClearingPainR != null) {
+      map['ankle_clearing_pain_r'] = Variable<bool>(ankleClearingPainR);
+    }
+    if (!nullToAbsent || ankleMobilityL != null) {
+      map['ankle_mobility_l'] = Variable<String>(ankleMobilityL);
+    }
+    if (!nullToAbsent || ankleMobilityR != null) {
+      map['ankle_mobility_r'] = Variable<String>(ankleMobilityR);
+    }
+    map['comment_deep_squat'] = Variable<String>(commentDeepSquat);
+    map['comment_hurdle_step'] = Variable<String>(commentHurdleStep);
+    map['comment_inline_lunge'] = Variable<String>(commentInlineLunge);
+    map['comment_shoulder_mobility'] = Variable<String>(
+      commentShoulderMobility,
+    );
+    map['comment_aslr'] = Variable<String>(commentAslr);
+    map['comment_push_up'] = Variable<String>(commentPushUp);
+    map['comment_rotary_stability'] = Variable<String>(commentRotaryStability);
     return map;
   }
 
@@ -2571,6 +3082,37 @@ class FmsScreen extends DataClass implements Insertable<FmsScreen> {
       extensionClearingPain: Value(extensionClearingPain),
       flexionClearingPain: Value(flexionClearingPain),
       notes: Value(notes),
+      tibiaHeight: tibiaHeight == null && nullToAbsent
+          ? const Value.absent()
+          : Value(tibiaHeight),
+      handLength: handLength == null && nullToAbsent
+          ? const Value.absent()
+          : Value(handLength),
+      shoulderClearingPainL: shoulderClearingPainL == null && nullToAbsent
+          ? const Value.absent()
+          : Value(shoulderClearingPainL),
+      shoulderClearingPainR: shoulderClearingPainR == null && nullToAbsent
+          ? const Value.absent()
+          : Value(shoulderClearingPainR),
+      ankleClearingPainL: ankleClearingPainL == null && nullToAbsent
+          ? const Value.absent()
+          : Value(ankleClearingPainL),
+      ankleClearingPainR: ankleClearingPainR == null && nullToAbsent
+          ? const Value.absent()
+          : Value(ankleClearingPainR),
+      ankleMobilityL: ankleMobilityL == null && nullToAbsent
+          ? const Value.absent()
+          : Value(ankleMobilityL),
+      ankleMobilityR: ankleMobilityR == null && nullToAbsent
+          ? const Value.absent()
+          : Value(ankleMobilityR),
+      commentDeepSquat: Value(commentDeepSquat),
+      commentHurdleStep: Value(commentHurdleStep),
+      commentInlineLunge: Value(commentInlineLunge),
+      commentShoulderMobility: Value(commentShoulderMobility),
+      commentAslr: Value(commentAslr),
+      commentPushUp: Value(commentPushUp),
+      commentRotaryStability: Value(commentRotaryStability),
     );
   }
 
@@ -2610,6 +3152,35 @@ class FmsScreen extends DataClass implements Insertable<FmsScreen> {
         json['flexionClearingPain'],
       ),
       notes: serializer.fromJson<String>(json['notes']),
+      tibiaHeight: serializer.fromJson<double?>(json['tibiaHeight']),
+      handLength: serializer.fromJson<double?>(json['handLength']),
+      shoulderClearingPainL: serializer.fromJson<bool?>(
+        json['shoulderClearingPainL'],
+      ),
+      shoulderClearingPainR: serializer.fromJson<bool?>(
+        json['shoulderClearingPainR'],
+      ),
+      ankleClearingPainL: serializer.fromJson<bool?>(
+        json['ankleClearingPainL'],
+      ),
+      ankleClearingPainR: serializer.fromJson<bool?>(
+        json['ankleClearingPainR'],
+      ),
+      ankleMobilityL: serializer.fromJson<String?>(json['ankleMobilityL']),
+      ankleMobilityR: serializer.fromJson<String?>(json['ankleMobilityR']),
+      commentDeepSquat: serializer.fromJson<String>(json['commentDeepSquat']),
+      commentHurdleStep: serializer.fromJson<String>(json['commentHurdleStep']),
+      commentInlineLunge: serializer.fromJson<String>(
+        json['commentInlineLunge'],
+      ),
+      commentShoulderMobility: serializer.fromJson<String>(
+        json['commentShoulderMobility'],
+      ),
+      commentAslr: serializer.fromJson<String>(json['commentAslr']),
+      commentPushUp: serializer.fromJson<String>(json['commentPushUp']),
+      commentRotaryStability: serializer.fromJson<String>(
+        json['commentRotaryStability'],
+      ),
     );
   }
   @override
@@ -2638,6 +3209,25 @@ class FmsScreen extends DataClass implements Insertable<FmsScreen> {
       'extensionClearingPain': serializer.toJson<bool>(extensionClearingPain),
       'flexionClearingPain': serializer.toJson<bool>(flexionClearingPain),
       'notes': serializer.toJson<String>(notes),
+      'tibiaHeight': serializer.toJson<double?>(tibiaHeight),
+      'handLength': serializer.toJson<double?>(handLength),
+      'shoulderClearingPainL': serializer.toJson<bool?>(shoulderClearingPainL),
+      'shoulderClearingPainR': serializer.toJson<bool?>(shoulderClearingPainR),
+      'ankleClearingPainL': serializer.toJson<bool?>(ankleClearingPainL),
+      'ankleClearingPainR': serializer.toJson<bool?>(ankleClearingPainR),
+      'ankleMobilityL': serializer.toJson<String?>(ankleMobilityL),
+      'ankleMobilityR': serializer.toJson<String?>(ankleMobilityR),
+      'commentDeepSquat': serializer.toJson<String>(commentDeepSquat),
+      'commentHurdleStep': serializer.toJson<String>(commentHurdleStep),
+      'commentInlineLunge': serializer.toJson<String>(commentInlineLunge),
+      'commentShoulderMobility': serializer.toJson<String>(
+        commentShoulderMobility,
+      ),
+      'commentAslr': serializer.toJson<String>(commentAslr),
+      'commentPushUp': serializer.toJson<String>(commentPushUp),
+      'commentRotaryStability': serializer.toJson<String>(
+        commentRotaryStability,
+      ),
     };
   }
 
@@ -2664,6 +3254,21 @@ class FmsScreen extends DataClass implements Insertable<FmsScreen> {
     bool? extensionClearingPain,
     bool? flexionClearingPain,
     String? notes,
+    Value<double?> tibiaHeight = const Value.absent(),
+    Value<double?> handLength = const Value.absent(),
+    Value<bool?> shoulderClearingPainL = const Value.absent(),
+    Value<bool?> shoulderClearingPainR = const Value.absent(),
+    Value<bool?> ankleClearingPainL = const Value.absent(),
+    Value<bool?> ankleClearingPainR = const Value.absent(),
+    Value<String?> ankleMobilityL = const Value.absent(),
+    Value<String?> ankleMobilityR = const Value.absent(),
+    String? commentDeepSquat,
+    String? commentHurdleStep,
+    String? commentInlineLunge,
+    String? commentShoulderMobility,
+    String? commentAslr,
+    String? commentPushUp,
+    String? commentRotaryStability,
   }) => FmsScreen(
     syncId: syncId ?? this.syncId,
     changedAt: changedAt ?? this.changedAt,
@@ -2687,6 +3292,35 @@ class FmsScreen extends DataClass implements Insertable<FmsScreen> {
     extensionClearingPain: extensionClearingPain ?? this.extensionClearingPain,
     flexionClearingPain: flexionClearingPain ?? this.flexionClearingPain,
     notes: notes ?? this.notes,
+    tibiaHeight: tibiaHeight.present ? tibiaHeight.value : this.tibiaHeight,
+    handLength: handLength.present ? handLength.value : this.handLength,
+    shoulderClearingPainL: shoulderClearingPainL.present
+        ? shoulderClearingPainL.value
+        : this.shoulderClearingPainL,
+    shoulderClearingPainR: shoulderClearingPainR.present
+        ? shoulderClearingPainR.value
+        : this.shoulderClearingPainR,
+    ankleClearingPainL: ankleClearingPainL.present
+        ? ankleClearingPainL.value
+        : this.ankleClearingPainL,
+    ankleClearingPainR: ankleClearingPainR.present
+        ? ankleClearingPainR.value
+        : this.ankleClearingPainR,
+    ankleMobilityL: ankleMobilityL.present
+        ? ankleMobilityL.value
+        : this.ankleMobilityL,
+    ankleMobilityR: ankleMobilityR.present
+        ? ankleMobilityR.value
+        : this.ankleMobilityR,
+    commentDeepSquat: commentDeepSquat ?? this.commentDeepSquat,
+    commentHurdleStep: commentHurdleStep ?? this.commentHurdleStep,
+    commentInlineLunge: commentInlineLunge ?? this.commentInlineLunge,
+    commentShoulderMobility:
+        commentShoulderMobility ?? this.commentShoulderMobility,
+    commentAslr: commentAslr ?? this.commentAslr,
+    commentPushUp: commentPushUp ?? this.commentPushUp,
+    commentRotaryStability:
+        commentRotaryStability ?? this.commentRotaryStability,
   );
   FmsScreen copyWithCompanion(FmsScreensCompanion data) {
     return FmsScreen(
@@ -2738,6 +3372,51 @@ class FmsScreen extends DataClass implements Insertable<FmsScreen> {
           ? data.flexionClearingPain.value
           : this.flexionClearingPain,
       notes: data.notes.present ? data.notes.value : this.notes,
+      tibiaHeight: data.tibiaHeight.present
+          ? data.tibiaHeight.value
+          : this.tibiaHeight,
+      handLength: data.handLength.present
+          ? data.handLength.value
+          : this.handLength,
+      shoulderClearingPainL: data.shoulderClearingPainL.present
+          ? data.shoulderClearingPainL.value
+          : this.shoulderClearingPainL,
+      shoulderClearingPainR: data.shoulderClearingPainR.present
+          ? data.shoulderClearingPainR.value
+          : this.shoulderClearingPainR,
+      ankleClearingPainL: data.ankleClearingPainL.present
+          ? data.ankleClearingPainL.value
+          : this.ankleClearingPainL,
+      ankleClearingPainR: data.ankleClearingPainR.present
+          ? data.ankleClearingPainR.value
+          : this.ankleClearingPainR,
+      ankleMobilityL: data.ankleMobilityL.present
+          ? data.ankleMobilityL.value
+          : this.ankleMobilityL,
+      ankleMobilityR: data.ankleMobilityR.present
+          ? data.ankleMobilityR.value
+          : this.ankleMobilityR,
+      commentDeepSquat: data.commentDeepSquat.present
+          ? data.commentDeepSquat.value
+          : this.commentDeepSquat,
+      commentHurdleStep: data.commentHurdleStep.present
+          ? data.commentHurdleStep.value
+          : this.commentHurdleStep,
+      commentInlineLunge: data.commentInlineLunge.present
+          ? data.commentInlineLunge.value
+          : this.commentInlineLunge,
+      commentShoulderMobility: data.commentShoulderMobility.present
+          ? data.commentShoulderMobility.value
+          : this.commentShoulderMobility,
+      commentAslr: data.commentAslr.present
+          ? data.commentAslr.value
+          : this.commentAslr,
+      commentPushUp: data.commentPushUp.present
+          ? data.commentPushUp.value
+          : this.commentPushUp,
+      commentRotaryStability: data.commentRotaryStability.present
+          ? data.commentRotaryStability.value
+          : this.commentRotaryStability,
     );
   }
 
@@ -2765,7 +3444,22 @@ class FmsScreen extends DataClass implements Insertable<FmsScreen> {
           ..write('shoulderClearingPain: $shoulderClearingPain, ')
           ..write('extensionClearingPain: $extensionClearingPain, ')
           ..write('flexionClearingPain: $flexionClearingPain, ')
-          ..write('notes: $notes')
+          ..write('notes: $notes, ')
+          ..write('tibiaHeight: $tibiaHeight, ')
+          ..write('handLength: $handLength, ')
+          ..write('shoulderClearingPainL: $shoulderClearingPainL, ')
+          ..write('shoulderClearingPainR: $shoulderClearingPainR, ')
+          ..write('ankleClearingPainL: $ankleClearingPainL, ')
+          ..write('ankleClearingPainR: $ankleClearingPainR, ')
+          ..write('ankleMobilityL: $ankleMobilityL, ')
+          ..write('ankleMobilityR: $ankleMobilityR, ')
+          ..write('commentDeepSquat: $commentDeepSquat, ')
+          ..write('commentHurdleStep: $commentHurdleStep, ')
+          ..write('commentInlineLunge: $commentInlineLunge, ')
+          ..write('commentShoulderMobility: $commentShoulderMobility, ')
+          ..write('commentAslr: $commentAslr, ')
+          ..write('commentPushUp: $commentPushUp, ')
+          ..write('commentRotaryStability: $commentRotaryStability')
           ..write(')'))
         .toString();
   }
@@ -2794,6 +3488,21 @@ class FmsScreen extends DataClass implements Insertable<FmsScreen> {
     extensionClearingPain,
     flexionClearingPain,
     notes,
+    tibiaHeight,
+    handLength,
+    shoulderClearingPainL,
+    shoulderClearingPainR,
+    ankleClearingPainL,
+    ankleClearingPainR,
+    ankleMobilityL,
+    ankleMobilityR,
+    commentDeepSquat,
+    commentHurdleStep,
+    commentInlineLunge,
+    commentShoulderMobility,
+    commentAslr,
+    commentPushUp,
+    commentRotaryStability,
   ]);
   @override
   bool operator ==(Object other) =>
@@ -2820,7 +3529,22 @@ class FmsScreen extends DataClass implements Insertable<FmsScreen> {
           other.shoulderClearingPain == this.shoulderClearingPain &&
           other.extensionClearingPain == this.extensionClearingPain &&
           other.flexionClearingPain == this.flexionClearingPain &&
-          other.notes == this.notes);
+          other.notes == this.notes &&
+          other.tibiaHeight == this.tibiaHeight &&
+          other.handLength == this.handLength &&
+          other.shoulderClearingPainL == this.shoulderClearingPainL &&
+          other.shoulderClearingPainR == this.shoulderClearingPainR &&
+          other.ankleClearingPainL == this.ankleClearingPainL &&
+          other.ankleClearingPainR == this.ankleClearingPainR &&
+          other.ankleMobilityL == this.ankleMobilityL &&
+          other.ankleMobilityR == this.ankleMobilityR &&
+          other.commentDeepSquat == this.commentDeepSquat &&
+          other.commentHurdleStep == this.commentHurdleStep &&
+          other.commentInlineLunge == this.commentInlineLunge &&
+          other.commentShoulderMobility == this.commentShoulderMobility &&
+          other.commentAslr == this.commentAslr &&
+          other.commentPushUp == this.commentPushUp &&
+          other.commentRotaryStability == this.commentRotaryStability);
 }
 
 class FmsScreensCompanion extends UpdateCompanion<FmsScreen> {
@@ -2846,6 +3570,21 @@ class FmsScreensCompanion extends UpdateCompanion<FmsScreen> {
   final Value<bool> extensionClearingPain;
   final Value<bool> flexionClearingPain;
   final Value<String> notes;
+  final Value<double?> tibiaHeight;
+  final Value<double?> handLength;
+  final Value<bool?> shoulderClearingPainL;
+  final Value<bool?> shoulderClearingPainR;
+  final Value<bool?> ankleClearingPainL;
+  final Value<bool?> ankleClearingPainR;
+  final Value<String?> ankleMobilityL;
+  final Value<String?> ankleMobilityR;
+  final Value<String> commentDeepSquat;
+  final Value<String> commentHurdleStep;
+  final Value<String> commentInlineLunge;
+  final Value<String> commentShoulderMobility;
+  final Value<String> commentAslr;
+  final Value<String> commentPushUp;
+  final Value<String> commentRotaryStability;
   const FmsScreensCompanion({
     this.syncId = const Value.absent(),
     this.changedAt = const Value.absent(),
@@ -2869,6 +3608,21 @@ class FmsScreensCompanion extends UpdateCompanion<FmsScreen> {
     this.extensionClearingPain = const Value.absent(),
     this.flexionClearingPain = const Value.absent(),
     this.notes = const Value.absent(),
+    this.tibiaHeight = const Value.absent(),
+    this.handLength = const Value.absent(),
+    this.shoulderClearingPainL = const Value.absent(),
+    this.shoulderClearingPainR = const Value.absent(),
+    this.ankleClearingPainL = const Value.absent(),
+    this.ankleClearingPainR = const Value.absent(),
+    this.ankleMobilityL = const Value.absent(),
+    this.ankleMobilityR = const Value.absent(),
+    this.commentDeepSquat = const Value.absent(),
+    this.commentHurdleStep = const Value.absent(),
+    this.commentInlineLunge = const Value.absent(),
+    this.commentShoulderMobility = const Value.absent(),
+    this.commentAslr = const Value.absent(),
+    this.commentPushUp = const Value.absent(),
+    this.commentRotaryStability = const Value.absent(),
   });
   FmsScreensCompanion.insert({
     this.syncId = const Value.absent(),
@@ -2893,6 +3647,21 @@ class FmsScreensCompanion extends UpdateCompanion<FmsScreen> {
     this.extensionClearingPain = const Value.absent(),
     this.flexionClearingPain = const Value.absent(),
     this.notes = const Value.absent(),
+    this.tibiaHeight = const Value.absent(),
+    this.handLength = const Value.absent(),
+    this.shoulderClearingPainL = const Value.absent(),
+    this.shoulderClearingPainR = const Value.absent(),
+    this.ankleClearingPainL = const Value.absent(),
+    this.ankleClearingPainR = const Value.absent(),
+    this.ankleMobilityL = const Value.absent(),
+    this.ankleMobilityR = const Value.absent(),
+    this.commentDeepSquat = const Value.absent(),
+    this.commentHurdleStep = const Value.absent(),
+    this.commentInlineLunge = const Value.absent(),
+    this.commentShoulderMobility = const Value.absent(),
+    this.commentAslr = const Value.absent(),
+    this.commentPushUp = const Value.absent(),
+    this.commentRotaryStability = const Value.absent(),
   }) : athleteId = Value(athleteId),
        screenedOn = Value(screenedOn),
        deepSquat = Value(deepSquat),
@@ -2930,6 +3699,21 @@ class FmsScreensCompanion extends UpdateCompanion<FmsScreen> {
     Expression<bool>? extensionClearingPain,
     Expression<bool>? flexionClearingPain,
     Expression<String>? notes,
+    Expression<double>? tibiaHeight,
+    Expression<double>? handLength,
+    Expression<bool>? shoulderClearingPainL,
+    Expression<bool>? shoulderClearingPainR,
+    Expression<bool>? ankleClearingPainL,
+    Expression<bool>? ankleClearingPainR,
+    Expression<String>? ankleMobilityL,
+    Expression<String>? ankleMobilityR,
+    Expression<String>? commentDeepSquat,
+    Expression<String>? commentHurdleStep,
+    Expression<String>? commentInlineLunge,
+    Expression<String>? commentShoulderMobility,
+    Expression<String>? commentAslr,
+    Expression<String>? commentPushUp,
+    Expression<String>? commentRotaryStability,
   }) {
     return RawValuesInsertable({
       if (syncId != null) 'sync_id': syncId,
@@ -2958,6 +3742,28 @@ class FmsScreensCompanion extends UpdateCompanion<FmsScreen> {
       if (flexionClearingPain != null)
         'flexion_clearing_pain': flexionClearingPain,
       if (notes != null) 'notes': notes,
+      if (tibiaHeight != null) 'tibia_height': tibiaHeight,
+      if (handLength != null) 'hand_length': handLength,
+      if (shoulderClearingPainL != null)
+        'shoulder_clearing_pain_l': shoulderClearingPainL,
+      if (shoulderClearingPainR != null)
+        'shoulder_clearing_pain_r': shoulderClearingPainR,
+      if (ankleClearingPainL != null)
+        'ankle_clearing_pain_l': ankleClearingPainL,
+      if (ankleClearingPainR != null)
+        'ankle_clearing_pain_r': ankleClearingPainR,
+      if (ankleMobilityL != null) 'ankle_mobility_l': ankleMobilityL,
+      if (ankleMobilityR != null) 'ankle_mobility_r': ankleMobilityR,
+      if (commentDeepSquat != null) 'comment_deep_squat': commentDeepSquat,
+      if (commentHurdleStep != null) 'comment_hurdle_step': commentHurdleStep,
+      if (commentInlineLunge != null)
+        'comment_inline_lunge': commentInlineLunge,
+      if (commentShoulderMobility != null)
+        'comment_shoulder_mobility': commentShoulderMobility,
+      if (commentAslr != null) 'comment_aslr': commentAslr,
+      if (commentPushUp != null) 'comment_push_up': commentPushUp,
+      if (commentRotaryStability != null)
+        'comment_rotary_stability': commentRotaryStability,
     });
   }
 
@@ -2984,6 +3790,21 @@ class FmsScreensCompanion extends UpdateCompanion<FmsScreen> {
     Value<bool>? extensionClearingPain,
     Value<bool>? flexionClearingPain,
     Value<String>? notes,
+    Value<double?>? tibiaHeight,
+    Value<double?>? handLength,
+    Value<bool?>? shoulderClearingPainL,
+    Value<bool?>? shoulderClearingPainR,
+    Value<bool?>? ankleClearingPainL,
+    Value<bool?>? ankleClearingPainR,
+    Value<String?>? ankleMobilityL,
+    Value<String?>? ankleMobilityR,
+    Value<String>? commentDeepSquat,
+    Value<String>? commentHurdleStep,
+    Value<String>? commentInlineLunge,
+    Value<String>? commentShoulderMobility,
+    Value<String>? commentAslr,
+    Value<String>? commentPushUp,
+    Value<String>? commentRotaryStability,
   }) {
     return FmsScreensCompanion(
       syncId: syncId ?? this.syncId,
@@ -3009,6 +3830,25 @@ class FmsScreensCompanion extends UpdateCompanion<FmsScreen> {
           extensionClearingPain ?? this.extensionClearingPain,
       flexionClearingPain: flexionClearingPain ?? this.flexionClearingPain,
       notes: notes ?? this.notes,
+      tibiaHeight: tibiaHeight ?? this.tibiaHeight,
+      handLength: handLength ?? this.handLength,
+      shoulderClearingPainL:
+          shoulderClearingPainL ?? this.shoulderClearingPainL,
+      shoulderClearingPainR:
+          shoulderClearingPainR ?? this.shoulderClearingPainR,
+      ankleClearingPainL: ankleClearingPainL ?? this.ankleClearingPainL,
+      ankleClearingPainR: ankleClearingPainR ?? this.ankleClearingPainR,
+      ankleMobilityL: ankleMobilityL ?? this.ankleMobilityL,
+      ankleMobilityR: ankleMobilityR ?? this.ankleMobilityR,
+      commentDeepSquat: commentDeepSquat ?? this.commentDeepSquat,
+      commentHurdleStep: commentHurdleStep ?? this.commentHurdleStep,
+      commentInlineLunge: commentInlineLunge ?? this.commentInlineLunge,
+      commentShoulderMobility:
+          commentShoulderMobility ?? this.commentShoulderMobility,
+      commentAslr: commentAslr ?? this.commentAslr,
+      commentPushUp: commentPushUp ?? this.commentPushUp,
+      commentRotaryStability:
+          commentRotaryStability ?? this.commentRotaryStability,
     );
   }
 
@@ -3087,6 +3927,59 @@ class FmsScreensCompanion extends UpdateCompanion<FmsScreen> {
     if (notes.present) {
       map['notes'] = Variable<String>(notes.value);
     }
+    if (tibiaHeight.present) {
+      map['tibia_height'] = Variable<double>(tibiaHeight.value);
+    }
+    if (handLength.present) {
+      map['hand_length'] = Variable<double>(handLength.value);
+    }
+    if (shoulderClearingPainL.present) {
+      map['shoulder_clearing_pain_l'] = Variable<bool>(
+        shoulderClearingPainL.value,
+      );
+    }
+    if (shoulderClearingPainR.present) {
+      map['shoulder_clearing_pain_r'] = Variable<bool>(
+        shoulderClearingPainR.value,
+      );
+    }
+    if (ankleClearingPainL.present) {
+      map['ankle_clearing_pain_l'] = Variable<bool>(ankleClearingPainL.value);
+    }
+    if (ankleClearingPainR.present) {
+      map['ankle_clearing_pain_r'] = Variable<bool>(ankleClearingPainR.value);
+    }
+    if (ankleMobilityL.present) {
+      map['ankle_mobility_l'] = Variable<String>(ankleMobilityL.value);
+    }
+    if (ankleMobilityR.present) {
+      map['ankle_mobility_r'] = Variable<String>(ankleMobilityR.value);
+    }
+    if (commentDeepSquat.present) {
+      map['comment_deep_squat'] = Variable<String>(commentDeepSquat.value);
+    }
+    if (commentHurdleStep.present) {
+      map['comment_hurdle_step'] = Variable<String>(commentHurdleStep.value);
+    }
+    if (commentInlineLunge.present) {
+      map['comment_inline_lunge'] = Variable<String>(commentInlineLunge.value);
+    }
+    if (commentShoulderMobility.present) {
+      map['comment_shoulder_mobility'] = Variable<String>(
+        commentShoulderMobility.value,
+      );
+    }
+    if (commentAslr.present) {
+      map['comment_aslr'] = Variable<String>(commentAslr.value);
+    }
+    if (commentPushUp.present) {
+      map['comment_push_up'] = Variable<String>(commentPushUp.value);
+    }
+    if (commentRotaryStability.present) {
+      map['comment_rotary_stability'] = Variable<String>(
+        commentRotaryStability.value,
+      );
+    }
     return map;
   }
 
@@ -3114,7 +4007,22 @@ class FmsScreensCompanion extends UpdateCompanion<FmsScreen> {
           ..write('shoulderClearingPain: $shoulderClearingPain, ')
           ..write('extensionClearingPain: $extensionClearingPain, ')
           ..write('flexionClearingPain: $flexionClearingPain, ')
-          ..write('notes: $notes')
+          ..write('notes: $notes, ')
+          ..write('tibiaHeight: $tibiaHeight, ')
+          ..write('handLength: $handLength, ')
+          ..write('shoulderClearingPainL: $shoulderClearingPainL, ')
+          ..write('shoulderClearingPainR: $shoulderClearingPainR, ')
+          ..write('ankleClearingPainL: $ankleClearingPainL, ')
+          ..write('ankleClearingPainR: $ankleClearingPainR, ')
+          ..write('ankleMobilityL: $ankleMobilityL, ')
+          ..write('ankleMobilityR: $ankleMobilityR, ')
+          ..write('commentDeepSquat: $commentDeepSquat, ')
+          ..write('commentHurdleStep: $commentHurdleStep, ')
+          ..write('commentInlineLunge: $commentInlineLunge, ')
+          ..write('commentShoulderMobility: $commentShoulderMobility, ')
+          ..write('commentAslr: $commentAslr, ')
+          ..write('commentPushUp: $commentPushUp, ')
+          ..write('commentRotaryStability: $commentRotaryStability')
           ..write(')'))
         .toString();
   }
@@ -5251,6 +6159,7 @@ typedef $$AthletesTableCreateCompanionBuilder = AthletesCompanion Function({
   Value<String> guardianPhone,
   Value<String> guardianEmail,
   Value<String> notes,
+  Value<String?> sex,
   Value<bool> archived,
   Value<DateTime> createdAt,
 });
@@ -5274,6 +6183,7 @@ typedef $$AthletesTableUpdateCompanionBuilder = AthletesCompanion Function({
   Value<String> guardianPhone,
   Value<String> guardianEmail,
   Value<String> notes,
+  Value<String?> sex,
   Value<bool> archived,
   Value<DateTime> createdAt,
 });
@@ -5475,6 +6385,11 @@ class $$AthletesTableFilterComposer
 
   ColumnFilters<String> get notes => $composableBuilder(
     column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sex => $composableBuilder(
+    column: $table.sex,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -5718,6 +6633,11 @@ class $$AthletesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get sex => $composableBuilder(
+    column: $table.sex,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<bool> get archived => $composableBuilder(
     column: $table.archived,
     builder: (column) => ColumnOrderings(column),
@@ -5800,6 +6720,9 @@ class $$AthletesTableAnnotationComposer
 
   GeneratedColumn<String> get notes =>
       $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<String> get sex =>
+      $composableBuilder(column: $table.sex, builder: (column) => column);
 
   GeneratedColumn<bool> get archived =>
       $composableBuilder(column: $table.archived, builder: (column) => column);
@@ -5986,6 +6909,7 @@ class $$AthletesTableTableManager
                 Value<String> guardianPhone = const Value.absent(),
                 Value<String> guardianEmail = const Value.absent(),
                 Value<String> notes = const Value.absent(),
+                Value<String?> sex = const Value.absent(),
                 Value<bool> archived = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
               }) => AthletesCompanion(
@@ -6008,6 +6932,7 @@ class $$AthletesTableTableManager
                 guardianPhone: guardianPhone,
                 guardianEmail: guardianEmail,
                 notes: notes,
+                sex: sex,
                 archived: archived,
                 createdAt: createdAt,
               ),
@@ -6032,6 +6957,7 @@ class $$AthletesTableTableManager
                 Value<String> guardianPhone = const Value.absent(),
                 Value<String> guardianEmail = const Value.absent(),
                 Value<String> notes = const Value.absent(),
+                Value<String?> sex = const Value.absent(),
                 Value<bool> archived = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
               }) => AthletesCompanion.insert(
@@ -6054,6 +6980,7 @@ class $$AthletesTableTableManager
                 guardianPhone: guardianPhone,
                 guardianEmail: guardianEmail,
                 notes: notes,
+                sex: sex,
                 archived: archived,
                 createdAt: createdAt,
               ),
@@ -6621,6 +7548,21 @@ typedef $$FmsScreensTableCreateCompanionBuilder = FmsScreensCompanion Function({
   Value<bool> extensionClearingPain,
   Value<bool> flexionClearingPain,
   Value<String> notes,
+  Value<double?> tibiaHeight,
+  Value<double?> handLength,
+  Value<bool?> shoulderClearingPainL,
+  Value<bool?> shoulderClearingPainR,
+  Value<bool?> ankleClearingPainL,
+  Value<bool?> ankleClearingPainR,
+  Value<String?> ankleMobilityL,
+  Value<String?> ankleMobilityR,
+  Value<String> commentDeepSquat,
+  Value<String> commentHurdleStep,
+  Value<String> commentInlineLunge,
+  Value<String> commentShoulderMobility,
+  Value<String> commentAslr,
+  Value<String> commentPushUp,
+  Value<String> commentRotaryStability,
 });
 typedef $$FmsScreensTableUpdateCompanionBuilder = FmsScreensCompanion Function({
   Value<String> syncId,
@@ -6645,6 +7587,21 @@ typedef $$FmsScreensTableUpdateCompanionBuilder = FmsScreensCompanion Function({
   Value<bool> extensionClearingPain,
   Value<bool> flexionClearingPain,
   Value<String> notes,
+  Value<double?> tibiaHeight,
+  Value<double?> handLength,
+  Value<bool?> shoulderClearingPainL,
+  Value<bool?> shoulderClearingPainR,
+  Value<bool?> ankleClearingPainL,
+  Value<bool?> ankleClearingPainR,
+  Value<String?> ankleMobilityL,
+  Value<String?> ankleMobilityR,
+  Value<String> commentDeepSquat,
+  Value<String> commentHurdleStep,
+  Value<String> commentInlineLunge,
+  Value<String> commentShoulderMobility,
+  Value<String> commentAslr,
+  Value<String> commentPushUp,
+  Value<String> commentRotaryStability,
 });
 
 final class $$FmsScreensTableReferences
@@ -6780,6 +7737,81 @@ class $$FmsScreensTableFilterComposer
 
   ColumnFilters<String> get notes => $composableBuilder(
     column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get tibiaHeight => $composableBuilder(
+    column: $table.tibiaHeight,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get handLength => $composableBuilder(
+    column: $table.handLength,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get shoulderClearingPainL => $composableBuilder(
+    column: $table.shoulderClearingPainL,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get shoulderClearingPainR => $composableBuilder(
+    column: $table.shoulderClearingPainR,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get ankleClearingPainL => $composableBuilder(
+    column: $table.ankleClearingPainL,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get ankleClearingPainR => $composableBuilder(
+    column: $table.ankleClearingPainR,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get ankleMobilityL => $composableBuilder(
+    column: $table.ankleMobilityL,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get ankleMobilityR => $composableBuilder(
+    column: $table.ankleMobilityR,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get commentDeepSquat => $composableBuilder(
+    column: $table.commentDeepSquat,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get commentHurdleStep => $composableBuilder(
+    column: $table.commentHurdleStep,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get commentInlineLunge => $composableBuilder(
+    column: $table.commentInlineLunge,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get commentShoulderMobility => $composableBuilder(
+    column: $table.commentShoulderMobility,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get commentAslr => $composableBuilder(
+    column: $table.commentAslr,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get commentPushUp => $composableBuilder(
+    column: $table.commentPushUp,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get commentRotaryStability => $composableBuilder(
+    column: $table.commentRotaryStability,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -6921,6 +7953,81 @@ class $$FmsScreensTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<double> get tibiaHeight => $composableBuilder(
+    column: $table.tibiaHeight,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get handLength => $composableBuilder(
+    column: $table.handLength,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get shoulderClearingPainL => $composableBuilder(
+    column: $table.shoulderClearingPainL,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get shoulderClearingPainR => $composableBuilder(
+    column: $table.shoulderClearingPainR,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get ankleClearingPainL => $composableBuilder(
+    column: $table.ankleClearingPainL,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get ankleClearingPainR => $composableBuilder(
+    column: $table.ankleClearingPainR,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get ankleMobilityL => $composableBuilder(
+    column: $table.ankleMobilityL,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get ankleMobilityR => $composableBuilder(
+    column: $table.ankleMobilityR,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get commentDeepSquat => $composableBuilder(
+    column: $table.commentDeepSquat,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get commentHurdleStep => $composableBuilder(
+    column: $table.commentHurdleStep,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get commentInlineLunge => $composableBuilder(
+    column: $table.commentInlineLunge,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get commentShoulderMobility => $composableBuilder(
+    column: $table.commentShoulderMobility,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get commentAslr => $composableBuilder(
+    column: $table.commentAslr,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get commentPushUp => $composableBuilder(
+    column: $table.commentPushUp,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get commentRotaryStability => $composableBuilder(
+    column: $table.commentRotaryStability,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $$AthletesTableOrderingComposer get athleteId {
     final $$AthletesTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -7043,6 +8150,81 @@ class $$FmsScreensTableAnnotationComposer
   GeneratedColumn<String> get notes =>
       $composableBuilder(column: $table.notes, builder: (column) => column);
 
+  GeneratedColumn<double> get tibiaHeight => $composableBuilder(
+    column: $table.tibiaHeight,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get handLength => $composableBuilder(
+    column: $table.handLength,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get shoulderClearingPainL => $composableBuilder(
+    column: $table.shoulderClearingPainL,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get shoulderClearingPainR => $composableBuilder(
+    column: $table.shoulderClearingPainR,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get ankleClearingPainL => $composableBuilder(
+    column: $table.ankleClearingPainL,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get ankleClearingPainR => $composableBuilder(
+    column: $table.ankleClearingPainR,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get ankleMobilityL => $composableBuilder(
+    column: $table.ankleMobilityL,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get ankleMobilityR => $composableBuilder(
+    column: $table.ankleMobilityR,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get commentDeepSquat => $composableBuilder(
+    column: $table.commentDeepSquat,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get commentHurdleStep => $composableBuilder(
+    column: $table.commentHurdleStep,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get commentInlineLunge => $composableBuilder(
+    column: $table.commentInlineLunge,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get commentShoulderMobility => $composableBuilder(
+    column: $table.commentShoulderMobility,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get commentAslr => $composableBuilder(
+    column: $table.commentAslr,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get commentPushUp => $composableBuilder(
+    column: $table.commentPushUp,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get commentRotaryStability => $composableBuilder(
+    column: $table.commentRotaryStability,
+    builder: (column) => column,
+  );
+
   $$AthletesTableAnnotationComposer get athleteId {
     final $$AthletesTableAnnotationComposer composer = $composerBuilder(
       composer: this,
@@ -7117,6 +8299,21 @@ class $$FmsScreensTableTableManager
                 Value<bool> extensionClearingPain = const Value.absent(),
                 Value<bool> flexionClearingPain = const Value.absent(),
                 Value<String> notes = const Value.absent(),
+                Value<double?> tibiaHeight = const Value.absent(),
+                Value<double?> handLength = const Value.absent(),
+                Value<bool?> shoulderClearingPainL = const Value.absent(),
+                Value<bool?> shoulderClearingPainR = const Value.absent(),
+                Value<bool?> ankleClearingPainL = const Value.absent(),
+                Value<bool?> ankleClearingPainR = const Value.absent(),
+                Value<String?> ankleMobilityL = const Value.absent(),
+                Value<String?> ankleMobilityR = const Value.absent(),
+                Value<String> commentDeepSquat = const Value.absent(),
+                Value<String> commentHurdleStep = const Value.absent(),
+                Value<String> commentInlineLunge = const Value.absent(),
+                Value<String> commentShoulderMobility = const Value.absent(),
+                Value<String> commentAslr = const Value.absent(),
+                Value<String> commentPushUp = const Value.absent(),
+                Value<String> commentRotaryStability = const Value.absent(),
               }) => FmsScreensCompanion(
                 syncId: syncId,
                 changedAt: changedAt,
@@ -7140,6 +8337,21 @@ class $$FmsScreensTableTableManager
                 extensionClearingPain: extensionClearingPain,
                 flexionClearingPain: flexionClearingPain,
                 notes: notes,
+                tibiaHeight: tibiaHeight,
+                handLength: handLength,
+                shoulderClearingPainL: shoulderClearingPainL,
+                shoulderClearingPainR: shoulderClearingPainR,
+                ankleClearingPainL: ankleClearingPainL,
+                ankleClearingPainR: ankleClearingPainR,
+                ankleMobilityL: ankleMobilityL,
+                ankleMobilityR: ankleMobilityR,
+                commentDeepSquat: commentDeepSquat,
+                commentHurdleStep: commentHurdleStep,
+                commentInlineLunge: commentInlineLunge,
+                commentShoulderMobility: commentShoulderMobility,
+                commentAslr: commentAslr,
+                commentPushUp: commentPushUp,
+                commentRotaryStability: commentRotaryStability,
               ),
           createCompanionCallback:
               ({
@@ -7165,6 +8377,21 @@ class $$FmsScreensTableTableManager
                 Value<bool> extensionClearingPain = const Value.absent(),
                 Value<bool> flexionClearingPain = const Value.absent(),
                 Value<String> notes = const Value.absent(),
+                Value<double?> tibiaHeight = const Value.absent(),
+                Value<double?> handLength = const Value.absent(),
+                Value<bool?> shoulderClearingPainL = const Value.absent(),
+                Value<bool?> shoulderClearingPainR = const Value.absent(),
+                Value<bool?> ankleClearingPainL = const Value.absent(),
+                Value<bool?> ankleClearingPainR = const Value.absent(),
+                Value<String?> ankleMobilityL = const Value.absent(),
+                Value<String?> ankleMobilityR = const Value.absent(),
+                Value<String> commentDeepSquat = const Value.absent(),
+                Value<String> commentHurdleStep = const Value.absent(),
+                Value<String> commentInlineLunge = const Value.absent(),
+                Value<String> commentShoulderMobility = const Value.absent(),
+                Value<String> commentAslr = const Value.absent(),
+                Value<String> commentPushUp = const Value.absent(),
+                Value<String> commentRotaryStability = const Value.absent(),
               }) => FmsScreensCompanion.insert(
                 syncId: syncId,
                 changedAt: changedAt,
@@ -7188,6 +8415,21 @@ class $$FmsScreensTableTableManager
                 extensionClearingPain: extensionClearingPain,
                 flexionClearingPain: flexionClearingPain,
                 notes: notes,
+                tibiaHeight: tibiaHeight,
+                handLength: handLength,
+                shoulderClearingPainL: shoulderClearingPainL,
+                shoulderClearingPainR: shoulderClearingPainR,
+                ankleClearingPainL: ankleClearingPainL,
+                ankleClearingPainR: ankleClearingPainR,
+                ankleMobilityL: ankleMobilityL,
+                ankleMobilityR: ankleMobilityR,
+                commentDeepSquat: commentDeepSquat,
+                commentHurdleStep: commentHurdleStep,
+                commentInlineLunge: commentInlineLunge,
+                commentShoulderMobility: commentShoulderMobility,
+                commentAslr: commentAslr,
+                commentPushUp: commentPushUp,
+                commentRotaryStability: commentRotaryStability,
               ),
           withReferenceMapper: (p0) => p0
               .map(
