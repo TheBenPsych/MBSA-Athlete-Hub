@@ -11,6 +11,7 @@
 - A sync: download the copy, merge it in record by record (the **newest change wins**; records that exist on only one side are added), then upload the merged copy.
 - Deleted results and screens are kept as hidden "deleted" records so the delete reaches the other device.
 - When it runs: when the app opens, when it comes back to the front (phone), about 20 seconds after any change, and with **Sync now**.
+- **Offline (Ben asked 2026-12-08):** changes are always saved on the device first. If there's no internet, the card says "Changes waiting to upload. They are safe on this device." The app uploads them **by itself as soon as the connection comes back** (it watches the network), and also retries after 1, 2, 5 and then every 15 minutes.
 
 ## Settings › Sync between devices card
 - Teal sync icon tile, title "Sync between devices".

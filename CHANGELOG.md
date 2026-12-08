@@ -7,6 +7,7 @@ The release workflow copies the section for each version into the GitHub Release
 
 ### Added
 - **Sync between devices** (Settings): keep the same athletes, test results and FMS screens on your computer and phone. Data is locked with a passphrase only you know and kept in a hidden folder of your own Google Drive. It syncs when the app opens, shortly after each change, and with **Sync now**.
+- **Works offline:** changes made without internet are saved on the device and upload to Google Drive by themselves as soon as the connection is back.
 
 ### Changed
 - Your database is upgraded automatically to add sync fields. All athletes and results are kept.

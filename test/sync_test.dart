@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
@@ -36,8 +37,10 @@ const _scores = FmsScores(
 class FakeDrive {
   final files = <String, Uint8List>{};
   int _next = 1;
+  bool offline = false;
 
   late final http.Client client = MockClient((req) async {
+    if (offline) throw http.ClientException('Failed host lookup');
     final path = req.url.path;
     if (path.endsWith('/about')) {
       return http.Response(
@@ -339,14 +342,22 @@ void main() {
         AthletesCompanion.insert(firstName: 'Sam', lastName: 'Rivera'),
       );
 
-      final pcSync = SyncService(pc, auth: FakeAuth(drive));
+      final pcSync = SyncService(
+        pc,
+        auth: FakeAuth(drive),
+        onlineChanges: const Stream.empty(),
+      );
       expect(await pcSync.beginSetup(), SetupFound.nothing);
       expect(pcSync.email, 'coach@example.com');
       await pcSync.finishSetup('pitch-count-42');
       expect(pcSync.state, SyncState.idle, reason: pcSync.message);
       expect(drive.files, hasLength(1));
 
-      final phoneSync = SyncService(phone, auth: FakeAuth(drive));
+      final phoneSync = SyncService(
+        phone,
+        auth: FakeAuth(drive),
+        onlineChanges: const Stream.empty(),
+      );
       expect(await phoneSync.beginSetup(), SetupFound.existingData);
       await expectLater(
         phoneSync.finishSetup('not-the-passphrase'),
@@ -383,6 +394,55 @@ void main() {
       reopened.dispose();
       await pc.close();
       await phone.close();
+    });
+
+    test('changes made offline upload when the internet comes back', () async {
+      final drive = FakeDrive();
+      final phone = memoryDb();
+      final online = StreamController<bool>();
+      final sync = SyncService(
+        phone,
+        auth: FakeAuth(drive),
+        onlineChanges: online.stream,
+      );
+      await sync.beginSetup();
+      await sync.finishSetup('pitch-count-42');
+      expect(sync.state, SyncState.idle);
+
+      // At the field with no signal: the coach adds an athlete.
+      drive.offline = true;
+      await phone.addAthlete(
+        AthletesCompanion.insert(firstName: 'Kai', lastName: 'Ng'),
+      );
+      await sync.syncNow(quiet: true);
+      expect(sync.state, SyncState.error);
+      expect(sync.pending, isTrue);
+      expect(sync.message, contains('back online'));
+
+      // Signal returns: the phone notices and uploads by itself.
+      drive.offline = false;
+      online.add(true);
+      for (var i = 0; i < 50 && sync.pending; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+      }
+      expect(sync.pending, isFalse);
+      expect(sync.state, SyncState.idle);
+
+      final pc = memoryDb();
+      final pcSync = SyncService(
+        pc,
+        auth: FakeAuth(drive),
+        onlineChanges: const Stream.empty(),
+      );
+      await pcSync.beginSetup();
+      await pcSync.finishSetup('pitch-count-42');
+      expect((await pc.activeAthletes()).single.firstName, 'Kai');
+
+      sync.dispose();
+      pcSync.dispose();
+      await online.close();
+      await phone.close();
+      await pc.close();
     });
   });
 }

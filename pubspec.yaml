@@ -23,6 +23,7 @@ dependencies:
   googleapis_auth: ^2.4.0
   http: ^1.6.0
   cryptography: ^2.9.0
+  connectivity_plus: ^7.3.2
 dev_dependencies:
   flutter_test:
     sdk: flutter

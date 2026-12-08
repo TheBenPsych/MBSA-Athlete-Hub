@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:drift/drift.dart' show TableUpdateQuery;
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
@@ -44,11 +45,29 @@ enum SetupFound { nothing, existingData }
 /// Drive the same. Everything is merged record by record: the newest change
 /// wins, and records only on one side are copied to the other.
 class SyncService extends ChangeNotifier {
-  SyncService(this.db, {GoogleAuth? auth})
+  SyncService(this.db, {GoogleAuth? auth, this.onlineChanges})
     : auth = auth ?? GoogleAuth.forPlatform(db);
 
   final AppDatabase db;
   final GoogleAuth auth;
+
+  /// True/false as the internet connection comes and goes. Defaults to the
+  /// phone's or computer's own network status.
+  Stream<bool>? onlineChanges;
+  StreamSubscription<bool>? _online;
+  Timer? _retry;
+  int _failures = 0;
+
+  /// Waits between tries after a failed sync (for example no internet).
+  static const retryDelays = [
+    Duration(minutes: 1),
+    Duration(minutes: 2),
+    Duration(minutes: 5),
+    Duration(minutes: 15),
+  ];
+
+  /// True when this device has changes that have not reached Google Drive.
+  bool pending = false;
 
   SyncState state = SyncState.off;
   String? email;
@@ -84,6 +103,15 @@ class SyncService extends ChangeNotifier {
   }
 
   void _watchChanges() {
+    // When the internet comes back, upload anything saved while offline.
+    _online ??=
+        (onlineChanges ??= Connectivity().onConnectivityChanged.map(
+          (r) => r.any((c) => c != ConnectivityResult.none),
+        )).listen((online) {
+          if (online && isOn && (pending || state == SyncState.error)) {
+            unawaited(syncNow(quiet: true));
+          }
+        });
     _changes ??= db
         .tableUpdates(
           TableUpdateQuery.onAllTables([
@@ -95,7 +123,11 @@ class SyncService extends ChangeNotifier {
         .listen((_) {
           _debounce?.cancel();
           _debounce = Timer(const Duration(seconds: 20), () async {
-            if (await _hasLocalChanges()) unawaited(syncNow(quiet: true));
+            if (await _hasLocalChanges()) {
+              pending = true;
+              notifyListeners();
+              unawaited(syncNow(quiet: true));
+            }
           });
         });
   }
@@ -201,6 +233,7 @@ class SyncService extends ChangeNotifier {
     bool overwriteCloud = false,
   }) async {
     if (state == SyncState.syncing || _key == null) return;
+    _retry?.cancel();
     state = SyncState.syncing;
     message = null;
     notifyListeners();
@@ -237,6 +270,8 @@ class SyncService extends ChangeNotifier {
       await db.setSetting(kSyncLastKey, lastSync!.toIso8601String());
       await db.setSetting(kSyncHighWaterKey, '${await _newestChange()}');
       state = SyncState.idle;
+      pending = false;
+      _failures = 0;
     } on WrongPassphraseException {
       state = SyncState.needsPassphrase;
       message = 'The sync passphrase no longer matches. Type it again.';
@@ -258,7 +293,22 @@ class SyncService extends ChangeNotifier {
       state = SyncState.error;
       message = _friendly(e);
     }
+    if (state == SyncState.error) {
+      pending = await _hasLocalChanges();
+      _scheduleRetry();
+    }
     notifyListeners();
+  }
+
+  /// After a failed sync, tries again by itself: 1, 2, 5, then every 15
+  /// minutes, and straight away when the internet comes back.
+  void _scheduleRetry() {
+    _retry?.cancel();
+    final wait = retryDelays[_failures.clamp(0, retryDelays.length - 1)];
+    _failures++;
+    _retry = Timer(wait, () {
+      if (isOn) unawaited(syncNow(quiet: true));
+    });
   }
 
   static String _friendly(Object e) {
@@ -266,7 +316,9 @@ class SyncService extends ChangeNotifier {
     if (s.contains('SocketException') ||
         s.contains('ClientException') ||
         s.contains('Failed host lookup')) {
-      return 'No internet connection. Will try again later.';
+      return 'No internet right now. Your changes are saved on this device '
+          'and will upload to Google Drive by themselves when you are back '
+          'online.';
     }
     if (e is SignInCancelled) return e.toString();
     return 'Sync did not finish: $s';
@@ -288,7 +340,11 @@ class SyncService extends ChangeNotifier {
     _key = null;
     await _changes?.cancel();
     _changes = null;
+    await _online?.cancel();
+    _online = null;
     _debounce?.cancel();
+    _retry?.cancel();
+    pending = false;
     for (final k in [kSyncOnKey, kSyncKeyKey, kSyncEmailKey, kSyncLastKey]) {
       await db.setSetting(k, '');
     }
@@ -303,7 +359,9 @@ class SyncService extends ChangeNotifier {
   @override
   void dispose() {
     _changes?.cancel();
+    _online?.cancel();
     _debounce?.cancel();
+    _retry?.cancel();
     super.dispose();
   }
 }
