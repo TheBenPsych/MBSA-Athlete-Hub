@@ -17,3 +17,7 @@ Every decision, so we never ask twice. Newest at the bottom.
 | 11 | 2026-12-08 | Android cloud backup **turned off** | Keeps athletes' data (including minors) off Google's servers. Backup will be a file you control (Phase 6). |
 | 12 | 2026-12-08 | Releases: a new GitHub Release is published whenever the app version number changes on `main` | "What's new" comes from CHANGELOG.md. |
 | 13 | 2026-12-08 | No downloaded fonts; system fonts (Segoe UI on Windows, Roboto on Android) | No internet calls, nothing to license. Can bundle a brand font later. |
+| 14 | 2026-12-08 | Build **Athletes + Testing together** in v0.2 | You need athletes before tests; testing is the top priority. |
+| 15 | 2026-12-08 | Focus on **training and testing**, not game scorekeeping | GameChanger already covers game stats; we complement it. A GameChanger stats import may come later. |
+| 16 | 2026-12-08 | **FMS-based programs**: 7 tests 0–3 (lower side counts), clearing pain = 0, total /21; flags for pain, left/right difference and total ≤ 14; work order: leg raise, shoulder, rotary, push-up, lunge, hurdle, squat; 4 weeks (2 mobility, 2 stability) + lift swaps | Ben asked for programs built from FMS scores. Drill list is ours and editable. Shown as a coaching guide, not medical advice. |
+| 17 | 2026-12-08 | **Client Manager** planned as Phase 6.5 (status, contacts, follow-ups) | Ben asked for it. Built on the athlete record so stats and client info stay together. |

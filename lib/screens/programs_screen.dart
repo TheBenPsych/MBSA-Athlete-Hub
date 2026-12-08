@@ -10,7 +10,9 @@ class ProgramsScreen extends StatelessWidget {
     return const PlaceholderView(
       icon: Icons.fitness_center_outlined,
       title: 'Programs',
-      message: 'Build training programs for an athlete or a group.',
+      message:
+          'Full program builder for athletes and groups is coming. '
+          'FMS-based programs are ready now: open an athlete and add an FMS screen.',
       phaseLabel: 'Coming in Phase 5',
     );
   }
