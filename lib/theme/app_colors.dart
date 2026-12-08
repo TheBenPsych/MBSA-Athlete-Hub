@@ -1,30 +1,33 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Dugout Dark color palette.
+/// Dugout Dark palette in MBSA colors: gold, teal and black.
 ///
-/// To switch to the real MBSA academy colors, change [accent] and
-/// [accentAlt] below. Everything else in the app reads from here.
+/// Change brand colors here only. Everything else in the app reads from
+/// this file.
 abstract final class AppColors {
-  // ---- Brand accents (PLACEHOLDERS until academy colors are chosen) ----
-  /// Main accent: buttons, selected tabs, highlights. "Scoreboard Amber".
-  static const Color accent = Color(0xFFFFB020);
+  // ---- MBSA brand ----
+  /// MBSA gold: main buttons, selected tab, stat numbers.
+  static const Color accent = Color(0xFFF5B700);
 
-  /// Second accent: links, secondary highlights. "Chalk Cyan".
-  static const Color accentAlt = Color(0xFF38D9F5);
+  /// MBSA teal: secondary highlights, icons, badges, links.
+  static const Color accentAlt = Color(0xFF2DD4BF);
 
-  // ---- Dugout Dark surfaces ----
-  static const Color background = Color(0xFF0E1116);
-  static const Color surface = Color(0xFF161B22);
-  static const Color surfaceRaised = Color(0xFF1F2630);
-  static const Color border = Color(0xFF2A3340);
+  /// Teal at low strength, for soft backgrounds behind teal icons.
+  static const Color accentAltSoft = Color(0x262DD4BF);
+
+  // ---- Black surfaces ----
+  static const Color background = Color(0xFF0B0B0C);
+  static const Color surface = Color(0xFF141416);
+  static const Color surfaceRaised = Color(0xFF1C1C1F);
+  static const Color border = Color(0xFF26262B);
 
   // ---- Text ----
-  static const Color textPrimary = Color(0xFFE8EDF2);
-  static const Color textSecondary = Color(0xFF9AA7B4);
-  static const Color onAccent = Color(0xFF0E1116);
+  static const Color textPrimary = Color(0xFFF5F5F4);
+  static const Color textSecondary = Color(0xFFA1A1AA);
+  static const Color onAccent = Color(0xFF0B0B0C);
 
   // ---- Status ----
-  static const Color success = Color(0xFF3DDC84);
-  static const Color warning = Color(0xFFFFD166);
-  static const Color danger = Color(0xFFFF5C5C);
+  static const Color success = Color(0xFF4ADE80);
+  static const Color warning = Color(0xFFFB923C);
+  static const Color danger = Color(0xFFF87171);
 }

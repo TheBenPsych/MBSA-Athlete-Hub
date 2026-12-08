@@ -9,9 +9,9 @@
 /* VOICE: a shipped product mock-up, calm and exact.
    IDEA: the app itself, in a desktop window and a phone, side by side.
    PICTURE: the two working frames, clickable menus.
-   COLOUR and TYPE: Dugout Dark tokens from lib/theme/app_colors.dart; system UI font.
+   COLOUR and TYPE: MBSA gold, teal and black from lib/theme/app_colors.dart; system UI font.
    LAYOUT: title, the two frames, then the palette and notes. */
-:root{color-scheme:dark;--bg:#0E1116;--sf:#161B22;--sr:#1F2630;--bd:#2A3340;--ink:#E8EDF2;--mut:#9AA7B4;--acc:#FFB020;--acc2:#38D9F5;--on:#0E1116;--ok:#3DDC84;--warn:#FFD166;--bad:#FF5C5C;--page:#07090c}
+:root{color-scheme:dark;--bg:#0B0B0C;--sf:#141416;--sr:#1C1C1F;--bd:#26262B;--ink:#F5F5F4;--mut:#A1A1AA;--acc:#F5B700;--acc2:#2DD4BF;--soft:rgba(45,212,191,.15);--on:#0B0B0C;--ok:#4ADE80;--warn:#FB923C;--bad:#F87171;--page:#050506}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 "Segoe UI",Roboto,system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
@@ -23,39 +23,44 @@ h1{font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0 0 8px;text-wrap:bala
 .bar{height:34px;background:#0a0c10;display:flex;align-items:center;gap:7px;padding:0 12px;border-bottom:1px solid var(--bd);font-size:13px;color:var(--mut)}
 .bar i{width:11px;height:11px;border-radius:50%;background:var(--bd)}
 .bar span{margin-left:8px}
-.desk{display:grid;grid-template-columns:96px minmax(0,1fr);height:460px}
-.rail{background:var(--sf);border-right:1px solid var(--bd);display:flex;flex-direction:column;align-items:center;padding:14px 0;gap:6px}
-.logo{width:44px;height:44px;border-radius:10px;background:var(--acc);color:var(--on);font-weight:900;font-size:18px;display:grid;place-items:center}
-.logo+small{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--mut);margin-bottom:12px}
+.desk{display:grid;grid-template-columns:216px minmax(0,1fr);height:480px}
+.rail{background:var(--sf);border-right:1px solid var(--bd);display:flex;flex-direction:column;padding:20px 12px;gap:4px}
+.brand{display:flex;align-items:center;gap:12px;padding:0 6px 22px}.brand b{display:block;font-size:16px;font-weight:800;line-height:1.2}.brand em{font-style:normal;color:var(--acc2);font-size:13px;font-weight:600}
+.logo{width:44px;height:44px;border-radius:12px;background:var(--acc);color:var(--on);font-weight:900;font-size:18px;display:grid;place-items:center;flex:none}
+.logo.s{width:32px;height:32px;border-radius:9px;font-size:13px}
 .nav{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--mut);padding:4px 0;width:100%}
 .nav .pill{width:56px;height:32px;border-radius:16px;display:grid;place-items:center}
 .nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
-.nav[aria-current=true]{color:var(--acc);font-weight:700}
+.nav[aria-current=true]{color:var(--ink);font-weight:700}
+.rail .nav{flex-direction:row;gap:12px;font-size:14px;padding:4px;border-radius:999px}.rail .nav .pill{width:48px}
+.rail .nav:hover{background:var(--sr)}
 .nav[aria-current=true] .pill{background:var(--acc);color:var(--on)}
 .nav:focus-visible .pill{outline:2px solid var(--acc2)}
 .view{display:grid;place-items:center;padding:24px;overflow:auto}
 .ph{text-align:center;max-width:380px}
-.ph svg{width:64px;height:64px;stroke:var(--acc);fill:none;stroke-width:1.6}
-.ph h2{margin:12px 0 6px;font-size:24px}
+.ph .ring{width:88px;height:88px;border-radius:50%;background:var(--soft);display:grid;place-items:center;margin:0 auto}.ph svg{width:40px;height:40px;stroke:var(--acc2);fill:none;stroke-width:1.7}
+.ph h2{margin:22px 0 8px;font-size:26px;letter-spacing:-.01em}
 .ph p{color:var(--mut);margin:0 0 16px;font-size:15px}
-.badge{display:inline-block;padding:4px 16px;border-radius:999px;background:var(--sr);border:1px solid var(--bd);color:var(--acc2);font-size:13px}
+.badge{display:inline-block;padding:6px 16px;border-radius:999px;border:1px solid var(--acc);color:var(--acc);font-size:13px;font-weight:600}
 .phone{width:300px;height:600px;border-radius:36px;border:10px solid #000;background:var(--bg);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 60px -30px #000,0 0 0 1px var(--bd)}
-.ptop{padding:18px 16px 12px;font-size:18px;font-weight:600}
+.ptop{padding:20px 16px 12px;font-size:18px;font-weight:700;display:flex;align-items:center;gap:12px}
 .pview{flex:1;overflow:auto;padding:0 12px}
 .pview .ph h2{font-size:20px}
-.tabs{display:grid;grid-template-columns:repeat(5,1fr);background:var(--sf);border-top:1px solid var(--bd);padding:8px 2px 14px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);background:var(--sf);border-top:1px solid var(--bd);padding:10px 2px 16px}
 .tabs .nav{font-size:11px}.tabs .nav .pill{width:48px;height:28px}
-.card{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px;text-align:left}
-.card h3{margin:0 0 2px;font-size:15px;color:var(--acc)}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:12px;text-align:left}
+.card h3{margin:0 0 2px;font-size:15px;color:var(--ink)}
+.hd{display:flex;gap:12px;align-items:flex-start}.tile{width:36px;height:36px;border-radius:10px;background:var(--soft);display:grid;place-items:center;flex:none}.tile svg{width:20px;height:20px;stroke:var(--acc2);fill:none;stroke-width:1.8}
+.card hr{border:0;border-top:1px solid var(--bd);margin:12px 0 4px}
 .card p{margin:0;color:var(--mut);font-size:13px}
 .sw{display:flex;justify-content:space-between;align-items:center;padding:8px 0;font-size:14px}
 .tog{width:40px;height:24px;border-radius:12px;background:var(--sr);border:1px solid var(--bd);position:relative}
 .tog::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--mut)}
-.tog.on{background:var(--acc);border-color:var(--acc)}.tog.on::after{left:19px;background:var(--on)}
+.tog.on{background:var(--acc2);border-color:var(--acc2)}.tog.on::after{left:19px;background:var(--on)}
 .stat{font-size:32px;font-weight:800;color:var(--acc);font-variant-numeric:tabular-nums;line-height:1}
 h2.sec{font-size:22px;margin:0 0 14px}
 .pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.chip{border:1px solid var(--bd);border-radius:12px;overflow:hidden;background:var(--sf)}
+.chip{border:1px solid var(--bd);border-radius:16px;overflow:hidden;background:var(--sf)}
 .chip b{display:block;height:56px}
 .chip div{padding:8px 10px;font-size:13px}.chip code{color:var(--mut);font-size:13px}
 .notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:28px}
@@ -63,29 +68,29 @@ h2.sec{font-size:22px;margin:0 0 14px}
 .demo{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-end;margin:4px 0 24px}
 .demo small{display:block;color:var(--mut);font-size:13px;margin-top:6px}
 @media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.phone{margin:0 auto}}
-@media(max-width:600px){.desk{grid-template-columns:72px minmax(0,1fr);height:420px}.nav .pill{width:44px}.rail .nav{font-size:11px}}
+@media(max-width:700px){.desk{grid-template-columns:84px minmax(0,1fr);height:440px}.brand div{display:none}.brand{justify-content:center;padding:0 0 18px}.rail{padding:16px 6px}.rail .nav{flex-direction:column;gap:4px;font-size:11px;padding:4px 0}.rail .nav:hover{background:none}.rail .nav .pill{width:48px}}
 @media(prefers-reduced-motion:no-preference){.nav .pill{transition:background .15s}}
 </style>
 </head>
 <body>
 <div class="band">
   <h1>Design Sheet 01: the app shell</h1>
-  <p class="lead">One home for the coach with the five main areas. Desktop gets a side menu, phones get bottom tabs. Click the menu items in either frame to switch screens. Amber and cyan are placeholders until MBSA's colors are picked.</p>
+  <p class="lead">One home for the coach with the five main areas, in MBSA gold, teal and black. Desktop gets a roomy side menu, phones get big bottom tabs. Click the menu items in either frame to switch screens.</p>
 
   <div class="stage">
     <div>
       <div class="win">
         <div class="bar"><i></i><i></i><i></i><span>MBSA Athlete Hub</span></div>
         <div class="desk">
-          <nav class="rail" id="rail"><div class="logo">MB</div><small>MBSA</small></nav>
+          <nav class="rail" id="rail"><div class="brand"><span class="logo">MB</span><div><b>MBSA</b><em>Athlete Hub</em></div></div></nav>
           <main class="view" id="dview"></main>
         </div>
       </div>
-      <p class="cap">Windows, window 800 px wide or more</p>
+      <p class="cap">Windows, wide window (the menu shrinks to icons with labels under 1200 px)</p>
     </div>
     <div>
       <div class="phone">
-        <div class="ptop">MBSA Athlete Hub</div>
+        <div class="ptop"><span class="logo s">MB</span>MBSA Athlete Hub</div>
         <div class="pview" id="pview"></div>
         <nav class="tabs" id="tabs"></nav>
       </div>
@@ -105,7 +110,7 @@ h2.sec{font-size:22px;margin:0 0 14px}
   <div class="pal" id="pal"></div>
   <div class="notes">
     <div class="card"><h3>Buttons and fields</h3><p>Each menu item opens its screen. Athletes, Testing, Programs and Progress show "Coming in Phase N". Settings has working Baseball and Softball switches (one must stay on), a privacy note and the app version.</p></div>
-    <div class="card"><h3>Type and spacing</h3><p>System font (Segoe UI on Windows, Roboto on Android). Titles 24 px bold, body 14 px, stats 32 px extra bold with even-width digits. Spacing 4, 8, 16, 24, 32. Cards: 12 px corners, 1 px border.</p></div>
+    <div class="card"><h3>Type and spacing</h3><p>System font (Segoe UI on Windows, Roboto on Android). Titles 26 px bold, body 14 to 16 px, stats 32 px extra bold gold with even-width digits. Spacing 4, 8, 16, 24, 32. Cards: 16 px corners, 1 px border. Icons sit in soft teal tiles.</p></div>
     <div class="card"><h3>Desktop vs phone</h3><p>Same five screens in the same order. Desktop: side menu with the MBSA badge, wide content. Phone: title bar on top, tabs at the bottom.</p></div>
   </div>
 </div>
@@ -127,16 +132,18 @@ const names=Object.keys(ic);
 const svg=n=>'<svg viewBox="0 0 24 24">'+ic[n]+'</svg>';
 const navs=()=>names.map(n=>'<button class="nav" data-n="'+n+'"><span class="pill">'+svg(n)+'</span>'+n+'</button>').join('');
 const sports={baseball:true,softball:false};
+const tic={sport:'<circle cx="12" cy="12" r="8.5"/><path d="M7 5.5c2 2 2 11 0 13M17 5.5c-2 2-2 11 0 13"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/>'};
+const head=(k,t,p)=>'<div class="hd"><span class="tile"><svg viewBox="0 0 24 24">'+tic[k]+'</svg></span><div><h3>'+t+'</h3><p>'+p+'</p></div></div>';
 function settings(){
- return '<div style="width:100%;text-align:left"><h2 style="margin:0 0 12px;font-size:22px">Settings</h2>'+
- '<div class="card"><h3>Sports</h3><p>Turn on the sports your academy trains.</p>'+
+ return '<div style="width:100%;text-align:left;padding-top:8px"><h2 style="margin:0 0 14px;font-size:24px">Settings</h2>'+
+ '<div class="card">'+head('sport','Sports','Turn on the sports your academy trains.')+'<hr>'+
  Object.keys(sports).map(k=>'<div class="sw">'+k[0].toUpperCase()+k.slice(1)+'<button class="tog'+(sports[k]?' on':'')+'" data-s="'+k+'" aria-label="'+k+'" style="cursor:pointer"></button></div>').join('')+'</div>'+
- '<div class="card"><h3>Privacy</h3><p>All athlete data is saved only on this device. Nothing is sent anywhere. PIN lock arrives in Phase 6.</p></div>'+
- '<div class="card"><h3>About</h3><p>MBSA Athlete Hub, version 0.1.0 (build 1)</p></div></div>';
+ '<div class="card">'+head('lock','Privacy','All athlete data is saved only on this device. Nothing is sent anywhere. PIN lock arrives in Phase 6.')+'</div>'+
+ '<div class="card">'+head('info','About','MBSA Athlete Hub, version 0.1.0 (build 1)')+'</div></div>';
 }
 function screen(n){
  if(n==='Settings')return settings();
- return '<div class="ph">'+svg(n)+'<h2>'+n+'</h2><p>'+info[n][0]+'</p><span class="badge">'+info[n][1]+'</span></div>';
+ return '<div class="ph"><div class="ring">'+svg(n)+'</div><h2>'+n+'</h2><p>'+info[n][0]+'</p><span class="badge">'+info[n][1]+'</span></div>';
 }
 const rail=document.getElementById('rail'),tabs=document.getElementById('tabs');
 rail.insertAdjacentHTML('beforeend',navs());tabs.innerHTML=navs();
@@ -151,7 +158,7 @@ rail.addEventListener('click',e=>{const b=e.target.closest('.nav');if(b){state.d
 tabs.addEventListener('click',e=>{const b=e.target.closest('.nav');if(b){state.p=b.dataset.n;render()}});
 document.addEventListener('click',e=>{const t=e.target.closest('.tog');if(!t)return;const k=t.dataset.s;
  if(sports[k]&&Object.values(sports).filter(Boolean).length<2)return;sports[k]=!sports[k];render()});
-const pal=[['Accent (placeholder)','#FFB020'],['Accent 2 (placeholder)','#38D9F5'],['Background','#0E1116'],['Surface','#161B22'],['Surface raised','#1F2630'],['Border','#2A3340'],['Text','#E8EDF2'],['Text secondary','#9AA7B4'],['Success','#3DDC84'],['Warning','#FFD166'],['Danger','#FF5C5C']];
+const pal=[['MBSA gold','#F5B700'],['MBSA teal','#2DD4BF'],['Black background','#0B0B0C'],['Surface','#141416'],['Surface raised','#1C1C1F'],['Border','#26262B'],['Text','#F5F5F4'],['Text secondary','#A1A1AA'],['Success','#4ADE80'],['Warning','#FB923C'],['Danger','#F87171']];
 document.getElementById('pal').innerHTML=pal.map(([n,h])=>'<div class="chip"><b style="background:'+h+'"></b><div>'+n+'<br><code>'+h+'</code></div></div>').join('');
 render();
 }

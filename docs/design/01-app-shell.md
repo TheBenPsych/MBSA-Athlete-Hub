@@ -7,11 +7,11 @@
 ## Layout
 
 **Desktop (800 px wide or more)**
-- Left: side menu (surface color) with the amber "MB" badge and "MBSA" at the top, then 5 items with icon + label.
+- Left: side menu (surface color) with the gold "MB" badge at the top, then 5 items with icon + label. On wide screens (1200 px+) the menu opens to show "MBSA Athlete Hub" and labels beside the icons.
 - Right: the selected screen.
 
 **Phone (under 800 px)**
-- Top: title bar "MBSA Athlete Hub".
+- Top: title bar with the gold MB badge and "MBSA Athlete Hub".
 - Middle: the selected screen.
 - Bottom: 5 tabs with icon + label.
 
@@ -30,10 +30,10 @@
 
 ## Style
 
-Dugout Dark, see [style-guide.md](style-guide.md). Selected menu item: amber pill behind the icon, amber label.
+Dugout Dark in MBSA gold, teal and black, see [style-guide.md](style-guide.md). Selected menu item: gold pill behind the icon, bold white label. Screen icons sit in soft teal circles; "coming soon" badges have a gold outline.
 
 ## Desktop vs phone
 
 Same screens and order. Desktop uses the side menu and wider content; phone uses bottom tabs and a title bar.
 
-**Status:** Approved direction (Dugout Dark chosen by Ben, 2026-12-07).
+**Status:** Approved direction (Dugout Dark chosen by Ben 2026-12-07; MBSA gold/teal/black added 2026-12-08).

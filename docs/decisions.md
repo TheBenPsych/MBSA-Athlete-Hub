@@ -12,7 +12,7 @@ Every decision, so we never ask twice. Newest at the bottom.
 | 6 | 2026-12-07 | Tech: **Flutter**, one codebase for Windows + Android | Per project plan. Mac/Linux can be added later. |
 | 7 | 2026-12-07 | **Local-first**: data stays on the device (SQLite) | Works offline, private. Sync is Phase 7. No paid services without Ben's OK. |
 | 8 | 2026-12-08 | Database library: **Drift** (on SQLite) | Works on Windows and Android, has safe built-in upgrades (migrations) so data is kept when the app updates. |
-| 9 | 2026-12-08 | Brand colors: **placeholder amber + cyan** | Academy colors not given yet. Changing them is a one-file edit (`lib/theme/app_colors.dart`). |
+| 9 | 2026-12-08 | Brand colors: **MBSA gold, teal and black** (gold `#F5B700`, teal `#2DD4BF`, black `#0B0B0C`) | Given by Ben. Black base, gold for the main highlight and stats, teal as support. Ben asked for a modern, clean look on both phone and desktop. One-file change in `lib/theme/app_colors.dart`. |
 | 10 | 2026-12-08 | Windows install: **Inno Setup .exe installer** + portable zip | Installs per user (no admin). An MSIX would need a paid code-signing certificate to install cleanly. |
 | 11 | 2026-12-08 | Android cloud backup **turned off** | Keeps athletes' data (including minors) off Google's servers. Backup will be a file you control (Phase 6). |
 | 12 | 2026-12-08 | Releases: a new GitHub Release is published whenever the app version number changes on `main` | "What's new" comes from CHANGELOG.md. |

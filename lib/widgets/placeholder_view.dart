@@ -22,44 +22,53 @@ class PlaceholderView extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     return Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 420),
-        child: Padding(
-          padding: const EdgeInsets.all(Space.lg),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(Space.lg),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 420),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: 64, color: AppColors.accent),
-              const SizedBox(height: Space.md),
+              Container(
+                width: 88,
+                height: 88,
+                decoration: const BoxDecoration(
+                  color: AppColors.accentAltSoft,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(icon, size: 40, color: AppColors.accentAlt),
+              ),
+              const SizedBox(height: Space.lg),
               Text(
                 title,
-                style: text.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
+                style: text.headlineSmall,
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: Space.sm),
               Text(
                 message,
-                style: text.bodyMedium?.copyWith(
+                style: text.bodyLarge?.copyWith(
                   color: AppColors.textSecondary,
+                  height: 1.45,
                 ),
                 textAlign: TextAlign.center,
               ),
-              const SizedBox(height: Space.md),
+              const SizedBox(height: Space.lg),
               Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: Space.md,
-                  vertical: Space.xs,
+                  vertical: 6,
                 ),
                 decoration: BoxDecoration(
-                  color: AppColors.surfaceRaised,
-                  borderRadius: BorderRadius.circular(999),
-                  border: Border.all(color: AppColors.border),
+                  borderRadius: BorderRadius.circular(Radii.pill),
+                  border: Border.all(color: AppColors.accent),
                 ),
                 child: Text(
                   phaseLabel,
-                  style: text.labelMedium?.copyWith(color: AppColors.accentAlt),
+                  style: text.labelLarge?.copyWith(
+                    color: AppColors.accent,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             ],

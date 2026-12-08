@@ -58,56 +58,69 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     final enabled = _enabled;
-    return ListView(
-      padding: const EdgeInsets.all(Space.md),
-      children: [
-        Text(
-          'Settings',
-          style: text.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
+    return Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: kMaxContentWidth),
+        child: ListView(
+          padding: const EdgeInsets.all(Space.lg),
+          children: [
+            Text('Settings', style: text.headlineSmall),
+            const SizedBox(height: Space.lg),
+            _Section(
+              icon: Icons.sports_baseball_outlined,
+              title: 'Sports',
+              subtitle: 'Turn on the sports your academy trains.',
+              child: enabled == null
+                  ? const Padding(
+                      padding: EdgeInsets.all(Space.md),
+                      child: Center(child: CircularProgressIndicator()),
+                    )
+                  : Column(
+                      children: [
+                        for (final sport in kSports)
+                          SwitchListTile(
+                            key: ValueKey('sport-${sport.id}'),
+                            contentPadding: EdgeInsets.zero,
+                            title: Text(sport.name),
+                            value: enabled.contains(sport.id),
+                            onChanged: (on) => _toggle(sport.id, on),
+                          ),
+                      ],
+                    ),
+            ),
+            const SizedBox(height: Space.md),
+            const _Section(
+              icon: Icons.lock_outline,
+              title: 'Privacy',
+              subtitle:
+                  'All athlete data is saved only on this device. '
+                  'Nothing is sent anywhere. PIN lock arrives in Phase 6.',
+            ),
+            const SizedBox(height: Space.md),
+            _Section(
+              icon: Icons.info_outline,
+              title: 'About',
+              subtitle: _version.isEmpty
+                  ? 'MBSA Athlete Hub'
+                  : 'MBSA Athlete Hub, version $_version',
+            ),
+          ],
         ),
-        const SizedBox(height: Space.md),
-        _Section(
-          title: 'Sports',
-          subtitle: 'Turn on the sports your academy trains.',
-          child: enabled == null
-              ? const Padding(
-                  padding: EdgeInsets.all(Space.md),
-                  child: Center(child: CircularProgressIndicator()),
-                )
-              : Column(
-                  children: [
-                    for (final sport in kSports)
-                      SwitchListTile(
-                        key: ValueKey('sport-${sport.id}'),
-                        title: Text(sport.name),
-                        value: enabled.contains(sport.id),
-                        onChanged: (on) => _toggle(sport.id, on),
-                      ),
-                  ],
-                ),
-        ),
-        const SizedBox(height: Space.md),
-        const _Section(
-          title: 'Privacy',
-          subtitle:
-              'All athlete data is saved only on this device. '
-              'Nothing is sent anywhere. PIN lock arrives in Phase 6.',
-        ),
-        const SizedBox(height: Space.md),
-        _Section(
-          title: 'About',
-          subtitle: _version.isEmpty
-              ? 'MBSA Athlete Hub'
-              : 'MBSA Athlete Hub, version $_version',
-        ),
-      ],
+      ),
     );
   }
 }
 
 class _Section extends StatelessWidget {
-  const _Section({required this.title, required this.subtitle, this.child});
+  const _Section({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    this.child,
+  });
 
+  final IconData icon;
   final String title;
   final String subtitle;
   final Widget? child;
@@ -117,23 +130,46 @@ class _Section extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(Space.md),
+        padding: const EdgeInsets.all(Space.md + 4),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              title,
-              style: text.titleMedium?.copyWith(
-                fontWeight: FontWeight.w700,
-                color: AppColors.accent,
-              ),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                    color: AppColors.accentAltSoft,
+                    borderRadius: BorderRadius.circular(Radii.sm),
+                  ),
+                  child: Icon(icon, size: 22, color: AppColors.accentAlt),
+                ),
+                const SizedBox(width: Space.md),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(title, style: text.titleMedium),
+                      const SizedBox(height: 2),
+                      Text(
+                        subtitle,
+                        style: text.bodyMedium?.copyWith(
+                          color: AppColors.textSecondary,
+                          height: 1.4,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(height: Space.xs),
-            Text(
-              subtitle,
-              style: text.bodyMedium?.copyWith(color: AppColors.textSecondary),
-            ),
-            ?child,
+            if (child != null) ...[
+              const SizedBox(height: Space.sm),
+              const Divider(),
+              child!,
+            ],
           ],
         ),
       ),

@@ -1,52 +1,56 @@
-# Style guide: Dugout Dark
+# Style guide: Dugout Dark (MBSA gold, teal and black)
 
 The app-wide look. Every screen follows this. Colors live in code in
 `lib/theme/app_colors.dart` and the theme in `lib/theme/app_theme.dart`.
 
 ## Colors
 
+MBSA colors: **gold, teal and black**. Black is the base, gold is the main highlight, teal is the support color.
+
 | Name | Hex | Used for |
 |------|-----|----------|
-| Accent ("Scoreboard Amber") ⚠️ placeholder | `#FFB020` | Main buttons, selected tab, **stat numbers** |
-| Accent 2 ("Chalk Cyan") ⚠️ placeholder | `#38D9F5` | Links, secondary highlights, badges |
-| Background | `#0E1116` | Page background |
-| Surface | `#161B22` | Cards, side menu, bottom tabs |
-| Surface raised | `#1F2630` | Chips, inputs, hover |
-| Border | `#2A3340` | Card outlines, dividers |
-| Text | `#E8EDF2` | Main text |
-| Text secondary | `#9AA7B4` | Labels, hints |
-| Text on accent | `#0E1116` | Text/icons on amber |
-| Success | `#3DDC84` | Personal bests, improvements |
-| Warning | `#FFD166` | Limited availability |
-| Danger | `#FF5C5C` | Injured, errors, delete |
+| MBSA gold | `#F5B700` | Main buttons, selected tab, **stat numbers**, "coming soon" badges |
+| MBSA teal | `#2DD4BF` | Icons in circles, switches, secondary highlights, links |
+| Teal soft | `#2DD4BF` at 15% | Soft circle/square behind teal icons |
+| Background (black) | `#0B0B0C` | Page background |
+| Surface | `#141416` | Cards, side menu, bottom tabs |
+| Surface raised | `#1C1C1F` | Inputs, hover, chips |
+| Border | `#26262B` | Card outlines, dividers |
+| Text | `#F5F5F4` | Main text |
+| Text secondary | `#A1A1AA` | Labels, hints |
+| Text on gold | `#0B0B0C` | Text/icons on gold |
+| Success | `#4ADE80` | Personal bests, improvements |
+| Warning | `#FB923C` | Limited availability |
+| Danger | `#F87171` | Injured, errors, delete |
 
-⚠️ The two accents are placeholders until MBSA's academy colors are chosen. Changing them is a one-file edit.
+Rule of thumb: one gold thing per area draws the eye (the selected tab, the main button or the key stat). Teal supports, it never competes.
 
 ## Fonts
 
 - System font: Segoe UI (Windows), Roboto (Android). Nothing is downloaded.
-- **Stat numbers:** 32 px, extra bold (800), amber, *tabular figures* so digits line up in tables.
-- Page title: 24 px bold. Section title: 16 px bold, amber. Body: 14 px. Labels: 12 px.
+- **Stat numbers:** 32 px, extra bold (800), gold, *tabular figures* so digits line up in tables.
+- Page title: 26 px bold. Section title: 16 px semi-bold. Body: 14 to 16 px. Labels: 12 px.
 
 ## Spacing and shape
 
 - Spacing steps: 4, 8, 16, 24, 32 px. Default padding is 16.
-- Cards: 12 px rounded corners, 1 px border, no shadow.
+- Cards: 16 px rounded corners, 1 px border, no shadow. Icon tiles: 10 px corners.
 - Pills/badges: fully rounded.
 - Touch targets: at least 48 × 48 px.
 
 ## Layout
 
-- **Desktop (window 800 px wide or more):** side menu on the left with the MBSA badge on top; content on the right.
-- **Phone (under 800 px):** title bar on top, bottom tabs for the 5 main screens.
+- **Desktop (window 800 px wide or more):** side menu on the left with the gold MB badge on top; content on the right, centered and no wider than 960 px.
+- **Wide desktop (1200 px or more):** the side menu opens up to show labels next to icons and the "MBSA Athlete Hub" name.
+- **Phone (under 800 px):** title bar with the MB badge on top, bottom tabs (72 px tall, big touch targets) for the 5 main screens.
 - Main screens, in order: Athletes, Testing, Programs, Progress, Settings.
 
 ## Printing / PDF
 
 Dark screens do not print well. PDFs and printouts (Phase 6) use a light version:
-white background, black text, amber only for small accents, and stat numbers in dark ink.
+white background, black text, gold and teal only for small accents, and stat numbers in dark ink.
 
 ## Accessibility
 
-- Text contrast on the dark background meets WCAG AA (main text ≈ 16:1, secondary ≈ 7.7:1, amber ≈ 10:1, cyan ≈ 11:1).
+- Text contrast on the dark background meets WCAG AA (main text ≈ 18:1, secondary ≈ 7.7:1, gold ≈ 10.9:1, teal ≈ 10.6:1; black on gold ≈ 10.9:1).
 - Never use color alone to show meaning: pair it with an icon or word (for example "Injured").
