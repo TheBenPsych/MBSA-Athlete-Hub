@@ -3,6 +3,11 @@
 All notable changes to MBSA Athlete Hub. The newest version is at the top.
 The release workflow copies the section for each version into the GitHub Release "What's new".
 
+## [0.14.1] - 2026-12-15
+
+### Fixed
+- **Google sign-in on Windows:** signing in for Sync showed "Access blocked: Error 401: invalid_client". The Windows app was built with a damaged Google sign-in id. It is now built in correctly, and every build checks it. Install this update, then tap **Sign in with Google** again. The Android app was not affected.
+
 ## [0.14.0] - 2026-12-08
 
 ### Added

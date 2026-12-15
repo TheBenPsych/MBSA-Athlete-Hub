@@ -59,11 +59,32 @@ jobs:
         env:
           GOOGLE_DESKTOP_CLIENT_ID: ${{ secrets.GOOGLE_DESKTOP_CLIENT_ID }}
           GOOGLE_DESKTOP_CLIENT_SECRET: ${{ secrets.GOOGLE_DESKTOP_CLIENT_SECRET }}
+        # The ids go in through a small JSON file, not the command line:
+        # flutter.bat on Windows mangled command-line --dart-define values
+        # (v0.5.0 to v0.14.0 shipped a broken id, so Google said
+        # "Error 401: invalid_client").
         run: |
-          flutter build windows --release `
-            "--dart-define=GOOGLE_DESKTOP_CLIENT_ID=$env:GOOGLE_DESKTOP_CLIENT_ID" `
-            "--dart-define=GOOGLE_DESKTOP_CLIENT_SECRET=$env:GOOGLE_DESKTOP_CLIENT_SECRET"
+          $id = "$env:GOOGLE_DESKTOP_CLIENT_ID".Trim()
+          $secret = "$env:GOOGLE_DESKTOP_CLIENT_SECRET".Trim()
+          @{ GOOGLE_DESKTOP_CLIENT_ID = $id; GOOGLE_DESKTOP_CLIENT_SECRET = $secret } |
+            ConvertTo-Json | Out-File -Encoding utf8NoBOM "$env:RUNNER_TEMP\google.json"
+          flutter build windows --release "--dart-define-from-file=$env:RUNNER_TEMP\google.json"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Remove-Item "$env:RUNNER_TEMP\google.json"
+          if ($id) {
+            # Check the finished app holds the id and secret exactly as saved.
+            $so = [System.Text.Encoding]::Latin1.GetString(
+              [System.IO.File]::ReadAllBytes("build\windows\x64\runner\Release\data\app.so"))
+            if (-not $so.Contains($id) -or $so.Contains("exit_with_errorlevel")) {
+              Write-Output "::error::The Google client id was not built in exactly. Check GOOGLE_DESKTOP_CLIENT_ID."
+              exit 1
+            }
+            if (-not $secret -or -not $so.Contains($secret)) {
+              Write-Output "::error::The Google client secret was not built in exactly. Check GOOGLE_DESKTOP_CLIENT_SECRET."
+              exit 1
+            }
+            Write-Output "Google sign-in ids built in correctly (id $($id.Length) characters, secret $($secret.Length) characters)."
+          }
       - name: Install Inno Setup
         shell: pwsh
         run: |
