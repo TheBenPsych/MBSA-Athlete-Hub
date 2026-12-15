@@ -3,6 +3,11 @@
 All notable changes to MBSA Athlete Hub. The newest version is at the top.
 The release workflow copies the section for each version into the GitHub Release "What's new".
 
+## [0.14.2] - 2026-12-15
+
+### Fixed
+- **Google sign-in on Windows, part 2:** after choosing the Google account, some browsers showed "Unable to connect" to localhost and sign-in never finished. The app now listens for Google's answer on 127.0.0.1, which works with every browser and VPN setup, and shows a "Signed in" page when it's done.
+
 ## [0.14.1] - 2026-12-15
 
 ### Fixed
