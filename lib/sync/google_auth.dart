@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
+import 'package:crypto/crypto.dart';
 import 'package:flutter/services.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:googleapis_auth/auth_io.dart' as gauth;
@@ -69,19 +71,106 @@ class DesktopGoogleAuth implements GoogleAuth {
   @override
   Future<http.Client> signIn() async {
     final base = http.Client();
-    final creds = await gauth
-        .obtainAccessCredentialsViaUserConsent(
-          _clientId,
-          _scopes,
-          base,
-          _openGooglePage,
-        )
-        .timeout(
+    final creds = await _signInViaBrowser(base);
+    await _save(creds);
+    return _wrap(creds, base);
+  }
+
+  /// Google's page sends the answer back to a tiny web server inside the app.
+  /// It listens on 127.0.0.1 (not "localhost"): some computers, VPNs and
+  /// browsers send "localhost" a different way than the app listens, and then
+  /// the browser says "Unable to connect".
+  Future<gauth.AccessCredentials> _signInViaBrowser(http.Client base) async {
+    final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    final redirect = 'http://127.0.0.1:${server.port}';
+    final state = _randomText(32);
+    final verifier = _randomText(96);
+    final challenge = base64Url
+        .encode(sha256.convert(ascii.encode(verifier)).bytes)
+        .replaceAll('=', '');
+    final url = Uri.https('accounts.google.com', '/o/oauth2/v2/auth', {
+      'client_id': _desktopClientId,
+      'response_type': 'code',
+      'redirect_uri': redirect,
+      'scope': _scopes.join(' '),
+      'code_challenge': challenge,
+      'code_challenge_method': 'S256',
+      'state': state,
+    });
+    try {
+      (debugOpenUrl ?? _openGooglePage)(url.toString());
+      // Keep listening: the browser may also ask for things like a
+      // favicon, which are not Google's answer.
+      final done = Completer<gauth.AccessCredentials>();
+      final sub = server.listen((request) async {
+        final q = request.uri.queryParameters;
+        if (done.isCompleted || q['state'] != state) {
+          request.response.statusCode = HttpStatus.notFound;
+          await request.response.close().catchError((_) {});
+          return;
+        }
+        final error = q['error'];
+        final code = q['code'];
+        try {
+          if (error != null) {
+            throw error == 'access_denied'
+                ? const SignInCancelled()
+                : Exception('Google sign-in failed: $error');
+          }
+          if (code == null || code.isEmpty) {
+            throw Exception('Google sign-in failed: no answer from Google.');
+          }
+          final creds = await gauth.obtainAccessCredentialsViaCodeExchange(
+            base,
+            _clientId,
+            code,
+            redirectUrl: redirect,
+            codeVerifier: verifier,
+          );
+          await _answerPage(request, true);
+          done.complete(creds);
+        } catch (e) {
+          await _answerPage(request, false);
+          if (!done.isCompleted) done.completeError(e);
+        }
+      });
+      try {
+        return await done.future.timeout(
           const Duration(minutes: 5),
           onTimeout: () => throw const SignInCancelled(),
         );
-    await _save(creds);
-    return _wrap(creds, base);
+      } finally {
+        await sub.cancel();
+      }
+    } finally {
+      await server.close(force: true);
+    }
+  }
+
+  static Future<void> _answerPage(HttpRequest request, bool ok) async {
+    final text = ok
+        ? 'Signed in. You can close this tab and go back to MBSA Athlete Hub.'
+        : 'Sign-in did not work. Go back to MBSA Athlete Hub and try again.';
+    request.response
+      ..statusCode = ok ? HttpStatus.ok : HttpStatus.internalServerError
+      ..headers.contentType = ContentType.html
+      ..write(
+        '<!DOCTYPE html><html><head><meta charset="utf-8">'
+        '<title>MBSA Athlete Hub</title></head>'
+        '<body style="font-family:sans-serif;background:#0B0B0C;color:#fff;'
+        'text-align:center;padding-top:80px"><h2>$text</h2></body></html>',
+      );
+    await request.response.close().catchError((_) {});
+  }
+
+  static String _randomText(int length) {
+    const chars =
+        'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._~';
+    final rnd = Random.secure();
+    return List.generate(
+      length,
+      (_) => chars[rnd.nextInt(chars.length)],
+    ).join();
   }
 
   @override
@@ -110,6 +199,9 @@ class DesktopGoogleAuth implements GoogleAuth {
 
   @override
   Future<void> signOut() => db.setSetting(kGoogleCredentialsKey, '');
+
+  /// Tests swap this in to catch the Google page address.
+  static void Function(String url)? debugOpenUrl;
 
   static void _openGooglePage(String url) {
     if (!url.startsWith('https://accounts.google.com/')) return;
