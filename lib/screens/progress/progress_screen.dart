@@ -184,62 +184,107 @@ class _ProgressScreenState extends State<ProgressScreen> {
           onChanged: (v) => setState(() => _athleteId = v),
         ),
         const SizedBox(height: Space.md),
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(Space.md + 4),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Wrap(
-                  spacing: Space.xl,
-                  runSpacing: Space.md,
-                  children: [
-                    StatTile(
-                      value: best.toStringAsFixed(test.decimals),
-                      label: isBodyMeasurement(test)
-                          ? 'Highest (${test.unit})'
-                          : 'Best (${test.unit})',
-                    ),
-                    StatTile(
-                      value: last.toStringAsFixed(test.decimals),
-                      label: 'Latest · ${formatDate(series.last.date)}',
-                    ),
-                    if (series.length > 1 && change != null)
-                      _ChangeTile(
-                        percent: change,
-                        neutral: isBodyMeasurement(test),
-                        label: 'Since ${formatDate(series.first.date)}',
-                      ),
-                  ],
-                ),
-                const SizedBox(height: Space.lg),
-                if (series.length < 2)
-                  const Text(
-                    'Record this test again to see a line over time.',
-                    style: TextStyle(color: AppColors.textSecondary),
-                  )
-                else
-                  SizedBox(
-                    height: 260,
-                    child: _LineChart(test: test, points: series),
-                  ),
-                const SizedBox(height: Space.sm),
-                Text(
-                  test.lowerIsBetter
-                      ? 'Lower is better. Gold dots are personal bests.'
-                      : (isBodyMeasurement(test)
-                            ? 'Measurement over time.'
-                            : 'Higher is better. Gold dots are personal bests.'),
-                  style: const TextStyle(
-                    color: AppColors.textSecondary,
-                    fontSize: 13,
-                  ),
-                ),
-              ],
-            ),
+        StreamBuilder<Map<String, Goal>>(
+          stream: AppScope.of(context).watchGoalsForAthlete(athlete.id),
+          builder: (context, gSnap) => _athleteCard(
+            test,
+            athlete,
+            series,
+            best: best,
+            last: last,
+            change: change,
+            goal: isBodyMeasurement(test) ? null : gSnap.data?[test.id],
           ),
         ),
       ],
+    );
+  }
+
+  Widget _athleteCard(
+    TestDef test,
+    Athlete athlete,
+    List<ChartPoint> series, {
+    required double best,
+    required double last,
+    required double? change,
+    required Goal? goal,
+  }) {
+    final canGoal = !isBodyMeasurement(test);
+    final target = goal?.target;
+    final reached = target != null && !test.isBetter(target, best);
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(Space.md + 4),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Wrap(
+              spacing: Space.xl,
+              runSpacing: Space.md,
+              children: [
+                StatTile(
+                  value: best.toStringAsFixed(test.decimals),
+                  label: isBodyMeasurement(test)
+                      ? 'Highest (${test.unit})'
+                      : 'Best (${test.unit})',
+                ),
+                StatTile(
+                  value: last.toStringAsFixed(test.decimals),
+                  label: 'Latest · ${formatDate(series.last.date)}',
+                ),
+                if (series.length > 1 && change != null)
+                  _ChangeTile(
+                    percent: change,
+                    neutral: isBodyMeasurement(test),
+                    label: 'Since ${formatDate(series.first.date)}',
+                  ),
+                if (target != null)
+                  StatTile(
+                    value: target.toStringAsFixed(test.decimals),
+                    label: reached
+                        ? 'Goal · reached!'
+                        : 'Goal · ${(target - best).abs().toStringAsFixed(test.decimals)} ${test.unit} to go',
+                    badge: reached ? 'Done' : null,
+                  ),
+              ],
+            ),
+            if (canGoal) ...[
+              const SizedBox(height: Space.md),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: OutlinedButton.icon(
+                  key: const Key('set-goal'),
+                  onPressed: () =>
+                      editGoal(context, athlete, test, current: target),
+                  icon: const Icon(Icons.flag_outlined),
+                  label: Text(target == null ? 'Set a goal' : 'Change goal'),
+                ),
+              ),
+            ],
+            const SizedBox(height: Space.lg),
+            if (series.length < 2)
+              const Text(
+                'Record this test again to see a line over time.',
+                style: TextStyle(color: AppColors.textSecondary),
+              )
+            else
+              SizedBox(
+                height: 260,
+                child: _LineChart(test: test, points: series, goal: target),
+              ),
+            const SizedBox(height: Space.sm),
+            Text(
+              (test.lowerIsBetter
+                      ? 'Lower is better. Gold dots are personal bests.'
+                      : (isBodyMeasurement(test)
+                            ? 'Measurement over time.'
+                            : 'Higher is better. Gold dots are personal bests.')) +
+                  (target != null ? ' The dashed gold line is the goal.' : ''),
+              style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
@@ -636,17 +681,20 @@ class _ChipMenu extends StatelessWidget {
 }
 
 class _LineChart extends StatelessWidget {
-  const _LineChart({required this.test, required this.points});
+  const _LineChart({required this.test, required this.points, this.goal});
 
   final TestDef test;
   final List<ChartPoint> points;
+
+  /// Target drawn as a dashed gold line, if the coach set one.
+  final double? goal;
 
   @override
   Widget build(BuildContext context) {
     final start = points.first.date;
     double x(DateTime d) => d.difference(start).inDays.toDouble();
     final spots = [for (final p in points) FlSpot(x(p.date), p.value)];
-    final ys = points.map((p) => p.value);
+    final ys = [for (final p in points) p.value, ?goal];
     final minY = ys.reduce((a, b) => a < b ? a : b);
     final maxY = ys.reduce((a, b) => a > b ? a : b);
     final pad = maxY == minY ? (maxY.abs() * 0.1 + 1) : (maxY - minY) * 0.2;
@@ -664,6 +712,28 @@ class _LineChart extends StatelessWidget {
               const FlLine(color: AppColors.border, strokeWidth: 1),
         ),
         borderData: FlBorderData(show: false),
+        extraLinesData: ExtraLinesData(
+          horizontalLines: [
+            if (goal != null)
+              HorizontalLine(
+                y: goal!,
+                color: AppColors.accent,
+                strokeWidth: 2,
+                dashArray: [8, 6],
+                label: HorizontalLineLabel(
+                  show: true,
+                  alignment: Alignment.topRight,
+                  style: TextStyle(
+                    color: AppColors.accent,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 12,
+                  ),
+                  labelResolver: (l) =>
+                      'Goal ${l.y.toStringAsFixed(test.decimals)}',
+                ),
+              ),
+          ],
+        ),
         titlesData: FlTitlesData(
           topTitles: const AxisTitles(),
           rightTitles: const AxisTitles(),
@@ -744,5 +814,82 @@ class _LineChart extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+/// Asks for a goal for [athlete] on [test] and saves it (or clears it).
+Future<void> editGoal(
+  BuildContext context,
+  Athlete athlete,
+  TestDef test, {
+  double? current,
+}) async {
+  final db = AppScope.of(context);
+  final ctrl = TextEditingController(
+    text: current?.toStringAsFixed(test.decimals) ?? '',
+  );
+  final result = await showDialog<(bool clear, double? value)>(
+    context: context,
+    builder: (ctx) => StatefulBuilder(
+      builder: (ctx, setState) {
+        final v = parseNumber(ctrl.text);
+        final ok = v != null && v > 0;
+        return AlertDialog(
+          title: Text('Goal for ${athlete.firstName}'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                '${test.name}. ${test.lowerIsBetter ? 'Lower is better.' : 'Higher is better.'} '
+                'It shows as a dashed gold line on the chart.',
+                style: TextStyle(color: AppColors.textSecondary),
+              ),
+              const SizedBox(height: Space.md),
+              TextField(
+                key: const Key('goal-value'),
+                controller: ctrl,
+                autofocus: true,
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
+                decoration: InputDecoration(
+                  labelText: 'Goal',
+                  suffixText: test.unit,
+                ),
+                onChanged: (_) => setState(() {}),
+                onSubmitted: (_) {
+                  if (ok) Navigator.of(ctx).pop((false, v));
+                },
+              ),
+            ],
+          ),
+          actions: [
+            if (current != null)
+              TextButton(
+                onPressed: () => Navigator.of(ctx).pop((true, null)),
+                child: const Text('Remove goal'),
+              ),
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(),
+              child: const Text('Cancel'),
+            ),
+            FilledButton(
+              key: const Key('save-goal'),
+              onPressed: ok ? () => Navigator.of(ctx).pop((false, v)) : null,
+              child: const Text('Save goal'),
+            ),
+          ],
+        );
+      },
+    ),
+  );
+  ctrl.dispose();
+  if (result == null) return;
+  final (clear, value) = result;
+  if (clear) {
+    await db.clearGoal(athlete.id, test.id);
+  } else if (value != null) {
+    await db.setGoal(athlete.id, test.id, value);
   }
 }

@@ -37,6 +37,7 @@ Future<Map<String, Object?>> exportSnapshot(AppDatabase db) async {
   final followUps = await db.select(db.followUps).get();
   final logs = await db.select(db.contactLogs).get();
   final programs = await db.select(db.assignedPrograms).get();
+  final goals = await db.select(db.goals).get();
 
   Map<String, Object?> child(Map<String, dynamic> json, int athleteId) {
     json.remove('id');
@@ -63,6 +64,7 @@ Future<Map<String, Object?>> exportSnapshot(AppDatabase db) async {
     'assignedPrograms': [
       for (final p in programs) child(p.toJson(), p.athleteId),
     ],
+    'goals': [for (final g in goals) child(g.toJson(), g.athleteId)],
   };
 }
 
@@ -304,6 +306,24 @@ Future<MergeResult> mergeSnapshot(
           .insert(r.toCompanion(true).copyWith(id: const Value.absent())),
       (id, r) => (db.update(db.assignedPrograms)..where((t) => t.id.equals(id)))
           .write(r.toCompanion(true).copyWith(id: const Value.absent())),
+      (r) => r.changedAt,
+    );
+    // Added in app version 0.15 (database version 8).
+    await mergeChildren<Goal>(
+      'goals',
+      Goal.fromJson,
+      (r) async {
+        final l = await (db.select(
+          db.goals,
+        )..where((t) => t.syncId.equals(r.syncId))).getSingleOrNull();
+        return l == null ? null : (id: l.id, changedAt: l.changedAt);
+      },
+      (r) => db
+          .into(db.goals)
+          .insert(r.toCompanion(true).copyWith(id: const Value.absent())),
+      (id, r) => (db.update(db.goals)..where((t) => t.id.equals(id))).write(
+        r.toCompanion(true).copyWith(id: const Value.absent()),
+      ),
       (r) => r.changedAt,
     );
   });

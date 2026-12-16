@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design sheet 16: look upgrades</title>
+<meta name="claude:search" content="Design sheet for MBSA Athlete Hub showing seven ways to improve how the app looks, such as personal-best celebrations, goal lines on charts, scoreboard number font, athlete photos, age-group rank colors, light mode and the academy logo. Each option has a small mockup and a Pick button, and a live phone preview shows the picks together. Sample athlete and numbers are made up.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050506;--s:#141416;--r:#1C1C1F;--b:#26262B;--ink:#F5F5F4;--mut:#A1A1AA;--gold:#F5B700;--teal:#2DD4BF;--ok:#4ADE80;--warn:#FB923C;--bad:#F87171}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"Segoe UI",Roboto,system-ui,sans-serif;overflow-x:clip;padding-bottom:150px}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px)}
+h1{font:800 clamp(34px,5vw,52px)/1.05 "Barlow Condensed",sans-serif;margin:0 0 10px}
+.lead{color:var(--mut);max-width:68ch;margin:0}.lead b{color:var(--ink)}
+.sample{color:var(--mut);font-size:13px;margin:6px 0 0}
+.grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:28px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.stage{position:sticky;top:16px}
+@media(max-width:860px){.stage{position:static}}
+.cap{color:var(--mut);font-size:14px;margin:12px 4px 0;text-align:center}
+
+/* phone preview */
+.phone{--pb:#0B0B0C;--ps:#141416;--pr:#1C1C1F;--pl:#26262B;--pi:#F5F5F4;--pm:#A1A1AA;--pg:#F5B700;--pgi:#F5B700;
+ width:100%;max-width:360px;margin:0 auto;border:10px solid #000;border-radius:38px;background:var(--pb);color:var(--pi);overflow:hidden;box-shadow:0 30px 70px #000a,0 0 0 1px #333;font-family:"Segoe UI",Roboto,system-ui,sans-serif;transition:background .3s,color .3s}
+.phone.light{--pb:#F6F6F4;--ps:#FFFFFF;--pr:#EFEFEC;--pl:#E2E2DE;--pi:#111113;--pm:#5B5B63;--pgi:#9A6B00}
+.bar{display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--ps);border-bottom:1px solid var(--pl)}
+.mb{width:34px;height:34px;border-radius:9px;background:var(--pg);color:#0B0B0C;display:grid;place-items:center;font:800 14px/1 system-ui}
+.logo{width:38px;height:38px}
+.bar b{font-size:16px}.bar span{margin-left:auto;color:var(--pm);font-size:13px}
+.who{display:flex;gap:12px;align-items:center;padding:16px}
+.av{width:56px;height:56px;border-radius:50%;flex:none;display:grid;place-items:center;font:800 20px/1 system-ui;background:var(--pr);color:var(--pm);border:2px solid var(--pl)}
+.av.photo{border-color:var(--pg);background:radial-gradient(circle at 50% 38%,#d9a679 0 17%,transparent 18%),radial-gradient(ellipse at 50% 100%,#2DD4BF 0 42%,transparent 43%),linear-gradient(#3a3a40,#1c1c1f);color:transparent}
+.who h3{margin:0;font-size:18px}.who p{margin:0;color:var(--pm);font-size:13px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px}
+.tile{position:relative;background:var(--ps);border:1px solid var(--pl);border-radius:14px;padding:10px 12px}
+.tile small{display:block;color:var(--pm);font-size:12px}
+.num{font:800 28px/1.1 system-ui;color:var(--pgi);font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.num i{font-style:normal;font-size:13px;font-weight:600;color:var(--pm);margin-left:3px;letter-spacing:0}
+.phone.font .num{font-family:"Barlow Condensed",sans-serif;font-size:36px;letter-spacing:0}
+.rank{display:none;align-items:center;gap:5px;font-size:11px;font-weight:700;margin-top:2px}
+.rank::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.phone.wrank .rank{display:flex}
+.g{color:var(--ok)}.y{color:#EAB308}.r{color:var(--bad)}
+.pb{display:none;position:absolute;top:8px;right:8px;background:var(--pg);color:#0B0B0C;font:800 10px/1 system-ui;padding:4px 6px;border-radius:99px}
+.phone.pbon .pb{display:block}
+.phone.pbon .tile.hot{border-color:var(--pg);animation:glow 1.8s ease-out infinite}
+@keyframes glow{0%{box-shadow:0 0 0 0 #F5B70099}70%{box-shadow:0 0 0 12px #F5B70000}100%{box-shadow:0 0 0 0 #F5B70000}}
+.chart{margin:12px 16px 18px;background:var(--ps);border:1px solid var(--pl);border-radius:14px;padding:12px}
+.chart small{color:var(--pm);font-size:12px}
+.chart svg{display:block;width:100%;height:auto;margin-top:6px}
+.goal{display:none}.phone.wgoal .goal{display:inline}
+.tabs{display:flex;justify-content:space-around;padding:10px 0 14px;background:var(--ps);border-top:1px solid var(--pl);font-size:11px;color:var(--pm)}
+.tabs b{color:var(--pgi)}
+.phone.motion .tile,.phone.motion .chart{animation:rise .5s ease-out both}
+.phone.motion .tile:nth-child(2){animation-delay:.06s}.phone.motion .tile:nth-child(3){animation-delay:.12s}.phone.motion .tile:nth-child(4){animation-delay:.18s}.phone.motion .chart{animation-delay:.24s}
+.phone.pbon.motion .tile.hot{animation:rise .5s ease-out both,glow 1.8s ease-out .5s infinite}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* option cards */
+.opts{display:grid;gap:16px}
+.opt{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;background:var(--s);border:2px solid var(--b);border-radius:18px;padding:16px;transition:border-color .2s,background .2s}
+.opt.on{border-color:var(--gold);background:#1a1606}
+@media(max-width:520px){.opt{grid-template-columns:minmax(0,1fr)}}
+.art{background:#0B0B0C;border:1px solid var(--b);border-radius:12px;min-height:110px;display:grid;place-items:center;padding:10px;overflow:hidden}
+.opt h2{font:800 24px/1.1 "Barlow Condensed",sans-serif;margin:0 0 4px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.star{font:700 12px/1 Barlow,sans-serif;background:var(--gold);color:#0B0B0C;padding:4px 8px;border-radius:99px}
+.opt p{margin:0 0 8px;color:#d4d4d8}
+.pc{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mut);margin-bottom:12px}
+.pc span::before{font-weight:700;margin-right:5px}
+.pc .pro::before{content:"+";color:var(--ok)}.pc .con::before{content:"–";color:var(--warn)}
+.size{font-size:13px;color:var(--teal)}
+button{font:700 16px/1 Barlow,sans-serif;border-radius:12px;min-height:44px;padding:0 18px;cursor:pointer;border:2px solid var(--gold);background:transparent;color:var(--gold)}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.opt.on .pick{background:var(--gold);color:#0B0B0C}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+
+/* mini art pieces */
+.m-num{font:800 30px/1 system-ui;color:var(--gold)}.m-num.c{font-family:"Barlow Condensed",sans-serif;font-size:40px}
+.m-badge{background:var(--gold);color:#000;font:800 11px/1 system-ui;padding:5px 8px;border-radius:99px;animation:glow 1.8s infinite}
+.m-av{display:flex;gap:8px}.m-av div{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:800 14px system-ui}
+.m-dots{display:grid;gap:6px;font:700 12px system-ui}.m-dots span{display:flex;gap:6px;align-items:center}.m-dots span::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor}
+.m-ld{display:flex;gap:6px}.m-ld div{width:52px;height:72px;border-radius:8px;border:1px solid #333;padding:6px;font:800 14px system-ui}
+
+/* bottom bar */
+.dock{position:fixed;left:0;right:0;bottom:0;background:#0d0d0fee;backdrop-filter:blur(8px);border-top:1px solid var(--b);z-index:5}
+.dock .in{max-width:1240px;margin:0 auto;padding:12px max(4vw,16px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto;gap:12px;align-items:center}
+@media(max-width:760px){.dock .in{grid-template-columns:minmax(0,1fr) auto}.dock textarea{grid-column:1/-1;order:3}}
+.count{font:800 22px/1.1 "Barlow Condensed",sans-serif}.count small{display:block;font:400 13px/1.3 Barlow,sans-serif;color:var(--mut)}
+textarea{width:100%;font:16px/1.3 Barlow,sans-serif;background:var(--r);color:var(--ink);border:1px solid var(--b);border-radius:12px;padding:10px;resize:none;height:44px}
+.save{background:var(--gold);color:#0B0B0C}
+#st{font-size:13px;color:var(--teal);min-height:1em}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="wrap">
+<h1>Design sheet 16: make the app look better</h1>
+<p class="lead">Seven upgrades to the Dugout Dark look. <b>Tap Pick on the ones you want.</b> The phone on the left changes as you pick, so you can see them together. With nothing picked, it shows the app as it looks today.</p>
+<p class="sample">The athlete and numbers are made up.</p>
+
+<div class="grid">
+<div class="stage">
+<div class="phone" id="ph">
+ <div class="bar"><div class="mb" id="badge">MB</div><b>Athletes</b><span>MBSA</span></div>
+ <div class="who"><div class="av" id="av">JR</div><div><h3>Jordan Rivera</h3><p>15U · SS / P · Bats R</p></div></div>
+ <div class="tiles">
+  <div class="tile hot"><span class="pb">NEW PB</span><small>Exit velo</small><div class="num">82.4<i>mph</i></div><div class="rank g">Top third, 15U</div></div>
+  <div class="tile"><small>30-yard</small><div class="num">4.12<i>s</i></div><div class="rank y">Middle, 15U</div></div>
+  <div class="tile"><small>5-10-5</small><div class="num">4.48<i>s</i></div><div class="rank g">Top third, 15U</div></div>
+  <div class="tile"><small>FMS total</small><div class="num">13<i>/21</i></div><div class="rank r">Work on it</div></div>
+ </div>
+ <div class="chart"><small>Exit velo over time<span class="goal"> · goal 85 mph</span></small>
+  <svg viewBox="0 0 300 120" role="img" aria-label="Exit velocity rising from 74 to 82 mph over six tests">
+   <g class="goal"><line x1="0" y1="22" x2="300" y2="22" stroke="#F5B700" stroke-width="2" stroke-dasharray="7 6"/><text x="296" y="16" text-anchor="end" fill="#F5B700" font-size="12" font-weight="700">Goal 85</text></g>
+   <polyline points="10,104 66,92 122,86 178,70 234,58 290,40" fill="none" stroke="#2DD4BF" stroke-width="3" stroke-linejoin="round"/>
+   <g fill="#2DD4BF"><circle cx="10" cy="104" r="4"/><circle cx="66" cy="92" r="4"/><circle cx="122" cy="86" r="4"/><circle cx="178" cy="70" r="4"/><circle cx="234" cy="58" r="4"/></g>
+   <circle cx="290" cy="40" r="6" fill="#F5B700"/>
+  </svg></div>
+ <div class="tabs"><span>Today</span><b>Athletes</b><span>Testing</span><span>Programs</span><span>Progress</span></div>
+</div>
+<p class="cap" id="cap">The app today</p>
+</div>
+
+<div class="opts" id="opts"></div>
+</div>
+</div>
+
+<div class="dock"><div class="in">
+ <div class="count" id="cnt">0 picked<small>Pick at least one</small></div>
+ <textarea id="note" aria-label="Anything else you want changed" placeholder="Anything else? (optional)"></textarea>
+ <div><div class="row"><button class="save" id="save">Save my picks</button><button id="copy">Copy</button></div><div id="st"></div></div>
+</div></div>
+
+<script>
+{
+const LOGO='<svg class="logo" viewBox="0 0 40 40" aria-label="MBSA logo placeholder"><path d="M20 2 36 8v12c0 9-7 16-16 18C11 36 4 29 4 20V8z" fill="#F5B700"/><path d="M20 6 32 10.5V20c0 7-5 12.5-12 14-7-1.5-12-7-12-14v-9.5z" fill="#0B0B0C"/><text x="20" y="25" text-anchor="middle" fill="#F5B700" font-size="7.5" font-weight="800" font-family="system-ui">MBSA</text></svg>';
+const O=[
+ {id:1,star:1,cls:'pbon',t:'Personal-best celebration',d:'When you save a result that beats the athlete\'s best, the box glows gold and gets a "New PB" badge.',pro:'Fun for athletes to see',con:'None, it\'s quick',sz:'Small job',
+  art:'<div style="text-align:center"><span class="m-badge">NEW PB</span><div class="m-num" style="margin-top:8px">82.4</div></div>'},
+ {id:2,star:1,cls:'wgoal',t:'Goal lines on charts',d:'Set a target, like 85 mph exit velo, and a dashed gold line shows on the chart so you see how close they are.',pro:'Progress is clear at a glance',con:'Adds a "Goal" box to fill in',sz:'Small job',
+  art:'<svg viewBox="0 0 120 80" width="120"><line x1="0" y1="16" x2="120" y2="16" stroke="#F5B700" stroke-width="2" stroke-dasharray="6 5"/><polyline points="4,70 34,58 64,50 94,34 116,26" fill="none" stroke="#2DD4BF" stroke-width="3"/></svg>'},
+ {id:3,star:1,cls:'font motion',t:'Scoreboard numbers and smooth motion',d:'Stat numbers in a bold, tall scoreboard font (built in, nothing downloaded), and screens slide in gently.',pro:'Feels polished right away',con:'App file a little bigger',sz:'Small job',
+  art:'<div style="display:flex;gap:14px;align-items:baseline"><div style="text-align:center"><div class="m-num">4.12</div><small style="color:#A1A1AA">today</small></div><div style="text-align:center"><div class="m-num c">4.12</div><small style="color:#A1A1AA">new</small></div></div>'},
+ {id:4,cls:'photo',t:'Athlete photos',d:'A photo on the athlete list and player card. Gold initials show when there is no photo yet.',pro:'Easier to find people fast',con:'Photos stay on the device and in locked sync only',sz:'Medium job',
+  art:'<div class="m-av"><div style="background:radial-gradient(circle at 50% 38%,#d9a679 0 17%,transparent 18%),radial-gradient(ellipse at 50% 100%,#2DD4BF 0 42%,transparent 43%),#2a2a2f;border:2px solid #F5B700"></div><div style="background:#F5B700;color:#000">AK</div><div style="background:#1C1C1F;color:#A1A1AA;border:1px solid #333">TM</div></div>'},
+ {id:5,cls:'wrank',t:'Green, yellow, red rank',d:'A colored dot and a word under each number shows where the athlete stands in their age group at MBSA.',pro:'Parents get it instantly',con:'Needs enough athletes tested per age group',sz:'Medium job',
+  art:'<div class="m-dots"><span class="g">Top third</span><span class="y">Middle</span><span class="r">Work on it</span></div>'},
+ {id:6,cls:'light',t:'Light mode switch',d:'A switch in Settings for a white background, easier to read outdoors or in a bright gym.',pro:'Readable in sunlight',con:'Every screen has two looks to keep right',sz:'Medium job',
+  art:'<div class="m-ld"><div style="background:#0B0B0C;color:#F5B700">82</div><div style="background:#F6F6F4;color:#9A6B00">82</div></div>'},
+ {id:7,cls:'brand',t:'Your real MBSA logo',d:'Your logo on the start screen, the side menu and the PDFs, in place of the "MB" badge. The shield here is a stand-in.',pro:'Looks official',con:'You send me the logo file',sz:'Small job',
+  art:LOGO.replace('class="logo"','width="64" height="64"')}
+];
+const $=i=>document.getElementById(i);
+let st={picked:[],note:''};
+const ph=$('ph'),opts=$('opts');
+opts.innerHTML=O.map(o=>`<article class="opt" id="o${o.id}"><div class="art">${o.art}</div><div><h2>${o.id}. ${o.t}${o.star?'<span class="star">Recommended</span>':''}</h2><p>${o.d}</p><div class="pc"><span class="pro">${o.pro}</span><span class="con">${o.con}</span></div><div class="row"><button class="pick" data-id="${o.id}" aria-pressed="false">Pick</button><span class="size">${o.sz}</span></div></div></article>`).join('');
+function draw(){
+ const P=st.picked;
+ O.forEach(o=>{const on=P.includes(o.id),el=$('o'+o.id),b=el.querySelector('.pick');el.classList.toggle('on',on);b.textContent=on?'Picked ✓':'Pick';b.setAttribute('aria-pressed',on);});
+ const cls=O.filter(o=>P.includes(o.id)).map(o=>o.cls).join(' ').split(' ').filter(Boolean);
+ ph.className='phone '+cls.join(' ');
+ if(cls.includes('motion')){void ph.offsetWidth;}
+ $('av').className='av'+(cls.includes('photo')?' photo':'');
+ $('badge').outerHTML=cls.includes('brand')?LOGO.replace('class="logo"','class="logo" id="badge"'):'<div class="mb" id="badge">MB</div>';
+ const s=[...P].sort((a,b)=>a-b);
+ $('cap').textContent=s.length?'With picks '+s.join(', '):'The app today';
+ $('cnt').innerHTML=s.length+' picked<small>'+(s.length?'Numbers '+s.join(', '):'Pick at least one')+'</small>';
+ $('note').value!==st.note&&($('note').value=st.note);
+}
+function text(){const s=[...st.picked].sort((a,b)=>a-b);return 'Look upgrade picks: '+(s.length?s.map(i=>i+' '+O[i-1].t).join('; '):'none')+(st.note?'. Note: '+st.note:'');}
+opts.addEventListener('click',e=>{const b=e.target.closest('.pick');if(!b)return;const id=+b.dataset.id;st.picked=st.picked.includes(id)?st.picked.filter(x=>x!==id):[...st.picked,id];$('st').textContent='';draw();});
+$('note').addEventListener('input',e=>{st.note=e.target.value;$('st').textContent='';});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text());$('st').textContent='Copied. Paste it in our chat.';}catch(e){$('st').textContent=text();}});
+let db=null;
+$('save').addEventListener('click',async()=>{
+ if(!db){$('st').textContent='Saving isn\'t available here. Press Copy and paste it in our chat.';return;}
+ $('st').textContent='Saving…';
+ try{await db.doc('picks/look-upgrades').set({picked:[...st.picked].sort((a,b)=>a-b),note:st.note,savedAt:new Date().toString()});$('st').textContent='Saved. Now type "picked" in our chat and I\'ll start.';}
+ catch(e){$('st').textContent='Could not save. Press Copy and paste it in our chat.';}
+});
+const h=window.claude&&window.claude.hot;
+function start(d){if(d&&Array.isArray(d.picked))st={picked:d.picked,note:d.note||''};draw();
+ window.claude?.use?.('db').then(async x=>{db=x;if(!x||st.picked.length)return;try{const s=await x.doc('picks/look-upgrades').get();if(s.exists&&!s.metadata?.fromCache){const v=s.data();st={picked:[...(v.picked||[])],note:v.note||''};draw();$('st').textContent='Your saved picks are loaded.';}}catch(e){}}).catch(()=>{});}
+h?.snapshot?.(()=>st);
+h&&h.ready?h.ready(start):start(h?.data??{});
+}
+</script>
+</body></html>

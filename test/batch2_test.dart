@@ -8,8 +8,14 @@ import 'package:mbsa_athlete_hub/data/database.dart';
 import 'package:mbsa_athlete_hub/sync/sync_data.dart';
 import 'package:sqlite3/sqlite3.dart';
 
-/// Undo what database version 7 added (started programs).
+/// Undo what database version 8 added (goals).
+void dropVersion8(Database raw) {
+  raw.execute('DROP TABLE goals;');
+}
+
+/// Undo what database versions 7 and 8 added (started programs, goals).
 void dropVersion7(Database raw) {
+  dropVersion8(raw);
   raw.execute('DROP TABLE assigned_programs;');
 }
 

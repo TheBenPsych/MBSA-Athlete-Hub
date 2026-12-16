@@ -3,7 +3,18 @@
 All notable changes to MBSA Athlete Hub. The newest version is at the top.
 The release workflow copies the section for each version into the GitHub Release "What's new".
 
-## [0.14.2] - 2026-12-15
+## [0.15.0] - 2026-12-16
+
+### Added
+- **Personal-best celebration:** when you save a result that beats an athlete's best, a gold "New PB" card pops up with the number. Tap it or wait a few seconds and it goes away.
+- **Goals on charts:** on the Progress tab, tap **Set a goal** for an athlete and test (for example 85 mph exit velo). The chart shows a dashed gold goal line and how much is left to go. The goal also shows on the athlete's page and syncs between devices.
+- **Green, yellow and red rank:** each result on an athlete's page shows where they stand in their age group at MBSA (top third, middle or lower third), when at least 5 athletes in the group have that test.
+
+### Changed
+- **Scoreboard numbers:** stat numbers use a bold, tall scoreboard font that is built into the app.
+- **Smoother motion:** screens and tabs fade in gently, and numbers rise in when they appear. Turned off when the device is set to reduce motion.
+
+ - 2026-12-15
 
 ### Fixed
 - **Google sign-in on Windows, part 2:** after choosing the Google account, some browsers showed "Unable to connect" to localhost and sign-in never finished. The app now listens for Google's answer on 127.0.0.1, which works with every browser and VPN setup, and shows a "Signed in" page when it's done.

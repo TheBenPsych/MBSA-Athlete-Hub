@@ -29,5 +29,8 @@ abstract final class AppColors {
   // ---- Status ----
   static const Color success = Color(0xFF4ADE80);
   static const Color warning = Color(0xFFFB923C);
+
+  /// Yellow for the middle rank (green / yellow / red).
+  static const Color caution = Color(0xFFEAB308);
   static const Color danger = Color(0xFFF87171);
 }
