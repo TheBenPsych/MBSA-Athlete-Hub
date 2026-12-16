@@ -31,14 +31,30 @@ const double kWideDesktopBreakpoint = 1200;
 /// Widest that page content grows, so it stays easy to read on big screens.
 const double kMaxContentWidth = 960;
 
+/// Font for stat numbers: a tall, bold scoreboard face built into the app
+/// (assets/fonts), so nothing is downloaded.
+const String kScoreboardFont = 'BarlowCondensed';
+
 /// Big, bright numbers for stats (sprint times, exit velo, etc.).
 /// Tabular figures keep digits lined up in tables.
 const TextStyle kStatNumberStyle = TextStyle(
-  fontSize: 32,
+  fontFamily: kScoreboardFont,
+  fontSize: 38,
+  height: 1.05,
   fontWeight: FontWeight.w800,
   color: AppColors.accent,
-  letterSpacing: -0.5,
   fontFeatures: [FontFeature.tabularFigures()],
+);
+
+/// Screens fade and slide in gently on every platform.
+const kPageTransitions = PageTransitionsTheme(
+  builders: {
+    TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
+    TargetPlatform.windows: FadeForwardsPageTransitionsBuilder(),
+    TargetPlatform.linux: FadeForwardsPageTransitionsBuilder(),
+    TargetPlatform.macOS: FadeForwardsPageTransitionsBuilder(),
+    TargetPlatform.iOS: FadeForwardsPageTransitionsBuilder(),
+  },
 );
 
 ThemeData buildDugoutDarkTheme() {
@@ -86,6 +102,7 @@ ThemeData buildDugoutDarkTheme() {
     textTheme: textTheme,
     scaffoldBackgroundColor: AppColors.background,
     splashFactory: InkSparkle.splashFactory,
+    pageTransitionsTheme: kPageTransitions,
     appBarTheme: const AppBarTheme(
       backgroundColor: AppColors.background,
       surfaceTintColor: Colors.transparent,

@@ -13,6 +13,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../../util/format.dart';
 import '../../widgets/common.dart';
+import '../../widgets/pb_celebration.dart';
 import 'typo_dialog.dart';
 
 /// Test day: enter every test in a battery for every athlete on one page,
@@ -147,6 +148,7 @@ class _BatteryScreenState extends State<BatteryScreen> {
   Future<void> _save() async {
     final rows = <TestResultsCompanion>[];
     final warnings = <String>[];
+    final pbs = <NewPb>[];
     for (final e in _values.entries) {
       final raw = e.value.text.trim();
       if (raw.isEmpty) continue;
@@ -161,6 +163,10 @@ class _BatteryScreenState extends State<BatteryScreen> {
       }
       final w = _warning(e.key);
       if (w != null) warnings.add('${a.fullName}, ${t.format(v)}: $w');
+      final prev = _best[e.key];
+      if (prev != null && !isBodyMeasurement(t) && t.isBetter(v, prev)) {
+        pbs.add((athlete: a.fullName, test: t.name, value: t.format(v)));
+      }
       rows.add(
         TestResultsCompanion.insert(
           athleteId: a.id,
@@ -187,6 +193,7 @@ class _BatteryScreenState extends State<BatteryScreen> {
     if (!mounted) return;
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text('Saved ${rows.length} results.')));
+    celebratePersonalBests(context, pbs);
     Navigator.of(context).pop();
   }
 

@@ -6,6 +6,8 @@ import '../../data/athlete_ext.dart';
 import '../../data/database.dart';
 import '../../export/export_actions.dart';
 import '../../export/pdf_reports.dart';
+import '../../progress/rank.dart';
+import '../../reports/report_card.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../../util/format.dart';
@@ -251,7 +253,11 @@ class _Detail extends StatelessWidget {
                       : 'Best and latest for each test. Tap a test for history.',
                   child: summaries.isEmpty
                       ? null
-                      : _ResultsGrid(summaries: summaries),
+                      : _RankedResults(
+                          athlete: a,
+                          mine: snap.data!,
+                          summaries: summaries,
+                        ),
                 );
               },
             ),
@@ -359,10 +365,92 @@ class _InfoLine extends StatelessWidget {
   }
 }
 
+/// Adds each test's age-group rank and goal to the results grid.
+class _RankedResults extends StatelessWidget {
+  const _RankedResults({
+    required this.athlete,
+    required this.mine,
+    required this.summaries,
+  });
+
+  final Athlete athlete;
+  final List<TestResult> mine;
+  final List<TestSummary> summaries;
+
+  @override
+  Widget build(BuildContext context) {
+    final db = AppScope.of(context);
+    return StreamBuilder<List<Athlete>>(
+      stream: db.watchAthletes(),
+      builder: (context, aSnap) => StreamBuilder<List<TestResult>>(
+        stream: db.watchAllResults(),
+        builder: (context, rSnap) => StreamBuilder<Map<String, Goal>>(
+          stream: db.watchGoalsForAthlete(athlete.id),
+          builder: (context, gSnap) {
+            final ranks = <String, int>{};
+            if (aSnap.hasData && rSnap.hasData) {
+              for (final story in testStories(
+                athlete: athlete,
+                mine: mine,
+                everyone: rSnap.data!,
+                athletes: aSnap.data!,
+              )) {
+                if (story.topPercent != null) {
+                  ranks[story.test.id] = story.topPercent!;
+                }
+              }
+            }
+            return _ResultsGrid(
+              summaries: summaries,
+              ranks: ranks,
+              group: athlete.ageGroup,
+              goals: gSnap.data ?? const {},
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
 class _ResultsGrid extends StatelessWidget {
-  const _ResultsGrid({required this.summaries});
+  const _ResultsGrid({
+    required this.summaries,
+    this.ranks = const {},
+    this.group,
+    this.goals = const {},
+  });
 
   final List<TestSummary> summaries;
+
+  /// "Top X%" in the age group by test id, when the group is big enough.
+  final Map<String, int> ranks;
+  final String? group;
+  final Map<String, Goal> goals;
+
+  Widget? _footer(TestSummary s) {
+    final rank = ranks[s.test.id];
+    final goal = goals[s.test.id];
+    if (rank == null && goal == null) return null;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (rank != null && group != null)
+          RankChip(topPercent: rank, group: group!),
+        if (goal != null)
+          Text(
+            'Goal ${goal.target.toStringAsFixed(s.test.decimals)}'
+            '${s.test.isBetter(goal.target, s.best.value) ? '' : ' · reached'}',
+            style: TextStyle(
+              color: AppColors.accent,
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+      ],
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -391,6 +479,7 @@ class _ResultsGrid extends StatelessWidget {
                             '${s.test.name} (${s.test.unit})'
                             '${isBodyMeasurement(s.test) ? '' : ' · best'}',
                         badge: s.latestIsPersonalBest ? 'PB' : null,
+                        footer: _footer(s),
                       ),
                     ),
                   ),

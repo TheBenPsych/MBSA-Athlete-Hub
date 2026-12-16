@@ -129,7 +129,11 @@ class _AppShellState extends State<AppShell> {
               ],
             ),
             const VerticalDivider(width: 1),
-            Expanded(child: SafeArea(child: _page())),
+            Expanded(
+              child: SafeArea(
+                child: _TabSwitch(index: _index, child: _page()),
+              ),
+            ),
           ],
         ),
       );
@@ -162,7 +166,10 @@ class _AppShellState extends State<AppShell> {
           ),
         ],
       ),
-      body: SafeArea(bottom: false, child: _page()),
+      body: SafeArea(
+        bottom: false,
+        child: _TabSwitch(index: _index, child: _page()),
+      ),
       bottomNavigationBar: NavigationBar(
         // Settings is in the top bar on phones, so the bar has 5 tabs.
         selectedIndex: _index.clamp(0, _destinations.length - 2),
@@ -177,6 +184,37 @@ class _AppShellState extends State<AppShell> {
             ),
         ],
       ),
+    );
+  }
+}
+
+/// Fades and lifts the new main screen in when a tab is picked.
+class _TabSwitch extends StatelessWidget {
+  const _TabSwitch({required this.index, required this.child});
+
+  final int index;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) return child;
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 220),
+      switchInCurve: Curves.easeOutCubic,
+      switchOutCurve: Curves.easeIn,
+      // Only the new screen is shown while it animates in.
+      layoutBuilder: (current, previous) => current ?? const SizedBox(),
+      transitionBuilder: (child, animation) => FadeTransition(
+        opacity: animation,
+        child: SlideTransition(
+          position: Tween(
+            begin: const Offset(0, .02),
+            end: Offset.zero,
+          ).animate(animation),
+          child: child,
+        ),
+      ),
+      child: KeyedSubtree(key: ValueKey(index), child: child),
     );
   }
 }

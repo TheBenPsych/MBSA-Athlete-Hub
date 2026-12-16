@@ -281,6 +281,19 @@ class AssignedPrograms extends Table with SyncColumns {
   TextColumn get notes => text().withDefault(const Constant(''))();
 }
 
+/// A target the coach sets for one athlete on one test, for example 85 mph
+/// exit velo. Drawn as a dashed gold line on the progress chart.
+/// One live goal per athlete and test; changing it updates that row.
+@TableIndex(name: 'goals_sync_id', columns: {#syncId}, unique: true)
+class Goals extends Table with SyncColumns {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get athleteId =>
+      integer().references(Athletes, #id, onDelete: KeyAction.cascade)();
+  TextColumn get testId => text()();
+  RealColumn get target => real()();
+  DateTimeColumn get setOn => dateTime()();
+}
+
 /// The app's local SQLite database. All data stays on this device.
 ///
 /// IMPORTANT: when tables change, bump [schemaVersion] and add a step in
@@ -298,13 +311,14 @@ class AssignedPrograms extends Table with SyncColumns {
     FollowUps,
     ContactLogs,
     AssignedPrograms,
+    Goals,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 7;
+  int get schemaVersion => 8;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -395,6 +409,11 @@ class AppDatabase extends _$AppDatabase {
       // Version 6 -> 7: started programs (Ben OK'd new tables 2026-12-08).
       if (from < 7) {
         await m.createTable(assignedPrograms);
+      }
+      // Version 7 -> 8: goals for the progress chart (Ben asked for goal
+      // lines 2026-12-16). Only adds a table; nothing existing changes.
+      if (from < 8) {
+        await m.createTable(goals);
       }
     },
     beforeOpen: (details) async {
@@ -870,6 +889,70 @@ class AppDatabase extends _$AppDatabase {
       (select(fmsScreens)
             ..where((s) => s.syncId.equals(syncId) & s.deleted.equals(false)))
           .getSingleOrNull();
+
+  // ---------------- Goals ----------------
+
+  /// Live goals for one athlete, keyed by test id.
+  Stream<Map<String, Goal>> watchGoalsForAthlete(int athleteId) =>
+      (select(goals)..where(
+            (g) => g.athleteId.equals(athleteId) & g.deleted.equals(false),
+          ))
+          .watch()
+          .map((rows) => {for (final g in rows) g.testId: g});
+
+  Future<List<Goal>> allGoals() =>
+      (select(goals)..where((g) => g.deleted.equals(false))).get();
+
+  /// Sets (or changes) the goal for [athleteId] on [testId].
+  Future<void> setGoal(int athleteId, String testId, double target) async {
+    final existing =
+        await (select(goals)..where(
+              (g) =>
+                  g.athleteId.equals(athleteId) &
+                  g.testId.equals(testId) &
+                  g.deleted.equals(false),
+            ))
+            .get();
+    if (existing.isEmpty) {
+      await into(goals).insert(
+        GoalsCompanion.insert(
+          athleteId: athleteId,
+          testId: testId,
+          target: target,
+          setOn: _today(),
+        ),
+      );
+      return;
+    }
+    await (update(goals)..where((g) => g.id.equals(existing.first.id))).write(
+      GoalsCompanion(
+        target: Value(target),
+        setOn: Value(_today()),
+        changedAt: Value(nowMs()),
+      ),
+    );
+    // Only one live goal per test; hide any extra copies from sync.
+    for (final g in existing.skip(1)) {
+      await (update(goals)..where((r) => r.id.equals(g.id))).write(
+        GoalsCompanion(deleted: const Value(true), changedAt: Value(nowMs())),
+      );
+    }
+  }
+
+  /// Removes the goal for [athleteId] on [testId] (kept hidden for sync).
+  Future<void> clearGoal(int athleteId, String testId) =>
+      (update(goals)..where(
+            (g) =>
+                g.athleteId.equals(athleteId) &
+                g.testId.equals(testId) &
+                g.deleted.equals(false),
+          ))
+          .write(
+            GoalsCompanion(
+              deleted: const Value(true),
+              changedAt: Value(nowMs()),
+            ),
+          );
 
   Future<List<CoachNote>> allCoachNotes() =>
       (select(coachNotes)

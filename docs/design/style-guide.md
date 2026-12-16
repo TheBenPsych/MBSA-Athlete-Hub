@@ -28,7 +28,7 @@ Rule of thumb: one gold thing per area draws the eye (the selected tab, the main
 ## Fonts
 
 - System font: Segoe UI (Windows), Roboto (Android). Nothing is downloaded.
-- **Stat numbers:** 32 px, extra bold (800), gold, *tabular figures* so digits line up in tables.
+- **Stat numbers:** Barlow Condensed ExtraBold (bundled in `assets/fonts`, SIL Open Font License), 38 px, gold, *tabular figures* so digits line up in tables.
 - Page title: 26 px bold. Section title: 16 px semi-bold. Body: 14 to 16 px. Labels: 12 px.
 
 ## Spacing and shape
@@ -48,6 +48,12 @@ Rule of thumb: one gold thing per area draws the eye (the selected tab, the main
 - Touch targets stay at least 48 × 48 px everywhere; the PIN pad keys are 72 px.
 - Main screens, in order: Athletes, Testing, Programs, Progress, Settings.
 
+## Motion
+
+- Screens fade forward when opened; main tabs fade and lift 2% in 220 ms; stat numbers rise 8 px in 380 ms.
+- Personal-best celebration: gold card with sparks, about 3 seconds, tap to close.
+- Everything stays still when the device's "remove animations" setting is on.
+
 ## Printing / PDF
 
 Dark screens do not print well. PDFs and printouts (Phase 6) use a light version:
@@ -57,4 +63,5 @@ white background, black text, gold and teal only for small accents, and stat num
 
 - Text contrast on the dark background meets WCAG AA (main text ≈ 18:1, secondary ≈ 7.7:1, gold ≈ 10.9:1, teal ≈ 10.6:1; black on gold ≈ 10.9:1).
 - Never use color alone to show meaning: pair it with an icon or word (for example "Injured").
+- Rank colors: green = top third, yellow `#EAB308` = middle, red = lower third, always with an arrow and words.
 - Status colors: green = Available / Cleared, orange = Limited, red = Out. Always shown with a word and an icon.

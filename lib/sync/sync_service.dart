@@ -125,6 +125,7 @@ class SyncService extends ChangeNotifier {
             db.followUps,
             db.contactLogs,
             db.assignedPrograms,
+            db.goals,
           ]),
         )
         .listen((_) {
@@ -158,7 +159,8 @@ class SyncService extends ChangeNotifier {
           'SELECT MAX(changed_at) FROM client_contacts UNION ALL '
           'SELECT MAX(changed_at) FROM follow_ups UNION ALL '
           'SELECT MAX(changed_at) FROM contact_logs UNION ALL '
-          'SELECT MAX(changed_at) FROM assigned_programs)',
+          'SELECT MAX(changed_at) FROM assigned_programs UNION ALL '
+          'SELECT MAX(changed_at) FROM goals)',
         )
         .getSingle();
     return row.read<int?>('m') ?? 0;

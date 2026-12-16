@@ -11,6 +11,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../../util/format.dart';
 import '../../widgets/common.dart';
+import '../../widgets/pb_celebration.dart';
 import 'typo_dialog.dart';
 
 /// Enter one test's results for many athletes (or one, with [athleteId]).
@@ -98,7 +99,7 @@ class _TestEntryScreenState extends State<TestEntryScreen> {
     final athletes = _athletes ?? const <Athlete>[];
     final rows = <TestResultsCompanion>[];
     var bad = 0;
-    var pbs = 0;
+    final pbs = <NewPb>[];
     final warnings = <String>[];
     for (final a in athletes) {
       final raw = _values[a.id]!.text;
@@ -111,7 +112,9 @@ class _TestEntryScreenState extends State<TestEntryScreen> {
       final w = _warn(a.id, raw);
       if (w != null) warnings.add('${a.fullName}, ${t.format(v)}: $w');
       final prev = _bestBefore[a.id];
-      if (prev != null && !isBodyMeasurement(t) && t.isBetter(v, prev)) pbs++;
+      if (prev != null && !isBodyMeasurement(t) && t.isBetter(v, prev)) {
+        pbs.add((athlete: a.fullName, test: t.name, value: t.format(v)));
+      }
       rows.add(
         TestResultsCompanion.insert(
           athleteId: a.id,
@@ -145,11 +148,13 @@ class _TestEntryScreenState extends State<TestEntryScreen> {
       SnackBar(
         content: Text(
           'Saved ${rows.length} result${rows.length == 1 ? '' : 's'}'
-          '${pbs > 0 ? ' · $pbs new personal best${pbs == 1 ? '' : 's'}!' : ''}',
+          '${pbs.isNotEmpty ? ' · ${pbs.length} new personal best${pbs.length == 1 ? '' : 's'}!' : ''}',
         ),
       ),
     );
-    if (mounted) Navigator.of(context).pop();
+    if (!mounted) return;
+    celebratePersonalBests(context, pbs);
+    Navigator.of(context).pop();
   }
 
   @override

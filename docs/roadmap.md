@@ -79,5 +79,9 @@ For the owner to run the business side, built on the existing athlete records.
 ## Phase 8: Polish
 - [x] App icon (v0.6.0)
 - [x] Android tablet layout: list and profile side by side in landscape (v0.6.0)
+- [x] Design Sheet 16: look upgrades (Ben picked all 7, 2026-12-16)
+- [x] Personal-best celebration, goal lines on charts, scoreboard numbers and motion, green/yellow/red age-group rank (v0.15.0)
+- [ ] Athlete photos and light mode switch (v0.16.0)
+- [ ] MBSA logo (waiting for the file from Ben)
 - [ ] Optional AI program suggestions
 - [ ] Play Store (optional)

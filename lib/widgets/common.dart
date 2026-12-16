@@ -193,11 +193,15 @@ class StatTile extends StatelessWidget {
     required this.value,
     required this.label,
     this.badge,
+    this.footer,
   });
 
   final String value;
   final String label;
   final String? badge;
+
+  /// Optional line under the label, for example the age-group rank.
+  final Widget? footer;
 
   @override
   Widget build(BuildContext context) {
@@ -213,7 +217,7 @@ class StatTile extends StatelessWidget {
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.centerLeft,
-                child: Text(value, style: kStatNumberStyle),
+                child: RiseIn(child: Text(value, style: kStatNumberStyle)),
               ),
             ),
             if (badge != null) ...[
@@ -229,6 +233,7 @@ class StatTile extends StatelessWidget {
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
         ),
+        if (footer != null) ...[const SizedBox(height: 4), footer!],
       ],
     );
   }
@@ -287,4 +292,30 @@ Future<DateTime?> pickDay(BuildContext context, DateTime initial) {
     firstDate: DateTime(1950),
     lastDate: DateTime.now().add(const Duration(days: 365)),
   );
+}
+
+/// Fades a widget in and lifts it a few pixels the first time it shows.
+/// Shows it straight away when the device asks for less motion.
+class RiseIn extends StatelessWidget {
+  const RiseIn({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) return child;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 380),
+      curve: Curves.easeOutCubic,
+      child: child,
+      builder: (context, t, child) => Opacity(
+        opacity: t,
+        child: Transform.translate(
+          offset: Offset(0, 8 * (1 - t)),
+          child: child,
+        ),
+      ),
+    );
+  }
 }
