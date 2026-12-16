@@ -67,7 +67,7 @@ class SkillsCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     if (program != null && !program.isEmpty) ...[
-                      const Text(
+                      Text(
                         'Working on',
                         style: TextStyle(color: AppColors.textSecondary),
                       ),
@@ -121,7 +121,7 @@ class _GradingRow extends StatelessWidget {
       title: Text(formatDate(grading.gradedOn)),
       subtitle: Text(
         '${grading.rows.length} skills · ${scale.code}',
-        style: const TextStyle(color: AppColors.textSecondary),
+        style: TextStyle(color: AppColors.textSecondary),
       ),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
@@ -140,13 +140,13 @@ class _GradingRow extends StatelessWidget {
             ),
           Text(
             showOnScale(scale, grading.average),
-            style: const TextStyle(
+            style: TextStyle(
               color: AppColors.accent,
               fontWeight: FontWeight.w800,
               fontSize: 20,
             ),
           ),
-          const Icon(Icons.chevron_right, color: AppColors.textSecondary),
+          Icon(Icons.chevron_right, color: AppColors.textSecondary),
         ],
       ),
       onTap: () => Navigator.of(context).push(

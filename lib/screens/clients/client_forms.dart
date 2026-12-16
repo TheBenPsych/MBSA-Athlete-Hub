@@ -14,7 +14,7 @@ Widget _deleteButton(BuildContext context, Future<void> Function() delete) =>
         await delete();
         if (context.mounted) Navigator.of(context).pop(true);
       },
-      child: const Text('Delete', style: TextStyle(color: AppColors.danger)),
+      child: Text('Delete', style: TextStyle(color: AppColors.danger)),
     );
 
 // ---------------- Contact ----------------

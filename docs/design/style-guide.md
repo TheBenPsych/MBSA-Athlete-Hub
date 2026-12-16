@@ -25,6 +25,14 @@ MBSA colors: **gold, teal and black**. Black is the base, gold is the main highl
 
 Rule of thumb: one gold thing per area draws the eye (the selected tab, the main button or the key stat). Teal supports, it never competes.
 
+## Light look (Dugout Light)
+
+Picked in Settings, Look. Same layout and fonts, colors from `kDugoutLight` in `lib/theme/app_colors.dart`:
+background `#F6F6F4`, cards `#FFFFFF`, inputs `#EFEFEC`, borders `#DCDCD7`, text `#111113` / `#55555D`,
+gold text and stat numbers `#9A6500` (readable on white), gold buttons and badges `#F5B700` with black text,
+teal `#0F766E`, green `#15803D`, orange `#B45309`, yellow `#A16207`, red `#B91C1C`.
+Widgets read colors from `AppColors` while building, so colors are never `const`; lists and enums use `Tone`.
+
 ## Fonts
 
 - System font: Segoe UI (Windows), Roboto (Android). Nothing is downloaded.

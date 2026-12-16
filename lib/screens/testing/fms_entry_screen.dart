@@ -154,7 +154,7 @@ class _FmsEntryScreenState extends State<FmsEntryScreen> {
     width: 28,
     child: Text(
       name,
-      style: const TextStyle(
+      style: TextStyle(
         color: AppColors.textSecondary,
         fontWeight: FontWeight.w700,
       ),
@@ -196,7 +196,7 @@ class _FmsEntryScreenState extends State<FmsEntryScreen> {
     return Container(
       margin: const EdgeInsets.only(top: Space.md),
       padding: const EdgeInsets.only(top: Space.sm),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         border: Border(
           top: BorderSide(color: AppColors.border, style: BorderStyle.solid),
         ),
@@ -206,17 +206,14 @@ class _FmsEntryScreenState extends State<FmsEntryScreen> {
         children: [
           Text(
             title,
-            style: const TextStyle(
+            style: TextStyle(
               color: AppColors.accentAlt,
               fontWeight: FontWeight.w600,
             ),
           ),
           Text(
             subtitle,
-            style: const TextStyle(
-              color: AppColors.textSecondary,
-              fontSize: 12,
-            ),
+            style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
           ),
           const SizedBox(height: Space.xs),
           Wrap(spacing: Space.lg, runSpacing: Space.xs, children: controls),
@@ -336,7 +333,7 @@ class _FmsEntryScreenState extends State<FmsEntryScreen> {
             Space.lg,
             Space.sm,
           ),
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: AppColors.surface,
             border: Border(top: BorderSide(color: AppColors.border)),
           ),
@@ -353,7 +350,7 @@ class _FmsEntryScreenState extends State<FmsEntryScreen> {
                   _complete
                       ? 'Total screen score, out of 21'
                       : 'Total, out of 21 · not finished',
-                  style: const TextStyle(color: AppColors.textSecondary),
+                  style: TextStyle(color: AppColors.textSecondary),
                 ),
               ),
               FilledButton(
@@ -382,21 +379,15 @@ class _FmsEntryScreenState extends State<FmsEntryScreen> {
                       children: [
                         Text(
                           'DOB: ${a.birthDate == null ? 'not set' : formatDate(a.birthDate!)}',
-                          style: const TextStyle(
-                            color: AppColors.textSecondary,
-                          ),
+                          style: TextStyle(color: AppColors.textSecondary),
                         ),
                         Text(
                           'Age: ${a.age ?? '-'}',
-                          style: const TextStyle(
-                            color: AppColors.textSecondary,
-                          ),
+                          style: TextStyle(color: AppColors.textSecondary),
                         ),
                         Text(
                           'Sex: ${sexLabel(a.sex)}',
-                          style: const TextStyle(
-                            color: AppColors.textSecondary,
-                          ),
+                          style: TextStyle(color: AppColors.textSecondary),
                         ),
                       ],
                     ),
@@ -461,7 +452,7 @@ class _FmsEntryScreenState extends State<FmsEntryScreen> {
               ),
             ),
             const SizedBox(height: Space.md),
-            const Text(
+            Text(
               'Raw score: 3 = perfect, 2 = with compensation, 1 = cannot do '
               'it, 0 = pain. The final score is the lower side, or 0 if its '
               'clearing test is painful.',
@@ -497,7 +488,7 @@ class _FmsEntryScreenState extends State<FmsEntryScreen> {
                             IconButton(
                               key: ValueKey('info-${t.name}'),
                               tooltip: 'What is this test?',
-                              icon: const Icon(
+                              icon: Icon(
                                 Icons.info_outline,
                                 color: AppColors.accentAlt,
                               ),
@@ -507,7 +498,7 @@ class _FmsEntryScreenState extends State<FmsEntryScreen> {
                           ],
                         ),
                         const SizedBox(height: Space.xs),
-                        const Text(
+                        Text(
                           'Raw score',
                           style: TextStyle(
                             color: AppColors.textSecondary,
@@ -606,7 +597,7 @@ class _FinalScore extends StatelessWidget {
                         : AppColors.accent),
             ),
           ),
-          const Text(
+          Text(
             'Final',
             style: TextStyle(fontSize: 10, color: AppColors.textSecondary),
           ),

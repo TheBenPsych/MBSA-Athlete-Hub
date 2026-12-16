@@ -176,14 +176,14 @@ class _BodyState extends State<_Body> {
             Text(
               'Started ${formatDate(p.startedOn)} · '
               '${prog.finished ? 'Finished ${formatDate(p.finishedOn!)}' : 'Week ${prog.week} of ${p.weeks}'}',
-              style: const TextStyle(color: AppColors.textSecondary),
+              style: TextStyle(color: AppColors.textSecondary),
             ),
             if (prog.recheckDue) ...[
               const SizedBox(height: Space.md),
               Card(
                 color: AppColors.accent.withValues(alpha: 0.12),
                 child: ListTile(
-                  leading: const Icon(Icons.flag, color: AppColors.accent),
+                  leading: Icon(Icons.flag, color: AppColors.accent),
                   title: Text('Time to ${recheckLabel(p.kind).toLowerCase()}'),
                   subtitle: const Text(
                     'See what improved, then start the next program.',
@@ -214,7 +214,7 @@ class _BodyState extends State<_Body> {
                       ),
                       Text(
                         ' / ${prog.total}',
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AppColors.textSecondary,
                           fontSize: 20,
                         ),

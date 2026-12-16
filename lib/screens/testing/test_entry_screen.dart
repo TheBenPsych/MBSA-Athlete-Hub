@@ -198,9 +198,7 @@ class _TestEntryScreenState extends State<TestEntryScreen> {
                             '${t.lowerIsBetter ? 'Lower' : 'Higher'} is better. '
                             'Enter ${t.unit}. Leave blank to skip an athlete.'
                             '${t.hint == null ? '' : '\n${t.hint}'}',
-                            style: const TextStyle(
-                              color: AppColors.textSecondary,
-                            ),
+                            style: TextStyle(color: AppColors.textSecondary),
                           ),
                           const SizedBox(height: Space.md),
                           InkWell(
@@ -255,7 +253,11 @@ class _TestEntryScreenState extends State<TestEntryScreen> {
                             ),
                             child: Row(
                               children: [
-                                AthleteAvatar(initials: a.initials, size: 36),
+                                AthleteAvatar(
+                                  initials: a.initials,
+                                  athleteId: a.id,
+                                  size: 36,
+                                ),
                                 const SizedBox(width: Space.md),
                                 Expanded(
                                   child: Column(
@@ -272,7 +274,7 @@ class _TestEntryScreenState extends State<TestEntryScreen> {
                                         _bestBefore[a.id] == null
                                             ? 'No result yet'
                                             : 'Best ${t.format(_bestBefore[a.id]!)}',
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                           color: AppColors.textSecondary,
                                           fontSize: 13,
                                         ),
@@ -299,14 +301,14 @@ class _TestEntryScreenState extends State<TestEntryScreen> {
                                             decimal: true,
                                           ),
                                       textInputAction: TextInputAction.next,
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         fontSize: 18,
                                         fontWeight: FontWeight.w700,
                                         color: AppColors.accent,
                                       ),
                                       decoration: InputDecoration(
                                         hintText: _hint,
-                                        hintStyle: const TextStyle(
+                                        hintStyle: TextStyle(
                                           fontSize: 16,
                                           fontWeight: FontWeight.w400,
                                           color: AppColors.textSecondary,
@@ -315,7 +317,7 @@ class _TestEntryScreenState extends State<TestEntryScreen> {
                                         errorText: _error(v.text),
                                         helperText: _warn(a.id, v.text),
                                         helperMaxLines: 4,
-                                        helperStyle: const TextStyle(
+                                        helperStyle: TextStyle(
                                           color: AppColors.warning,
                                           fontSize: 11,
                                         ),
@@ -331,7 +333,7 @@ class _TestEntryScreenState extends State<TestEntryScreen> {
                                           borderRadius: BorderRadius.circular(
                                             Radii.sm,
                                           ),
-                                          borderSide: const BorderSide(
+                                          borderSide: BorderSide(
                                             color: AppColors.border,
                                           ),
                                         ),
@@ -339,7 +341,7 @@ class _TestEntryScreenState extends State<TestEntryScreen> {
                                           borderRadius: BorderRadius.circular(
                                             Radii.sm,
                                           ),
-                                          borderSide: const BorderSide(
+                                          borderSide: BorderSide(
                                             color: AppColors.accent,
                                             width: 2,
                                           ),
@@ -348,7 +350,7 @@ class _TestEntryScreenState extends State<TestEntryScreen> {
                                           borderRadius: BorderRadius.circular(
                                             Radii.sm,
                                           ),
-                                          borderSide: const BorderSide(
+                                          borderSide: BorderSide(
                                             color: AppColors.danger,
                                           ),
                                         ),
@@ -356,7 +358,7 @@ class _TestEntryScreenState extends State<TestEntryScreen> {
                                           borderRadius: BorderRadius.circular(
                                             Radii.sm,
                                           ),
-                                          borderSide: const BorderSide(
+                                          borderSide: BorderSide(
                                             color: AppColors.danger,
                                             width: 2,
                                           ),

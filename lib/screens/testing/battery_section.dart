@@ -69,7 +69,7 @@ class _BatterySectionState extends State<BatterySection> {
           ),
           child: Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.event_available_outlined,
                 size: 18,
                 color: AppColors.accentAlt,
@@ -120,7 +120,7 @@ class _BatterySectionState extends State<BatterySection> {
                                 Text(
                                   '${b.testIds.length} tests'
                                   '${b.builtIn ? '' : ' · yours'}',
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     color: AppColors.textSecondary,
                                     fontSize: 13,
                                   ),
@@ -135,10 +135,7 @@ class _BatterySectionState extends State<BatterySection> {
                               onPressed: () => _edit(b),
                             )
                           else
-                            const Icon(
-                              Icons.chevron_right,
-                              color: AppColors.accent,
-                            ),
+                            Icon(Icons.chevron_right, color: AppColors.accent),
                         ],
                       ),
                     ),

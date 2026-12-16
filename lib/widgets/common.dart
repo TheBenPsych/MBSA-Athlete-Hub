@@ -1,36 +1,69 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../data/app_scope.dart';
+import '../data/database.dart';
+import '../photos/photos.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 
-/// Round initials badge for an athlete.
+/// Round badge for an athlete: their photo, or gold initials when there is
+/// none. Give [athleteId] to show the photo.
 class AthleteAvatar extends StatelessWidget {
-  const AthleteAvatar({super.key, required this.initials, this.size = 44});
+  const AthleteAvatar({
+    super.key,
+    required this.initials,
+    this.athleteId,
+    this.size = 44,
+  });
 
   final String initials;
+  final int? athleteId;
   final double size;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: size,
-      height: size,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: AppColors.surfaceRaised,
-        shape: BoxShape.circle,
-        border: Border.all(color: AppColors.accent, width: 1.5),
-      ),
-      child: Text(
-        initials,
-        style: TextStyle(
-          color: AppColors.accent,
-          fontWeight: FontWeight.w800,
-          fontSize: size * 0.36,
-        ),
-      ),
+    final id = athleteId;
+    final db = id == null ? null : AppScope.maybeOf(context);
+    if (db == null) return _initials();
+    return StreamBuilder<Map<int, AthletePhoto>>(
+      stream: db.watchPhotos(),
+      builder: (context, snap) {
+        final bytes = photoBytes(snap.data?[id]);
+        if (bytes == null) return _initials();
+        return Container(
+          width: size,
+          height: size,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(color: AppColors.accent, width: 1.5),
+            image: DecorationImage(
+              image: MemoryImage(bytes),
+              fit: BoxFit.cover,
+            ),
+          ),
+        );
+      },
     );
   }
+
+  Widget _initials() => Container(
+    width: size,
+    height: size,
+    alignment: Alignment.center,
+    decoration: BoxDecoration(
+      color: AppColors.surfaceRaised,
+      shape: BoxShape.circle,
+      border: Border.all(color: AppColors.accent, width: 1.5),
+    ),
+    child: Text(
+      initials,
+      style: TextStyle(
+        color: AppColors.accent,
+        fontWeight: FontWeight.w800,
+        fontSize: size * 0.36,
+      ),
+    ),
+  );
 }
 
 /// Card with a teal icon tile, a title and optional content below.
@@ -149,7 +182,7 @@ class EmptyState extends StatelessWidget {
               Container(
                 width: 88,
                 height: 88,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   color: AppColors.accentAltSoft,
                   shape: BoxShape.circle,
                 ),
@@ -229,7 +262,7 @@ class StatTile extends StatelessWidget {
         const SizedBox(height: 2),
         Text(
           label,
-          style: const TextStyle(color: AppColors.textSecondary, fontSize: 13),
+          style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
         ),
@@ -241,10 +274,13 @@ class StatTile extends StatelessWidget {
 
 /// Small rounded label.
 class Pill extends StatelessWidget {
-  const Pill({super.key, required this.text, this.color = AppColors.accentAlt});
+  const Pill({super.key, required this.text, this._color});
 
   final String text;
-  final Color color;
+  final Color? _color;
+
+  /// Teal unless a color is given.
+  Color get color => _color ?? AppColors.accentAlt;
 
   @override
   Widget build(BuildContext context) {

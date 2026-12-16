@@ -263,7 +263,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
             ],
             const SizedBox(height: Space.lg),
             if (series.length < 2)
-              const Text(
+              Text(
                 'Record this test again to see a line over time.',
                 style: TextStyle(color: AppColors.textSecondary),
               )
@@ -355,7 +355,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
           child: Padding(
             padding: const EdgeInsets.all(Space.md + 4),
             child: ranked.isEmpty
-                ? const Text(
+                ? Text(
                     'No athletes match these filters.',
                     style: TextStyle(color: AppColors.textSecondary),
                   )
@@ -365,7 +365,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
                       Text(
                         'Best result per athlete · '
                         '${test.lowerIsBetter ? 'lower' : 'higher'} is better',
-                        style: const TextStyle(color: AppColors.textSecondary),
+                        style: TextStyle(color: AppColors.textSecondary),
                       ),
                       const SizedBox(height: Space.md),
                       for (final (i, (id, v)) in ranked.indexed)
@@ -446,7 +446,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
   ) {
     final days = testDays(results);
     if (days.length < 2) {
-      return const Card(
+      return Card(
         child: Padding(
           padding: EdgeInsets.all(Space.lg),
           child: Text(
@@ -527,13 +527,13 @@ class _ProgressScreenState extends State<ProgressScreen> {
           child: Padding(
             padding: const EdgeInsets.all(Space.md + 4),
             child: rows.isEmpty
-                ? const Text(
+                ? Text(
                     'No athlete was tested on both days.',
                     style: TextStyle(color: AppColors.textSecondary),
                   )
                 : Column(
                     children: [
-                      const Row(
+                      Row(
                         children: [
                           Expanded(
                             child: Text(
@@ -639,7 +639,7 @@ class _ChangeTile extends StatelessWidget {
         const SizedBox(height: 2),
         Text(
           neutral ? label : '$label · + means better',
-          style: const TextStyle(color: AppColors.textSecondary, fontSize: 13),
+          style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
         ),
       ],
     );
@@ -709,7 +709,7 @@ class _LineChart extends StatelessWidget {
         gridData: FlGridData(
           drawVerticalLine: false,
           getDrawingHorizontalLine: (_) =>
-              const FlLine(color: AppColors.border, strokeWidth: 1),
+              FlLine(color: AppColors.border, strokeWidth: 1),
         ),
         borderData: FlBorderData(show: false),
         extraLinesData: ExtraLinesData(
@@ -745,7 +745,7 @@ class _LineChart extends StatelessWidget {
                 meta: meta,
                 child: Text(
                   v.toStringAsFixed(test.decimals),
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.textSecondary,
                     fontSize: 11,
                   ),
@@ -764,7 +764,7 @@ class _LineChart extends StatelessWidget {
                   meta: meta,
                   child: Text(
                     formatDate(d),
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: AppColors.textSecondary,
                       fontSize: 11,
                     ),
@@ -782,7 +782,7 @@ class _LineChart extends StatelessWidget {
                 LineTooltipItem(
                   '${test.format(s.y)}\n'
                   '${formatDate(start.add(Duration(days: s.x.round())))}',
-                  const TextStyle(
+                  TextStyle(
                     color: AppColors.textPrimary,
                     fontWeight: FontWeight.w600,
                   ),

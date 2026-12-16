@@ -34,7 +34,7 @@ Future<TestDef?> pickTest(BuildContext context) {
                 ),
                 child: Text(
                   cat.label,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.accent,
                     fontWeight: FontWeight.w700,
                   ),
@@ -48,7 +48,7 @@ Future<TestDef?> pickTest(BuildContext context) {
                   title: Text(t.name),
                   trailing: Text(
                     t.unit,
-                    style: const TextStyle(color: AppColors.textSecondary),
+                    style: TextStyle(color: AppColors.textSecondary),
                   ),
                   onTap: () => Navigator.of(ctx).pop(t),
                 ),
@@ -127,7 +127,11 @@ class _AthletePickerState extends State<_AthletePicker> {
                         contentPadding: const EdgeInsets.symmetric(
                           horizontal: Space.lg,
                         ),
-                        leading: AthleteAvatar(initials: a.initials, size: 36),
+                        leading: AthleteAvatar(
+                          initials: a.initials,
+                          athleteId: a.id,
+                          size: 36,
+                        ),
                         title: Text(a.fullName),
                         subtitle: a.summary.isEmpty ? null : Text(a.summary),
                         onTap: () => Navigator.of(context).pop(a),

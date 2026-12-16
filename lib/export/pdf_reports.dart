@@ -636,6 +636,7 @@ Future<Uint8List> playerCardPdf({
   required List<TestStory> stories,
   FmsScreen? latestFms,
   String? skillSummary,
+  Uint8List? photo,
 }) async {
   final a = athlete;
   final doc = pw.Document(title: '${a.fullName} player card', author: 'MBSA');
@@ -661,6 +662,25 @@ Future<Uint8List> playerCardPdf({
         children: [
           _header(a.fullName, 'Player card  |  ${formatDate(DateTime.now())}'),
           pw.SizedBox(height: 10),
+          if (photo != null)
+            pw.Padding(
+              padding: const pw.EdgeInsets.only(bottom: 8),
+              child: pw.Container(
+                width: 84,
+                height: 84,
+                decoration: pw.BoxDecoration(
+                  shape: pw.BoxShape.circle,
+                  border: pw.Border.all(
+                    color: PdfColor.fromHex('#F5B700'),
+                    width: 2,
+                  ),
+                  image: pw.DecorationImage(
+                    image: pw.MemoryImage(photo),
+                    fit: pw.BoxFit.cover,
+                  ),
+                ),
+              ),
+            ),
           pw.Text(info, style: pw.TextStyle(fontSize: 11, color: _ink)),
           if (body.isNotEmpty)
             pw.Text(

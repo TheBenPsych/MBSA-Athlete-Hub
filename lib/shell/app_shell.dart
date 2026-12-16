@@ -232,7 +232,7 @@ class _Badge extends StatelessWidget {
       height: size,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: AppColors.accent,
+        color: AppColors.accentFill,
         borderRadius: BorderRadius.circular(size * 0.28),
       ),
       child: Text(
@@ -256,7 +256,7 @@ class _Logo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (showName) {
-      return const SizedBox(
+      return SizedBox(
         width: 200,
         child: Row(
           children: [
@@ -291,7 +291,7 @@ class _Logo extends StatelessWidget {
         ),
       );
     }
-    return const Column(
+    return Column(
       children: [
         _Badge(),
         SizedBox(height: Space.xs + 2),

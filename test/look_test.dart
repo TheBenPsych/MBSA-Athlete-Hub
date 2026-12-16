@@ -4,13 +4,20 @@ import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+
+import 'dart:convert';
+
+import 'package:image/image.dart' as img;
+import 'package:mbsa_athlete_hub/app.dart';
 import 'package:mbsa_athlete_hub/data/database.dart';
+import 'package:mbsa_athlete_hub/photos/photos.dart';
+import 'package:mbsa_athlete_hub/theme/app_colors.dart';
 import 'package:mbsa_athlete_hub/progress/rank.dart';
 import 'package:mbsa_athlete_hub/sync/sync_data.dart';
 import 'package:mbsa_athlete_hub/widgets/pb_celebration.dart';
 import 'package:sqlite3/sqlite3.dart';
 
-import 'batch2_test.dart' show dropVersion8;
+import 'batch2_test.dart' show dropVersion8, dropVersion9;
 
 AppDatabase memoryDb() => AppDatabase(NativeDatabase.memory());
 
@@ -115,5 +122,96 @@ void main() {
     await tester.pump(kPbCelebrationTime);
     await tester.pump();
     expect(find.byKey(const Key('pb-celebration')), findsNothing);
+  });
+
+  group('photos', () {
+    test('a big picture is cropped square and shrunk', () {
+      final big = img.Image(width: 1200, height: 800);
+      img.fill(big, color: img.ColorRgb8(245, 183, 0));
+      final out = shrinkPhoto(img.encodePng(big))!;
+      final back = img.decodeJpg(base64Decode(out))!;
+      expect(back.width, kPhotoSize);
+      expect(back.height, kPhotoSize);
+      expect(shrinkPhoto(utf8.encode('not a picture')), isNull);
+    });
+
+    test('set, replace, remove and sync a photo', () async {
+      final pc = memoryDb();
+      final phone = memoryDb();
+      final ava = await pc.addAthlete(
+        AthletesCompanion.insert(firstName: 'Ava', lastName: 'Lopez'),
+      );
+      await pc.setPhoto(ava, 'AAAA');
+      await pc.setPhoto(ava, 'BBBB');
+      expect((await pc.watchPhotos().first)[ava]!.jpegBase64, 'BBBB');
+
+      await mergeSnapshot(phone, await exportSnapshot(pc));
+      final a = (await phone.allAthletes()).single;
+      expect((await phone.photoFor(a.id))!.jpegBase64, 'BBBB');
+
+      await pc.clearPhoto(ava);
+      expect(await pc.photoFor(ava), isNull);
+      await mergeSnapshot(phone, await exportSnapshot(pc));
+      expect(await phone.photoFor(a.id), isNull);
+      await pc.close();
+      await phone.close();
+    });
+
+    test('upgrading from version 8 adds the photos table', () async {
+      final dir = await Directory.systemTemp.createTemp('mbsa');
+      final file = File('${dir.path}/v8.sqlite');
+      var db = AppDatabase(NativeDatabase(file));
+      final id = await db.addAthlete(
+        AthletesCompanion.insert(firstName: 'Ava', lastName: 'Lopez'),
+      );
+      await db.setGoal(id, 'exit_velo', 85);
+      await db.close();
+      final raw = sqlite3.open(file.path);
+      dropVersion9(raw);
+      raw.execute('PRAGMA user_version = 8;');
+      raw.close();
+      db = AppDatabase(NativeDatabase(file));
+      expect(await db.allGoals(), hasLength(1));
+      await db.setPhoto(id, 'AAAA');
+      expect(await db.photoFor(id), isNotNull);
+      await db.close();
+      await dir.delete(recursive: true);
+    });
+  });
+
+  testWidgets('Settings switches to the light look and saves it', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1000, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    addTearDown(() => AppColors.palette = kDugoutDark);
+    final db = memoryDb();
+    Future<void> settle() async {
+      for (var i = 0; i < 4; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 60)),
+        );
+        await tester.pump(const Duration(milliseconds: 300));
+      }
+    }
+
+    await tester.pumpWidget(MbsaAthleteHubApp(db: db, checkForUpdates: false));
+    await settle();
+    await tester.tap(find.text('Settings').first);
+    await settle();
+    await tester.tap(find.text('Light'));
+    await settle();
+    expect(AppColors.palette.isDark, isFalse);
+    final theme = Theme.of(tester.element(find.text('Look')));
+    expect(theme.brightness, Brightness.light);
+    expect(await tester.runAsync(() => db.getSetting('app_look')), 'light');
+
+    await tester.tap(find.text('Dark'));
+    await settle();
+    expect(AppColors.palette.isDark, isTrue);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(Duration.zero);
+    await tester.runAsync(db.close);
   });
 }

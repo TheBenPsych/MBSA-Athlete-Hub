@@ -6,6 +6,7 @@ import '../../data/athlete_ext.dart';
 import '../../data/database.dart';
 import '../../export/export_actions.dart';
 import '../../export/pdf_reports.dart';
+import '../../photos/photos.dart';
 import '../../progress/rank.dart';
 import '../../reports/report_card.dart';
 import '../../theme/app_colors.dart';
@@ -176,7 +177,44 @@ class _Detail extends StatelessWidget {
           children: [
             Row(
               children: [
-                AthleteAvatar(initials: a.initials, size: 64),
+                Tooltip(
+                  message: 'Add or change photo',
+                  child: InkWell(
+                    key: const Key('athlete-photo'),
+                    customBorder: const CircleBorder(),
+                    onTap: () => editAthletePhoto(context, a),
+                    child: Stack(
+                      clipBehavior: Clip.none,
+                      children: [
+                        AthleteAvatar(
+                          initials: a.initials,
+                          athleteId: a.id,
+                          size: 72,
+                        ),
+                        Positioned(
+                          right: -2,
+                          bottom: -2,
+                          child: Container(
+                            padding: const EdgeInsets.all(4),
+                            decoration: BoxDecoration(
+                              color: AppColors.accentFill,
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                color: AppColors.background,
+                                width: 2,
+                              ),
+                            ),
+                            child: Icon(
+                              Icons.photo_camera_outlined,
+                              size: 14,
+                              color: AppColors.onAccent,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
                 const SizedBox(width: Space.md),
                 Expanded(
                   child: Column(
@@ -198,10 +236,7 @@ class _Detail extends StatelessWidget {
                             Pill(text: a.team, color: AppColors.accent),
                           ClientStatusPill(clientStatusOf(a)),
                           if (a.archived)
-                            const Pill(
-                              text: 'Archived',
-                              color: AppColors.warning,
-                            ),
+                            Pill(text: 'Archived', color: AppColors.warning),
                         ],
                       ),
                     ],
@@ -355,7 +390,7 @@ class _InfoLine extends StatelessWidget {
             width: 130,
             child: Text(
               label,
-              style: const TextStyle(color: AppColors.textSecondary),
+              style: TextStyle(color: AppColors.textSecondary),
             ),
           ),
           Expanded(child: SelectableText(value.isEmpty ? '-' : value)),

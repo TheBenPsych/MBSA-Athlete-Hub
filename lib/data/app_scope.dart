@@ -14,6 +14,10 @@ class AppScope extends InheritedWidget {
     return scope!.db;
   }
 
+  /// The database, or null where there is none (some tests).
+  static AppDatabase? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<AppScope>()?.db;
+
   @override
   bool updateShouldNotify(AppScope oldWidget) => db != oldWidget.db;
 }

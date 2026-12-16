@@ -94,7 +94,7 @@ class FmsGuideScreen extends StatelessWidget {
                       ),
                       subtitle: Text(
                         t.bilateral ? 'Scored left and right' : 'One score',
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AppColors.textSecondary,
                           fontSize: 13,
                         ),
@@ -128,9 +128,7 @@ class FmsGuideScreen extends StatelessWidget {
                           const SizedBox(height: 2),
                           Text(
                             c.howTo,
-                            style: const TextStyle(
-                              color: AppColors.textSecondary,
-                            ),
+                            style: TextStyle(color: AppColors.textSecondary),
                           ),
                         ],
                       ),
@@ -151,7 +149,7 @@ class FmsGuideScreen extends StatelessWidget {
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Padding(
+                          Padding(
                             padding: EdgeInsets.only(top: 7, right: 10),
                             child: Icon(
                               Icons.circle,
@@ -167,7 +165,7 @@ class FmsGuideScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: Space.md),
-            const Text(
+            Text(
               kFmsDisclaimer,
               style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
             ),
@@ -200,7 +198,7 @@ class FmsTestInfoBody extends StatelessWidget {
       padding: const EdgeInsets.only(top: Space.md, bottom: Space.xs),
       child: Text(
         s,
-        style: const TextStyle(
+        style: TextStyle(
           color: AppColors.accentAlt,
           fontWeight: FontWeight.w700,
         ),
@@ -232,7 +230,7 @@ class FmsTestInfoBody extends StatelessWidget {
           Expanded(child: Text(e.name)),
           Text(
             e.dose,
-            style: const TextStyle(
+            style: TextStyle(
               color: AppColors.accent,
               fontWeight: FontWeight.w600,
             ),
@@ -255,13 +253,13 @@ class FmsTestInfoBody extends StatelessWidget {
         heading('Why it matters for players'),
         Text(info.whyItMatters),
         heading('Corrective drills if it scores low'),
-        const Text(
+        Text(
           'Weeks 1–2 (mobility)',
           style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
         ),
         for (final e in drills.mobility) drill(e),
         const SizedBox(height: Space.xs),
-        const Text(
+        Text(
           'Weeks 3–4 (control)',
           style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
         ),

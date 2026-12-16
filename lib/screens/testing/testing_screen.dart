@@ -47,7 +47,7 @@ class TestingScreen extends StatelessWidget {
         children: [
           Text('Testing', style: text.headlineSmall),
           const SizedBox(height: Space.xs),
-          const Text(
+          Text(
             'Pick a test to enter results for many athletes at once.',
             style: TextStyle(color: AppColors.textSecondary),
           ),
@@ -68,7 +68,7 @@ class TestingScreen extends StatelessWidget {
                         children: [
                           Text('FMS movement screen', style: text.titleMedium),
                           const SizedBox(height: 2),
-                          const Text(
+                          Text(
                             'Score the 7 tests, see flags, and get a '
                             '4-week corrective program.',
                             style: TextStyle(color: AppColors.textSecondary),
@@ -76,7 +76,7 @@ class TestingScreen extends StatelessWidget {
                         ],
                       ),
                     ),
-                    const Icon(Icons.chevron_right, color: AppColors.accent),
+                    Icon(Icons.chevron_right, color: AppColors.accent),
                   ],
                 ),
               ),
@@ -98,12 +98,12 @@ class TestingScreen extends StatelessWidget {
             clipBehavior: Clip.antiAlias,
             child: ListTile(
               key: const Key('import-csv'),
-              leading: const Icon(
+              leading: Icon(
                 Icons.upload_file_outlined,
                 color: AppColors.accentAlt,
               ),
               title: const Text('Import from Blast, Rapsodo or HitTrax'),
-              subtitle: const Text(
+              subtitle: Text(
                 'Bring in exit velo, bat speed and pitch velo from a CSV '
                 'export. Keeps the best of each day.',
                 style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
@@ -149,7 +149,7 @@ class TestingScreen extends StatelessWidget {
                             : (isBodyMeasurement(t)
                                   ? 'Measurement · ${t.unit}'
                                   : 'Higher is better · ${t.unit}'),
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AppColors.textSecondary,
                           fontSize: 13,
                         ),
