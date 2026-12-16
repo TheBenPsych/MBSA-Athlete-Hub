@@ -3,7 +3,13 @@
 All notable changes to MBSA Athlete Hub. The newest version is at the top.
 The release workflow copies the section for each version into the GitHub Release "What's new".
 
-## [0.15.0] - 2026-12-16
+## [0.16.0] - 2026-12-16
+
+### Added
+- **Athlete photos:** on an athlete's page, tap the round picture to add, change or remove a photo. It shows on the athlete list, test screens, Today, programs and the printed player card. Gold initials show until a photo is added. Photos are made small and square, stay on your devices, and go with Sync and backups.
+- **Light look:** Settings, **Look**, then **Light** for a white background that is easier to read outdoors or in a bright gym. **Dark** switches back. Saved on each device.
+
+ - 2026-12-16
 
 ### Added
 - **Personal-best celebration:** when you save a result that beats an athlete's best, a gold "New PB" card pops up with the number. Tap it or wait a few seconds and it goes away.

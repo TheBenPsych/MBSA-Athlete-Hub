@@ -144,7 +144,7 @@ class _SkillGradeScreenState extends State<SkillGradeScreen> {
                       ),
                     ),
                     const SizedBox(height: Space.md),
-                    const Text(
+                    Text(
                       'Scale',
                       style: TextStyle(color: AppColors.textSecondary),
                     ),
@@ -169,7 +169,7 @@ class _SkillGradeScreenState extends State<SkillGradeScreen> {
                           ? 'No birth date saved. Athletes 15 and older use '
                                 '20 to 80; younger use 1 to 5.'
                           : 'Age $age: the ${suggested.label} is suggested.',
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.textSecondary,
                         fontSize: 13,
                       ),
@@ -251,10 +251,7 @@ class _ScaleKey extends StatelessWidget {
         for (final v in points)
           Text(
             '$v ${gradeLabel(scale, v)}',
-            style: const TextStyle(
-              color: AppColors.textSecondary,
-              fontSize: 12,
-            ),
+            style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
           ),
       ],
     );
@@ -296,7 +293,7 @@ class _AreaCard extends StatelessWidget {
                 if (!skipped)
                   Text(
                     '$done of ${area.skills.length}',
-                    style: const TextStyle(color: AppColors.textSecondary),
+                    style: TextStyle(color: AppColors.textSecondary),
                   ),
                 const SizedBox(width: Space.sm),
                 Switch(
@@ -307,7 +304,7 @@ class _AreaCard extends StatelessWidget {
               ],
             ),
             if (skipped)
-              const Text(
+              Text(
                 'Skipped. Turn on to grade this area.',
                 style: TextStyle(color: AppColors.textSecondary),
               )
@@ -328,7 +325,7 @@ class _AreaCard extends StatelessWidget {
                           if (previous?[s.id] != null)
                             'Last time: ${previous![s.id]}',
                         ].join('\n'),
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AppColors.textSecondary,
                           fontSize: 13,
                         ),
@@ -353,7 +350,7 @@ class _AreaCard extends StatelessWidget {
                           padding: const EdgeInsets.only(top: 4),
                           child: Text(
                             gradeLabel(scale, grades[s.id]!),
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: AppColors.accent,
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
@@ -389,7 +386,7 @@ class _GradeChip extends StatelessWidget {
     return Tooltip(
       message: tooltip,
       child: Material(
-        color: selected ? AppColors.accent : AppColors.surfaceRaised,
+        color: selected ? AppColors.accentFill : AppColors.surfaceRaised,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(Radii.sm),
           side: BorderSide(

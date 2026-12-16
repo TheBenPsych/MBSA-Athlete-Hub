@@ -147,7 +147,7 @@ class _Result extends StatelessWidget {
           children: [
             Text(
               '${formatDate(now.gradedOn)} · ${scale.label}',
-              style: const TextStyle(color: AppColors.textSecondary),
+              style: TextStyle(color: AppColors.textSecondary),
             ),
             const SizedBox(height: Space.sm),
             Row(
@@ -174,7 +174,7 @@ class _Result extends StatelessWidget {
                   'The last grading used the ${before!.scale.label}. It is '
                   'converted for this comparison; the saved grades are not '
                   'changed.',
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.textSecondary,
                     fontSize: 13,
                   ),
@@ -254,7 +254,7 @@ class _Result extends StatelessWidget {
                                   ),
                                   Text(
                                     d.drill.how,
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       color: AppColors.textSecondary,
                                     ),
                                   ),
@@ -355,7 +355,7 @@ class _SkillRow extends StatelessWidget {
                   ),
                 ),
               if (!up && !down && change != null)
-                const Padding(
+                Padding(
                   padding: EdgeInsets.only(right: Space.sm),
                   child: Text(
                     'same',
@@ -367,7 +367,7 @@ class _SkillRow extends StatelessWidget {
                 ),
               Text(
                 '${grade.value}',
-                style: const TextStyle(
+                style: TextStyle(
                   color: AppColors.accent,
                   fontWeight: FontWeight.w800,
                   fontSize: 18,
@@ -388,10 +388,7 @@ class _SkillRow extends StatelessWidget {
           const SizedBox(height: 2),
           Text(
             gradeLabel(grade.scale, grade.value),
-            style: const TextStyle(
-              color: AppColors.textSecondary,
-              fontSize: 12,
-            ),
+            style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
           ),
         ],
       ),

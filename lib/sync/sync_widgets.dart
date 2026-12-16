@@ -157,7 +157,7 @@ Future<void> runSyncSetup(BuildContext context, SyncService sync) async {
   final go = await showDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
-      icon: const Icon(Icons.cloud_sync_outlined, color: AppColors.accentAlt),
+      icon: Icon(Icons.cloud_sync_outlined, color: AppColors.accentAlt),
       title: const Text('Sync with your Google Drive'),
       content: const SingleChildScrollView(
         child: Text(
@@ -307,7 +307,7 @@ class _SigningInDialogState extends State<_SigningInDialog> {
             )
           : Text(
               'Sign-in did not work: $_error',
-              style: const TextStyle(color: AppColors.danger),
+              style: TextStyle(color: AppColors.danger),
             ),
       actions: [
         TextButton(
@@ -396,7 +396,7 @@ class _PassphraseDialogState extends State<_PassphraseDialog> {
     final create = _mode == _PassMode.create;
     final startingFresh = create && widget.mode == _PassMode.existing;
     return AlertDialog(
-      icon: const Icon(Icons.key, color: AppColors.accent),
+      icon: Icon(Icons.key, color: AppColors.accent),
       title: Text(
         create ? 'Choose a sync passphrase' : 'Enter your sync passphrase',
       ),
@@ -448,7 +448,7 @@ class _PassphraseDialogState extends State<_PassphraseDialog> {
               ],
               if (_error != null) ...[
                 const SizedBox(height: Space.sm),
-                Text(_error!, style: const TextStyle(color: AppColors.danger)),
+                Text(_error!, style: TextStyle(color: AppColors.danger)),
               ],
               if (_busy) ...[
                 const SizedBox(height: Space.md),

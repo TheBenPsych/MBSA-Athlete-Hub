@@ -294,6 +294,17 @@ class Goals extends Table with SyncColumns {
   DateTimeColumn get setOn => dateTime()();
 }
 
+/// An athlete's photo: a small JPEG (about 320 px, under 40 KB), kept as
+/// base64 text so it syncs and backs up with everything else. One live
+/// photo per athlete.
+@TableIndex(name: 'athlete_photos_sync_id', columns: {#syncId}, unique: true)
+class AthletePhotos extends Table with SyncColumns {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get athleteId =>
+      integer().references(Athletes, #id, onDelete: KeyAction.cascade)();
+  TextColumn get jpegBase64 => text()();
+}
+
 /// The app's local SQLite database. All data stays on this device.
 ///
 /// IMPORTANT: when tables change, bump [schemaVersion] and add a step in
@@ -312,13 +323,14 @@ class Goals extends Table with SyncColumns {
     ContactLogs,
     AssignedPrograms,
     Goals,
+    AthletePhotos,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 8;
+  int get schemaVersion => 9;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -414,6 +426,11 @@ class AppDatabase extends _$AppDatabase {
       // lines 2026-12-16). Only adds a table; nothing existing changes.
       if (from < 8) {
         await m.createTable(goals);
+      }
+      // Version 8 -> 9: athlete photos (Ben picked photos 2026-12-16).
+      // Only adds a table; nothing existing changes.
+      if (from < 9) {
+        await m.createTable(athletePhotos);
       }
     },
     beforeOpen: (details) async {
@@ -889,6 +906,55 @@ class AppDatabase extends _$AppDatabase {
       (select(fmsScreens)
             ..where((s) => s.syncId.equals(syncId) & s.deleted.equals(false)))
           .getSingleOrNull();
+
+  // ---------------- Photos ----------------
+
+  /// Every live photo, by athlete id. All avatars share this one query.
+  Stream<Map<int, AthletePhoto>> watchPhotos() =>
+      (select(athletePhotos)..where((p) => p.deleted.equals(false)))
+          .watch()
+          .map((rows) => {for (final p in rows) p.athleteId: p});
+
+  Future<AthletePhoto?> photoFor(int athleteId) =>
+      (select(athletePhotos)
+            ..where(
+              (p) => p.athleteId.equals(athleteId) & p.deleted.equals(false),
+            )
+            ..limit(1))
+          .getSingleOrNull();
+
+  /// Saves (or replaces) the photo for [athleteId].
+  Future<void> setPhoto(int athleteId, String jpegBase64) async {
+    final existing = await photoFor(athleteId);
+    if (existing == null) {
+      await into(athletePhotos).insert(
+        AthletePhotosCompanion.insert(
+          athleteId: athleteId,
+          jpegBase64: jpegBase64,
+        ),
+      );
+      return;
+    }
+    await (update(athletePhotos)..where((p) => p.id.equals(existing.id))).write(
+      AthletePhotosCompanion(
+        jpegBase64: Value(jpegBase64),
+        changedAt: Value(nowMs()),
+      ),
+    );
+  }
+
+  /// Removes the athlete's photo (kept hidden so the removal syncs).
+  Future<void> clearPhoto(int athleteId) =>
+      (update(athletePhotos)..where(
+            (p) => p.athleteId.equals(athleteId) & p.deleted.equals(false),
+          ))
+          .write(
+            AthletePhotosCompanion(
+              deleted: const Value(true),
+              jpegBase64: const Value(''),
+              changedAt: Value(nowMs()),
+            ),
+          );
 
   // ---------------- Goals ----------------
 

@@ -231,13 +231,13 @@ class _BatteryScreenState extends State<BatteryScreen> {
             Space.lg,
             Space.sm,
           ),
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: AppColors.surface,
             border: Border(top: BorderSide(color: AppColors.border)),
           ),
           child: Row(
             children: [
-              const Icon(Icons.timer_outlined, color: AppColors.accentAlt),
+              Icon(Icons.timer_outlined, color: AppColors.accentAlt),
               const SizedBox(width: Space.sm),
               SizedBox(
                 width: 84,
@@ -258,7 +258,7 @@ class _BatteryScreenState extends State<BatteryScreen> {
                 child: Text(
                   '$_filled entered',
                   textAlign: TextAlign.end,
-                  style: const TextStyle(color: AppColors.textSecondary),
+                  style: TextStyle(color: AppColors.textSecondary),
                 ),
               ),
               const SizedBox(width: Space.sm),
@@ -280,7 +280,7 @@ class _BatteryScreenState extends State<BatteryScreen> {
                 children: [
                   Text(
                     _tests.map((t) => t.name).join(' · '),
-                    style: const TextStyle(color: AppColors.textSecondary),
+                    style: TextStyle(color: AppColors.textSecondary),
                   ),
                   const SizedBox(height: Space.md),
                   InkWell(
@@ -324,7 +324,7 @@ class _BatteryScreenState extends State<BatteryScreen> {
                     ),
                   ],
                   const SizedBox(height: Space.sm),
-                  const Text(
+                  Text(
                     'Leave a box empty to skip it. Press Enter or Tab to jump '
                     'to the next box. For timed tests, tap the box, then use '
                     'the stopwatch below.',
@@ -335,7 +335,7 @@ class _BatteryScreenState extends State<BatteryScreen> {
                   ),
                   const SizedBox(height: Space.md),
                   if (athletes.isEmpty)
-                    const Text(
+                    Text(
                       'Add athletes first (Athletes tab).',
                       style: TextStyle(color: AppColors.textSecondary),
                     ),
@@ -357,7 +357,7 @@ class _BatteryScreenState extends State<BatteryScreen> {
           children: [
             Row(
               children: [
-                AthleteAvatar(initials: a.initials, size: 32),
+                AthleteAvatar(initials: a.initials, athleteId: a.id, size: 32),
                 const SizedBox(width: Space.sm),
                 Expanded(
                   child: Text(
@@ -394,10 +394,7 @@ class _BatteryScreenState extends State<BatteryScreen> {
         inputFormatters: [
           FilteringTextInputFormatter.allow(RegExp(r'[0-9.,\-]')),
         ],
-        style: const TextStyle(
-          fontWeight: FontWeight.w700,
-          color: AppColors.accent,
-        ),
+        style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.accent),
         decoration: InputDecoration(
           labelText: t.name,
           hintText: best == null
@@ -409,7 +406,7 @@ class _BatteryScreenState extends State<BatteryScreen> {
           fillColor: AppColors.surfaceRaised,
           helperText: warning,
           helperMaxLines: 4,
-          helperStyle: const TextStyle(color: AppColors.warning, fontSize: 11),
+          helperStyle: TextStyle(color: AppColors.warning, fontSize: 11),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(Radii.sm),
           ),
@@ -421,7 +418,7 @@ class _BatteryScreenState extends State<BatteryScreen> {
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(Radii.sm),
-            borderSide: const BorderSide(color: AppColors.accent, width: 2),
+            borderSide: BorderSide(color: AppColors.accent, width: 2),
           ),
         ),
       ),

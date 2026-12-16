@@ -12,7 +12,7 @@ Future<bool?> showAutoCheckQuestion(BuildContext context) {
     context: context,
     barrierDismissible: false,
     builder: (context) => AlertDialog(
-      icon: const Icon(Icons.system_update_alt, color: AppColors.accentAlt),
+      icon: Icon(Icons.system_update_alt, color: AppColors.accentAlt),
       title: const Text('Check for updates automatically?'),
       content: const Text(
         'When the app opens, it can ask GitHub (where MBSA Athlete Hub is '
@@ -120,7 +120,7 @@ class _UpdateDialogState extends State<_UpdateDialog> {
     final inApp = Updater.installMode == InstallMode.inApp;
     final pct = _progress == null ? null : (_progress! * 100).round();
     return AlertDialog(
-      icon: const Icon(Icons.system_update_alt, color: AppColors.accent),
+      icon: Icon(Icons.system_update_alt, color: AppColors.accent),
       title: Text('Version ${_release.version} is ready'),
       content: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 520, maxHeight: 420),

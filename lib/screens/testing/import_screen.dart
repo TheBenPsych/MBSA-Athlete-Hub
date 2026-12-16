@@ -202,7 +202,7 @@ class _ImportScreenState extends State<ImportScreen> {
             Text(
               '${_data.length} rows · looks like ${_map.source.label}',
               key: const Key('import-source'),
-              style: const TextStyle(color: AppColors.textSecondary),
+              style: TextStyle(color: AppColors.textSecondary),
             ),
             const SizedBox(height: Space.md),
             SectionCard(
@@ -323,20 +323,20 @@ class _ImportScreenState extends State<ImportScreen> {
                   if (plan.skippedNoDate > 0)
                     Text(
                       '${plan.skippedNoDate} rows have no date I can read.',
-                      style: const TextStyle(color: AppColors.warning),
+                      style: TextStyle(color: AppColors.warning),
                     ),
                   if (plan.skippedNoAthlete > 0)
                     Text(
                       '${plan.skippedNoAthlete} rows have no athlete picked.',
-                      style: const TextStyle(color: AppColors.warning),
+                      style: TextStyle(color: AppColors.warning),
                     ),
                   if (plan.alreadySaved > 0)
                     Text(
                       '${plan.alreadySaved} already saved, left out.',
-                      style: const TextStyle(color: AppColors.textSecondary),
+                      style: TextStyle(color: AppColors.textSecondary),
                     ),
                   if (_map.metrics.isEmpty)
-                    const Text(
+                    Text(
                       'Pick at least one column above.',
                       style: TextStyle(color: AppColors.warning),
                     ),
@@ -354,7 +354,7 @@ class _ImportScreenState extends State<ImportScreen> {
                       ),
                       trailing: Text(
                         testById(r.testId)!.format(r.value),
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AppColors.accent,
                           fontWeight: FontWeight.w700,
                         ),
@@ -363,7 +363,7 @@ class _ImportScreenState extends State<ImportScreen> {
                   if (plan.rows.length > 30)
                     Text(
                       'and ${plan.rows.length - 30} more',
-                      style: const TextStyle(color: AppColors.textSecondary),
+                      style: TextStyle(color: AppColors.textSecondary),
                     ),
                 ],
               ),

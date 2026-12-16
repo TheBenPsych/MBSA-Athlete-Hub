@@ -5,6 +5,7 @@ import '../../data/database.dart';
 import '../../export/export_actions.dart';
 import '../../export/pdf_reports.dart';
 import '../../fms/fms.dart';
+import '../../photos/photos.dart';
 import '../../programs/programs.dart';
 import '../../reports/report_card.dart';
 import '../../skills/grading.dart';
@@ -53,6 +54,7 @@ Future<void> openPlayerCard(BuildContext context, Athlete a) async {
         stories: await _stories(db, a),
         latestFms: screens.isEmpty ? null : screens.first,
         skillSummary: _skillLine(gradings),
+        photo: photoBytes(await db.photoFor(a.id)),
       );
     },
   );

@@ -37,13 +37,13 @@ const String kScoreboardFont = 'BarlowCondensed';
 
 /// Big, bright numbers for stats (sprint times, exit velo, etc.).
 /// Tabular figures keep digits lined up in tables.
-const TextStyle kStatNumberStyle = TextStyle(
+TextStyle get kStatNumberStyle => TextStyle(
   fontFamily: kScoreboardFont,
   fontSize: 38,
   height: 1.05,
   fontWeight: FontWeight.w800,
   color: AppColors.accent,
-  fontFeatures: [FontFeature.tabularFigures()],
+  fontFeatures: const [FontFeature.tabularFigures()],
 );
 
 /// Screens fade and slide in gently on every platform.
@@ -57,11 +57,16 @@ const kPageTransitions = PageTransitionsTheme(
   },
 );
 
-ThemeData buildDugoutDarkTheme() {
+/// The app theme in the look in use now (see [AppColors.palette]).
+ThemeData buildDugoutDarkTheme() => buildAppTheme();
+
+/// Builds the theme from the current palette, dark or light.
+ThemeData buildAppTheme() {
+  final brightness = AppColors.palette.brightness;
   final scheme =
       ColorScheme.fromSeed(
-        seedColor: AppColors.accent,
-        brightness: Brightness.dark,
+        seedColor: AppColors.accentFill,
+        brightness: brightness,
       ).copyWith(
         primary: AppColors.accent,
         onPrimary: AppColors.onAccent,
@@ -75,20 +80,20 @@ ThemeData buildDugoutDarkTheme() {
         error: AppColors.danger,
       );
 
-  final base = ThemeData(useMaterial3: true, brightness: Brightness.dark);
+  final base = ThemeData(useMaterial3: true, brightness: brightness);
   final textTheme = base.textTheme
       .apply(
         bodyColor: AppColors.textPrimary,
         displayColor: AppColors.textPrimary,
       )
       .copyWith(
-        headlineSmall: const TextStyle(
+        headlineSmall: TextStyle(
           fontSize: 26,
           fontWeight: FontWeight.w700,
           letterSpacing: -0.3,
           color: AppColors.textPrimary,
         ),
-        titleMedium: const TextStyle(
+        titleMedium: TextStyle(
           fontSize: 16,
           fontWeight: FontWeight.w600,
           color: AppColors.textPrimary,
@@ -97,13 +102,23 @@ ThemeData buildDugoutDarkTheme() {
 
   return ThemeData(
     useMaterial3: true,
-    brightness: Brightness.dark,
+    brightness: brightness,
+    filledButtonTheme: FilledButtonThemeData(
+      style: FilledButton.styleFrom(
+        backgroundColor: AppColors.accentFill,
+        foregroundColor: AppColors.onAccent,
+      ),
+    ),
+    floatingActionButtonTheme: FloatingActionButtonThemeData(
+      backgroundColor: AppColors.accentFill,
+      foregroundColor: AppColors.onAccent,
+    ),
     colorScheme: scheme,
     textTheme: textTheme,
     scaffoldBackgroundColor: AppColors.background,
     splashFactory: InkSparkle.splashFactory,
     pageTransitionsTheme: kPageTransitions,
-    appBarTheme: const AppBarTheme(
+    appBarTheme: AppBarTheme(
       backgroundColor: AppColors.background,
       surfaceTintColor: Colors.transparent,
       foregroundColor: AppColors.textPrimary,
@@ -122,10 +137,10 @@ ThemeData buildDugoutDarkTheme() {
       margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(Radii.md),
-        side: const BorderSide(color: AppColors.border),
+        side: BorderSide(color: AppColors.border),
       ),
     ),
-    dividerTheme: const DividerThemeData(
+    dividerTheme: DividerThemeData(
       color: AppColors.border,
       space: 1,
       thickness: 1,
@@ -151,9 +166,9 @@ ThemeData buildDugoutDarkTheme() {
       contentPadding: EdgeInsets.symmetric(horizontal: Space.md),
       minVerticalPadding: Space.sm,
     ),
-    navigationRailTheme: const NavigationRailThemeData(
+    navigationRailTheme: NavigationRailThemeData(
       backgroundColor: AppColors.surface,
-      indicatorColor: AppColors.accent,
+      indicatorColor: AppColors.accentFill,
       selectedIconTheme: IconThemeData(color: AppColors.onAccent),
       unselectedIconTheme: IconThemeData(color: AppColors.textSecondary),
       selectedLabelTextStyle: TextStyle(
@@ -165,7 +180,7 @@ ThemeData buildDugoutDarkTheme() {
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: AppColors.surface,
       surfaceTintColor: Colors.transparent,
-      indicatorColor: AppColors.accent,
+      indicatorColor: AppColors.accentFill,
       height: 72,
       iconTheme: WidgetStateProperty.resolveWith(
         (states) => IconThemeData(

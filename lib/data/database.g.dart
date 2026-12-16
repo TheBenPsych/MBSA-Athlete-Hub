@@ -8939,6 +8939,411 @@ class GoalsCompanion extends UpdateCompanion<Goal> {
   }
 }
 
+class $AthletePhotosTable extends AthletePhotos
+    with TableInfo<$AthletePhotosTable, AthletePhoto> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AthletePhotosTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _syncIdMeta = const VerificationMeta('syncId');
+  @override
+  late final GeneratedColumn<String> syncId = GeneratedColumn<String>(
+    'sync_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: newSyncId,
+  );
+  static const VerificationMeta _changedAtMeta = const VerificationMeta(
+    'changedAt',
+  );
+  @override
+  late final GeneratedColumn<int> changedAt = GeneratedColumn<int>(
+    'changed_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    clientDefault: nowMs,
+  );
+  static const VerificationMeta _deletedMeta = const VerificationMeta(
+    'deleted',
+  );
+  @override
+  late final GeneratedColumn<bool> deleted = GeneratedColumn<bool>(
+    'deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("deleted" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _athleteIdMeta = const VerificationMeta(
+    'athleteId',
+  );
+  @override
+  late final GeneratedColumn<int> athleteId = GeneratedColumn<int>(
+    'athlete_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES athletes (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _jpegBase64Meta = const VerificationMeta(
+    'jpegBase64',
+  );
+  @override
+  late final GeneratedColumn<String> jpegBase64 = GeneratedColumn<String>(
+    'jpeg_base64',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    syncId,
+    changedAt,
+    deleted,
+    id,
+    athleteId,
+    jpegBase64,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'athlete_photos';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AthletePhoto> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('sync_id')) {
+      context.handle(
+        _syncIdMeta,
+        syncId.isAcceptableOrUnknown(data['sync_id']!, _syncIdMeta),
+      );
+    }
+    if (data.containsKey('changed_at')) {
+      context.handle(
+        _changedAtMeta,
+        changedAt.isAcceptableOrUnknown(data['changed_at']!, _changedAtMeta),
+      );
+    }
+    if (data.containsKey('deleted')) {
+      context.handle(
+        _deletedMeta,
+        deleted.isAcceptableOrUnknown(data['deleted']!, _deletedMeta),
+      );
+    }
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('athlete_id')) {
+      context.handle(
+        _athleteIdMeta,
+        athleteId.isAcceptableOrUnknown(data['athlete_id']!, _athleteIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_athleteIdMeta);
+    }
+    if (data.containsKey('jpeg_base64')) {
+      context.handle(
+        _jpegBase64Meta,
+        jpegBase64.isAcceptableOrUnknown(data['jpeg_base64']!, _jpegBase64Meta),
+      );
+    } else if (isInserting) {
+      context.missing(_jpegBase64Meta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  AthletePhoto map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AthletePhoto(
+      syncId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sync_id'],
+      )!,
+      changedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}changed_at'],
+      )!,
+      deleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}deleted'],
+      )!,
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      athleteId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}athlete_id'],
+      )!,
+      jpegBase64: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}jpeg_base64'],
+      )!,
+    );
+  }
+
+  @override
+  $AthletePhotosTable createAlias(String alias) {
+    return $AthletePhotosTable(attachedDatabase, alias);
+  }
+}
+
+class AthletePhoto extends DataClass implements Insertable<AthletePhoto> {
+  /// Same id on every device. See [newSyncId].
+  final String syncId;
+
+  /// When this record last changed, in milliseconds. The newest change wins.
+  final int changedAt;
+
+  /// Deleted records are kept (hidden) so the delete can reach other devices.
+  final bool deleted;
+  final int id;
+  final int athleteId;
+  final String jpegBase64;
+  const AthletePhoto({
+    required this.syncId,
+    required this.changedAt,
+    required this.deleted,
+    required this.id,
+    required this.athleteId,
+    required this.jpegBase64,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['sync_id'] = Variable<String>(syncId);
+    map['changed_at'] = Variable<int>(changedAt);
+    map['deleted'] = Variable<bool>(deleted);
+    map['id'] = Variable<int>(id);
+    map['athlete_id'] = Variable<int>(athleteId);
+    map['jpeg_base64'] = Variable<String>(jpegBase64);
+    return map;
+  }
+
+  AthletePhotosCompanion toCompanion(bool nullToAbsent) {
+    return AthletePhotosCompanion(
+      syncId: Value(syncId),
+      changedAt: Value(changedAt),
+      deleted: Value(deleted),
+      id: Value(id),
+      athleteId: Value(athleteId),
+      jpegBase64: Value(jpegBase64),
+    );
+  }
+
+  factory AthletePhoto.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AthletePhoto(
+      syncId: serializer.fromJson<String>(json['syncId']),
+      changedAt: serializer.fromJson<int>(json['changedAt']),
+      deleted: serializer.fromJson<bool>(json['deleted']),
+      id: serializer.fromJson<int>(json['id']),
+      athleteId: serializer.fromJson<int>(json['athleteId']),
+      jpegBase64: serializer.fromJson<String>(json['jpegBase64']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'syncId': serializer.toJson<String>(syncId),
+      'changedAt': serializer.toJson<int>(changedAt),
+      'deleted': serializer.toJson<bool>(deleted),
+      'id': serializer.toJson<int>(id),
+      'athleteId': serializer.toJson<int>(athleteId),
+      'jpegBase64': serializer.toJson<String>(jpegBase64),
+    };
+  }
+
+  AthletePhoto copyWith({
+    String? syncId,
+    int? changedAt,
+    bool? deleted,
+    int? id,
+    int? athleteId,
+    String? jpegBase64,
+  }) => AthletePhoto(
+    syncId: syncId ?? this.syncId,
+    changedAt: changedAt ?? this.changedAt,
+    deleted: deleted ?? this.deleted,
+    id: id ?? this.id,
+    athleteId: athleteId ?? this.athleteId,
+    jpegBase64: jpegBase64 ?? this.jpegBase64,
+  );
+  AthletePhoto copyWithCompanion(AthletePhotosCompanion data) {
+    return AthletePhoto(
+      syncId: data.syncId.present ? data.syncId.value : this.syncId,
+      changedAt: data.changedAt.present ? data.changedAt.value : this.changedAt,
+      deleted: data.deleted.present ? data.deleted.value : this.deleted,
+      id: data.id.present ? data.id.value : this.id,
+      athleteId: data.athleteId.present ? data.athleteId.value : this.athleteId,
+      jpegBase64: data.jpegBase64.present
+          ? data.jpegBase64.value
+          : this.jpegBase64,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AthletePhoto(')
+          ..write('syncId: $syncId, ')
+          ..write('changedAt: $changedAt, ')
+          ..write('deleted: $deleted, ')
+          ..write('id: $id, ')
+          ..write('athleteId: $athleteId, ')
+          ..write('jpegBase64: $jpegBase64')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(syncId, changedAt, deleted, id, athleteId, jpegBase64);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AthletePhoto &&
+          other.syncId == this.syncId &&
+          other.changedAt == this.changedAt &&
+          other.deleted == this.deleted &&
+          other.id == this.id &&
+          other.athleteId == this.athleteId &&
+          other.jpegBase64 == this.jpegBase64);
+}
+
+class AthletePhotosCompanion extends UpdateCompanion<AthletePhoto> {
+  final Value<String> syncId;
+  final Value<int> changedAt;
+  final Value<bool> deleted;
+  final Value<int> id;
+  final Value<int> athleteId;
+  final Value<String> jpegBase64;
+  const AthletePhotosCompanion({
+    this.syncId = const Value.absent(),
+    this.changedAt = const Value.absent(),
+    this.deleted = const Value.absent(),
+    this.id = const Value.absent(),
+    this.athleteId = const Value.absent(),
+    this.jpegBase64 = const Value.absent(),
+  });
+  AthletePhotosCompanion.insert({
+    this.syncId = const Value.absent(),
+    this.changedAt = const Value.absent(),
+    this.deleted = const Value.absent(),
+    this.id = const Value.absent(),
+    required int athleteId,
+    required String jpegBase64,
+  }) : athleteId = Value(athleteId),
+       jpegBase64 = Value(jpegBase64);
+  static Insertable<AthletePhoto> custom({
+    Expression<String>? syncId,
+    Expression<int>? changedAt,
+    Expression<bool>? deleted,
+    Expression<int>? id,
+    Expression<int>? athleteId,
+    Expression<String>? jpegBase64,
+  }) {
+    return RawValuesInsertable({
+      if (syncId != null) 'sync_id': syncId,
+      if (changedAt != null) 'changed_at': changedAt,
+      if (deleted != null) 'deleted': deleted,
+      if (id != null) 'id': id,
+      if (athleteId != null) 'athlete_id': athleteId,
+      if (jpegBase64 != null) 'jpeg_base64': jpegBase64,
+    });
+  }
+
+  AthletePhotosCompanion copyWith({
+    Value<String>? syncId,
+    Value<int>? changedAt,
+    Value<bool>? deleted,
+    Value<int>? id,
+    Value<int>? athleteId,
+    Value<String>? jpegBase64,
+  }) {
+    return AthletePhotosCompanion(
+      syncId: syncId ?? this.syncId,
+      changedAt: changedAt ?? this.changedAt,
+      deleted: deleted ?? this.deleted,
+      id: id ?? this.id,
+      athleteId: athleteId ?? this.athleteId,
+      jpegBase64: jpegBase64 ?? this.jpegBase64,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (syncId.present) {
+      map['sync_id'] = Variable<String>(syncId.value);
+    }
+    if (changedAt.present) {
+      map['changed_at'] = Variable<int>(changedAt.value);
+    }
+    if (deleted.present) {
+      map['deleted'] = Variable<bool>(deleted.value);
+    }
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (athleteId.present) {
+      map['athlete_id'] = Variable<int>(athleteId.value);
+    }
+    if (jpegBase64.present) {
+      map['jpeg_base64'] = Variable<String>(jpegBase64.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AthletePhotosCompanion(')
+          ..write('syncId: $syncId, ')
+          ..write('changedAt: $changedAt, ')
+          ..write('deleted: $deleted, ')
+          ..write('id: $id, ')
+          ..write('athleteId: $athleteId, ')
+          ..write('jpegBase64: $jpegBase64')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -8956,6 +9361,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     this,
   );
   late final $GoalsTable goals = $GoalsTable(this);
+  late final $AthletePhotosTable athletePhotos = $AthletePhotosTable(this);
   late final Index athletesSyncId = Index(
     'athletes_sync_id',
     'CREATE UNIQUE INDEX athletes_sync_id ON athletes (sync_id)',
@@ -9004,6 +9410,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'goals_sync_id',
     'CREATE UNIQUE INDEX goals_sync_id ON goals (sync_id)',
   );
+  late final Index athletePhotosSyncId = Index(
+    'athlete_photos_sync_id',
+    'CREATE UNIQUE INDEX athlete_photos_sync_id ON athlete_photos (sync_id)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -9021,6 +9431,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     contactLogs,
     assignedPrograms,
     goals,
+    athletePhotos,
     athletesSyncId,
     testResultsSyncId,
     fmsScreensSyncId,
@@ -9033,6 +9444,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     contactLogsSyncId,
     assignedProgramsSyncId,
     goalsSyncId,
+    athletePhotosSyncId,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -9105,6 +9517,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('goals', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'athletes',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('athlete_photos', kind: UpdateKind.delete)],
     ),
   ]);
 }
@@ -9494,6 +9913,24 @@ final class $$AthletesTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<$AthletePhotosTable, List<AthletePhoto>>
+  _athletePhotosRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.athletePhotos,
+    aliasName: 'athletes__id__athlete_photos__athlete_id',
+  );
+
+  $$AthletePhotosTableProcessedTableManager get athletePhotosRefs {
+    final manager = $$AthletePhotosTableTableManager(
+      $_db,
+      $_db.athletePhotos,
+    ).filter((f) => f.athleteId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_athletePhotosRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$AthletesTableFilterComposer
@@ -9861,6 +10298,31 @@ class $$AthletesTableFilterComposer
           }) => $$GoalsTableFilterComposer(
             $db: $db,
             $table: $db.goals,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> athletePhotosRefs(
+    Expression<bool> Function($$AthletePhotosTableFilterComposer f) f,
+  ) {
+    final $$AthletePhotosTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.athletePhotos,
+      getReferencedColumn: (t) => t.athleteId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AthletePhotosTableFilterComposer(
+            $db: $db,
+            $table: $db.athletePhotos,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -10331,6 +10793,31 @@ class $$AthletesTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> athletePhotosRefs<T extends Object>(
+    Expression<T> Function($$AthletePhotosTableAnnotationComposer a) f,
+  ) {
+    final $$AthletePhotosTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.athletePhotos,
+      getReferencedColumn: (t) => t.athleteId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AthletePhotosTableAnnotationComposer(
+            $db: $db,
+            $table: $db.athletePhotos,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$AthletesTableTableManager
@@ -10357,6 +10844,7 @@ class $$AthletesTableTableManager
             bool contactLogsRefs,
             bool assignedProgramsRefs,
             bool goalsRefs,
+            bool athletePhotosRefs,
           })
         > {
   $$AthletesTableTableManager(_$AppDatabase db, $AthletesTable table)
@@ -10490,6 +10978,7 @@ class $$AthletesTableTableManager
                 contactLogsRefs = false,
                 assignedProgramsRefs = false,
                 goalsRefs = false,
+                athletePhotosRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -10504,6 +10993,7 @@ class $$AthletesTableTableManager
                     if (contactLogsRefs) db.contactLogs,
                     if (assignedProgramsRefs) db.assignedPrograms,
                     if (goalsRefs) db.goals,
+                    if (athletePhotosRefs) db.athletePhotos,
                   ],
                   addJoins: null,
                   getPrefetchedDataCallback: (items) async {
@@ -10708,6 +11198,26 @@ class $$AthletesTableTableManager
                           referencedColumn: 'athlete_id',
                           typedResults: items,
                         ),
+                      if (athletePhotosRefs)
+                        await $_getPrefetchedDataByColumns<
+                          Athlete,
+                          $AthletesTable,
+                          AthletePhoto,
+                          $AthletePhotosTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$AthletesTableReferences
+                              ._athletePhotosRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$AthletesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).athletePhotosRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'athlete_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -10739,6 +11249,7 @@ typedef $$AthletesTableProcessedTableManager =
         bool contactLogsRefs,
         bool assignedProgramsRefs,
         bool goalsRefs,
+        bool athletePhotosRefs,
       })
     >;
 typedef $$TestResultsTableCreateCompanionBuilder =
@@ -15367,6 +15878,340 @@ typedef $$GoalsTableProcessedTableManager =
       Goal,
       PrefetchHooks Function({bool athleteId})
     >;
+typedef $$AthletePhotosTableCreateCompanionBuilder =
+    AthletePhotosCompanion Function({
+      Value<String> syncId,
+      Value<int> changedAt,
+      Value<bool> deleted,
+      Value<int> id,
+      required int athleteId,
+      required String jpegBase64,
+    });
+typedef $$AthletePhotosTableUpdateCompanionBuilder =
+    AthletePhotosCompanion Function({
+      Value<String> syncId,
+      Value<int> changedAt,
+      Value<bool> deleted,
+      Value<int> id,
+      Value<int> athleteId,
+      Value<String> jpegBase64,
+    });
+
+final class $$AthletePhotosTableReferences
+    extends BaseReferences<_$AppDatabase, $AthletePhotosTable, AthletePhoto> {
+  $$AthletePhotosTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $AthletesTable _athleteIdTable(_$AppDatabase db) =>
+      db.athletes.createAlias('athlete_photos__athlete_id__athletes__id');
+
+  $$AthletesTableProcessedTableManager get athleteId {
+    final $_column = $_itemColumn<int>('athlete_id')!;
+
+    final manager = $$AthletesTableTableManager(
+      $_db,
+      $_db.athletes,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_athleteIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$AthletePhotosTableFilterComposer
+    extends Composer<_$AppDatabase, $AthletePhotosTable> {
+  $$AthletePhotosTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get syncId => $composableBuilder(
+    column: $table.syncId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get changedAt => $composableBuilder(
+    column: $table.changedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get jpegBase64 => $composableBuilder(
+    column: $table.jpegBase64,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$AthletesTableFilterComposer get athleteId {
+    final $$AthletesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.athleteId,
+      referencedTable: $db.athletes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AthletesTableFilterComposer(
+            $db: $db,
+            $table: $db.athletes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$AthletePhotosTableOrderingComposer
+    extends Composer<_$AppDatabase, $AthletePhotosTable> {
+  $$AthletePhotosTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get syncId => $composableBuilder(
+    column: $table.syncId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get changedAt => $composableBuilder(
+    column: $table.changedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get jpegBase64 => $composableBuilder(
+    column: $table.jpegBase64,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$AthletesTableOrderingComposer get athleteId {
+    final $$AthletesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.athleteId,
+      referencedTable: $db.athletes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AthletesTableOrderingComposer(
+            $db: $db,
+            $table: $db.athletes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$AthletePhotosTableAnnotationComposer
+    extends Composer<_$AppDatabase, $AthletePhotosTable> {
+  $$AthletePhotosTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get syncId =>
+      $composableBuilder(column: $table.syncId, builder: (column) => column);
+
+  GeneratedColumn<int> get changedAt =>
+      $composableBuilder(column: $table.changedAt, builder: (column) => column);
+
+  GeneratedColumn<bool> get deleted =>
+      $composableBuilder(column: $table.deleted, builder: (column) => column);
+
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get jpegBase64 => $composableBuilder(
+    column: $table.jpegBase64,
+    builder: (column) => column,
+  );
+
+  $$AthletesTableAnnotationComposer get athleteId {
+    final $$AthletesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.athleteId,
+      referencedTable: $db.athletes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AthletesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.athletes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$AthletePhotosTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $AthletePhotosTable,
+          AthletePhoto,
+          $$AthletePhotosTableFilterComposer,
+          $$AthletePhotosTableOrderingComposer,
+          $$AthletePhotosTableAnnotationComposer,
+          $$AthletePhotosTableCreateCompanionBuilder,
+          $$AthletePhotosTableUpdateCompanionBuilder,
+          (AthletePhoto, $$AthletePhotosTableReferences),
+          AthletePhoto,
+          PrefetchHooks Function({bool athleteId})
+        > {
+  $$AthletePhotosTableTableManager(_$AppDatabase db, $AthletePhotosTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AthletePhotosTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AthletePhotosTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AthletePhotosTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> syncId = const Value.absent(),
+                Value<int> changedAt = const Value.absent(),
+                Value<bool> deleted = const Value.absent(),
+                Value<int> id = const Value.absent(),
+                Value<int> athleteId = const Value.absent(),
+                Value<String> jpegBase64 = const Value.absent(),
+              }) => AthletePhotosCompanion(
+                syncId: syncId,
+                changedAt: changedAt,
+                deleted: deleted,
+                id: id,
+                athleteId: athleteId,
+                jpegBase64: jpegBase64,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> syncId = const Value.absent(),
+                Value<int> changedAt = const Value.absent(),
+                Value<bool> deleted = const Value.absent(),
+                Value<int> id = const Value.absent(),
+                required int athleteId,
+                required String jpegBase64,
+              }) => AthletePhotosCompanion.insert(
+                syncId: syncId,
+                changedAt: changedAt,
+                deleted: deleted,
+                id: id,
+                athleteId: athleteId,
+                jpegBase64: jpegBase64,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$AthletePhotosTable, AthletePhoto>(table),
+                  $$AthletePhotosTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({athleteId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (athleteId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.athleteId,
+                        referencedTable: $$AthletePhotosTableReferences
+                            ._athleteIdTable(db),
+                        referencedColumn: $$AthletePhotosTableReferences
+                            ._athleteIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$AthletePhotosTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $AthletePhotosTable,
+      AthletePhoto,
+      $$AthletePhotosTableFilterComposer,
+      $$AthletePhotosTableOrderingComposer,
+      $$AthletePhotosTableAnnotationComposer,
+      $$AthletePhotosTableCreateCompanionBuilder,
+      $$AthletePhotosTableUpdateCompanionBuilder,
+      (AthletePhoto, $$AthletePhotosTableReferences),
+      AthletePhoto,
+      PrefetchHooks Function({bool athleteId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -15395,4 +16240,6 @@ class $AppDatabaseManager {
       $$AssignedProgramsTableTableManager(_db, _db.assignedPrograms);
   $$GoalsTableTableManager get goals =>
       $$GoalsTableTableManager(_db, _db.goals);
+  $$AthletePhotosTableTableManager get athletePhotos =>
+      $$AthletePhotosTableTableManager(_db, _db.athletePhotos);
 }

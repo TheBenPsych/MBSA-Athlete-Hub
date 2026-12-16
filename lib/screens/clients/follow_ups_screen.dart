@@ -80,7 +80,7 @@ class FollowUpsScreen extends StatelessWidget {
                       ),
                     ],
                   const SizedBox(height: Space.md),
-                  const Text(
+                  Text(
                     'Tick a follow-up when it is done. Tap it to change the '
                     'date or wording.',
                     style: TextStyle(color: AppColors.textSecondary),

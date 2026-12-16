@@ -164,7 +164,7 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
                   Text(
                     '${running.length} running'
                     '${due > 0 ? ' · $due ready to re-check' : ''}',
-                    style: const TextStyle(color: AppColors.textSecondary),
+                    style: TextStyle(color: AppColors.textSecondary),
                   ),
                   const SizedBox(height: Space.md),
                   for (final p in running)
@@ -219,7 +219,11 @@ class _ProgramTile extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  AthleteAvatar(initials: athlete.initials, size: 36),
+                  AthleteAvatar(
+                    initials: athlete.initials,
+                    athleteId: athlete.id,
+                    size: 36,
+                  ),
                   const SizedBox(width: Space.sm),
                   Expanded(
                     child: Column(
@@ -231,7 +235,7 @@ class _ProgramTile extends StatelessWidget {
                         ),
                         Text(
                           p.title,
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: AppColors.textSecondary,
                             fontSize: 13,
                           ),
@@ -240,7 +244,7 @@ class _ProgramTile extends StatelessWidget {
                     ),
                   ),
                   if (prog.finished)
-                    const Pill(text: 'Finished', color: AppColors.success)
+                    Pill(text: 'Finished', color: AppColors.success)
                   else if (prog.recheckDue)
                     Pill(text: recheckLabel(p.kind), color: AppColors.accent)
                   else
@@ -267,7 +271,7 @@ class _ProgramTile extends StatelessWidget {
                   const SizedBox(width: Space.sm),
                   Text(
                     '${prog.done}/${prog.total} sessions',
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: AppColors.textSecondary,
                       fontSize: 12,
                     ),

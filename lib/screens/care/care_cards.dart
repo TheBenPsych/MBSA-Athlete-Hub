@@ -55,7 +55,7 @@ class AvailabilityCard extends StatelessWidget {
                     tilePadding: EdgeInsets.zero,
                     title: Text(
                       'Past injuries (${cleared.length})',
-                      style: const TextStyle(color: AppColors.textSecondary),
+                      style: TextStyle(color: AppColors.textSecondary),
                     ),
                     children: [for (final i in cleared) _InjuryTile(injury: i)],
                   ),
@@ -104,7 +104,7 @@ class _InjuryTile extends StatelessWidget {
           details,
           if (injury.restrictions.isNotEmpty) injury.restrictions,
         ].join('\n'),
-        style: const TextStyle(color: AppColors.textSecondary),
+        style: TextStyle(color: AppColors.textSecondary),
       ),
       isThreeLine: injury.restrictions.isNotEmpty,
       trailing: Pill(text: s.label, color: s.color),
@@ -181,7 +181,7 @@ class _CoachNotesCardState extends State<CoachNotesCard> {
                     ),
                     const SizedBox(height: Space.sm),
                     if (notes.isEmpty)
-                      const Text(
+                      Text(
                         'No notes in this group.',
                         style: TextStyle(color: AppColors.textSecondary),
                       ),
@@ -232,7 +232,7 @@ class _NoteTile extends StatelessWidget {
                 children: [
                   Text(
                     '${formatDate(note.notedOn)} · ${c.label}',
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: AppColors.textSecondary,
                       fontSize: 12,
                     ),

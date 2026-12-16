@@ -13,8 +13,8 @@ Ben picked all seven on 2026-12-16. They ship in three releases.
 5. **Green / yellow / red rank.** Under each result on the athlete page: a colored dot, an arrow and words, for example "Top 20% · High school", "Middle · High school", "Lower third · High school". Thirds of the age group at MBSA by best result. Only with 5 or more athletes in the group who have the test (same rule as the player card). Never color alone.
 
 ## Release 0.16.0
-4. **Athlete photos** on the athlete list, profile and player card; gold initials when there is none.
-6. **Light mode** switch in Settings.
+4. **Athlete photos.** Tap the round picture on an athlete's page (a small gold camera badge marks it): **Add a photo** / **Change photo** / **Remove photo**. The picked image is cropped square and shrunk to 320 px. Shows on the athletes list, profile (72 px), test entry, test day, test picker, Today, programs and the player card PDF. Gold initials when there is none. Database version 9 adds a synced `athlete_photos` table.
+6. **Light look.** Settings, **Look**: Dark / Light. The whole app redraws at once and stays on the same screen. See the style guide for the light colors.
 
 ## Release 0.17.0
 7. **MBSA logo** in place of the "MB" badge, once Ben sends the file.

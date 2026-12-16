@@ -141,7 +141,7 @@ class _PbCelebrationState extends State<PbCelebration>
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               decoration: BoxDecoration(
-                color: AppColors.accent,
+                color: AppColors.accentFill,
                 borderRadius: BorderRadius.circular(Radii.pill),
               ),
               child: Text(

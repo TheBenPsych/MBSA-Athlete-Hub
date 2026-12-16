@@ -234,10 +234,10 @@ class _PinScreenState extends State<PinScreen> {
                   height: 56,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: AppColors.accent,
+                    color: AppColors.accentFill,
                     borderRadius: BorderRadius.circular(16),
                   ),
-                  child: const Icon(Icons.lock, color: AppColors.onAccent),
+                  child: Icon(Icons.lock, color: AppColors.onAccent),
                 ),
                 const SizedBox(height: Space.md),
                 Text('Enter PIN', style: text.headlineSmall),
@@ -268,7 +268,7 @@ class _PinScreenState extends State<PinScreen> {
                   height: 24,
                   child: Text(
                     wait > 0 ? 'Too many tries. Wait $wait s.' : (_error ?? ''),
-                    style: const TextStyle(color: AppColors.danger),
+                    style: TextStyle(color: AppColors.danger),
                   ),
                 ),
                 for (final row in const [
@@ -292,7 +292,7 @@ class _PinScreenState extends State<PinScreen> {
                     key(
                       'ok',
                       onTap: _submit,
-                      child: const Icon(Icons.check, color: AppColors.accent),
+                      child: Icon(Icons.check, color: AppColors.accent),
                     ),
                   ],
                 ),

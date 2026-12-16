@@ -5,12 +5,14 @@ import '../theme/app_colors.dart';
 
 /// A choice saved as a short code in the database, with its label and color.
 class CareOption {
-  const CareOption(this.code, this.label, this.color, this.icon);
+  const CareOption(this.code, this.label, this.tone, this.icon);
 
   final String code;
   final String label;
-  final Color color;
+  final Tone tone;
   final IconData icon;
+
+  Color get color => tone.color;
 }
 
 CareOption _find(List<CareOption> list, String code) =>
@@ -19,27 +21,23 @@ CareOption _find(List<CareOption> list, String code) =>
 // ---------------- Injuries and availability ----------------
 
 const kInjuryStatuses = [
-  CareOption('out', 'Out', AppColors.danger, Icons.block),
-  CareOption(
-    'limited',
-    'Limited',
-    AppColors.warning,
-    Icons.report_problem_outlined,
-  ),
-  CareOption('cleared', 'Cleared', AppColors.success, Icons.verified_outlined),
+  CareOption('out', 'Out', Tone.danger, Icons.block),
+  CareOption('limited', 'Limited', Tone.warning, Icons.report_problem_outlined),
+  CareOption('cleared', 'Cleared', Tone.success, Icons.verified_outlined),
 ];
 
 CareOption injuryStatus(String code) => _find(kInjuryStatuses, code);
 
 /// Can the athlete train today?
 enum Availability {
-  available('Available', AppColors.success, Icons.verified_outlined),
-  limited('Limited', AppColors.warning, Icons.report_problem_outlined),
-  out('Out', AppColors.danger, Icons.block);
+  available('Available', Tone.success, Icons.verified_outlined),
+  limited('Limited', Tone.warning, Icons.report_problem_outlined),
+  out('Out', Tone.danger, Icons.block);
 
-  const Availability(this.label, this.color, this.icon);
+  const Availability(this.label, this.tone, this.icon);
   final String label;
-  final Color color;
+  final Tone tone;
+  Color get color => tone.color;
   final IconData icon;
 }
 
@@ -67,13 +65,13 @@ Map<int, Availability> availabilityByAthlete(Iterable<Injury> openInjuries) {
 // ---------------- Coach notes ----------------
 
 const kNoteCategories = [
-  CareOption('general', 'General', AppColors.textSecondary, Icons.notes),
-  CareOption('training', 'Training', AppColors.accentAlt, Icons.fitness_center),
-  CareOption('game', 'Game', AppColors.accent, Icons.sports_baseball_outlined),
+  CareOption('general', 'General', Tone.textSecondary, Icons.notes),
+  CareOption('training', 'Training', Tone.accentAlt, Icons.fitness_center),
+  CareOption('game', 'Game', Tone.accent, Icons.sports_baseball_outlined),
   CareOption(
     'parent',
     'Parent talk',
-    AppColors.success,
+    Tone.success,
     Icons.family_restroom_outlined,
   ),
 ];

@@ -10,6 +10,7 @@ import '../sync/sync_service.dart';
 import '../sync/sync_widgets.dart';
 import '../widgets/common.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_look.dart';
 import '../theme/app_theme.dart';
 import '../update/update_dialogs.dart';
 import '../update/updater.dart';
@@ -129,6 +130,38 @@ class _SettingsScreenState extends State<SettingsScreen> {
           children: [
             Text('Settings', style: text.headlineSmall),
             const SizedBox(height: Space.lg),
+            SectionCard(
+              icon: Icons.contrast,
+              title: 'Look',
+              subtitle:
+                  'Dark is easy on the eyes indoors. Light is easier to read '
+                  'outdoors or in a bright gym. Saved on this device.',
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: SegmentedButton<bool>(
+                  key: const Key('look-switch'),
+                  showSelectedIcon: false,
+                  segments: const [
+                    ButtonSegment(
+                      value: false,
+                      label: Text('Dark'),
+                      icon: Icon(Icons.dark_mode_outlined),
+                    ),
+                    ButtonSegment(
+                      value: true,
+                      label: Text('Light'),
+                      icon: Icon(Icons.light_mode_outlined),
+                    ),
+                  ],
+                  selected: {AppLook.isLight},
+                  onSelectionChanged: (s) async {
+                    await AppLook.choose(widget.db, light: s.first);
+                    if (mounted) setState(() {});
+                  },
+                ),
+              ),
+            ),
+            const SizedBox(height: Space.md),
             SectionCard(
               icon: Icons.sports_baseball_outlined,
               title: 'Sports',

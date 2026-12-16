@@ -174,7 +174,7 @@ class _AthletesScreenState extends State<AthletesScreen> {
                                 ),
                                 Text(
                                   '$activeCount active',
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     color: AppColors.textSecondary,
                                   ),
                                 ),
@@ -203,7 +203,7 @@ class _AthletesScreenState extends State<AthletesScreen> {
                             ),
                             const SizedBox(height: Space.md),
                             TextField(
-                              decoration: const InputDecoration(
+                              decoration: InputDecoration(
                                 prefixIcon: Icon(Icons.search),
                                 hintText: 'Search name, team or position',
                                 filled: true,
@@ -279,7 +279,7 @@ class _AthletesScreenState extends State<AthletesScreen> {
                       ),
                     ),
                     if (shown.isEmpty)
-                      const SliverFillRemaining(
+                      SliverFillRemaining(
                         hasScrollBody: false,
                         child: Center(
                           child: Padding(
@@ -316,7 +316,10 @@ class _AthletesScreenState extends State<AthletesScreen> {
                                   horizontal: Space.md,
                                   vertical: Space.xs,
                                 ),
-                                leading: AthleteAvatar(initials: a.initials),
+                                leading: AthleteAvatar(
+                                  initials: a.initials,
+                                  athleteId: a.id,
+                                ),
                                 title: Text(
                                   a.fullName,
                                   style: const TextStyle(
@@ -327,7 +330,7 @@ class _AthletesScreenState extends State<AthletesScreen> {
                                     ? null
                                     : Text(
                                         a.summary,
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                           color: AppColors.textSecondary,
                                         ),
                                       ),
@@ -335,7 +338,7 @@ class _AthletesScreenState extends State<AthletesScreen> {
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     if (dueIds.contains(a.id))
-                                      const Padding(
+                                      Padding(
                                         padding: EdgeInsets.only(right: 4),
                                         child: Icon(
                                           Icons.event_note,
@@ -348,7 +351,7 @@ class _AthletesScreenState extends State<AthletesScreen> {
                                       ClientStatusPill(clientStatusOf(a)),
                                     if (availability[a.id] != null)
                                       AvailabilityPill(availability[a.id]!),
-                                    const Icon(
+                                    Icon(
                                       Icons.chevron_right,
                                       color: AppColors.textSecondary,
                                     ),

@@ -103,9 +103,7 @@ class FmsResultScreen extends StatelessWidget {
                                     '${s.total - prev.total} since '
                                     '${formatDate(previous!.screenedOn)}',
                             ].join(' · '),
-                            style: const TextStyle(
-                              color: AppColors.textSecondary,
-                            ),
+                            style: TextStyle(color: AppColors.textSecondary),
                           ),
                         ],
                       ),
@@ -137,7 +135,7 @@ class FmsResultScreen extends StatelessWidget {
                           children: [
                             Row(
                               children: [
-                                const Padding(
+                                Padding(
                                   padding: EdgeInsets.only(right: Space.sm),
                                   child: Icon(
                                     Icons.info_outline,
@@ -161,7 +159,7 @@ class FmsResultScreen extends StatelessWidget {
                                     ),
                                   ),
                                 if (s.clearingPain(t))
-                                  const Padding(
+                                  Padding(
                                     padding: EdgeInsets.only(right: Space.sm),
                                     child: Pill(
                                       text: 'clearing pain',
@@ -190,7 +188,7 @@ class FmsResultScreen extends StatelessWidget {
                                 ),
                                 child: Text(
                                   screen.comment(t),
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     color: AppColors.textSecondary,
                                     fontSize: 13,
                                   ),
@@ -217,7 +215,7 @@ class FmsResultScreen extends StatelessWidget {
                           if (screen.handLength != null)
                             'Hand ${screen.handLength} in',
                         ].join(' · '),
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AppColors.textSecondary,
                           fontSize: 13,
                         ),
@@ -237,7 +235,7 @@ class FmsResultScreen extends StatelessWidget {
               ),
             ],
             const SizedBox(height: Space.md),
-            const Text(
+            Text(
               'This program is a coaching guide, not medical advice. '
               'Anyone with pain should see a medical professional.',
               style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
@@ -308,7 +306,7 @@ class _ProgramView extends StatelessWidget {
                     children: [
                       TextSpan(
                         text: w.avoid,
-                        style: const TextStyle(
+                        style: TextStyle(
                           decoration: TextDecoration.lineThrough,
                           color: AppColors.textSecondary,
                         ),
@@ -320,7 +318,7 @@ class _ProgramView extends StatelessWidget {
                       ),
                       TextSpan(
                         text: '  (${w.reason})',
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AppColors.textSecondary,
                           fontSize: 13,
                         ),
@@ -344,7 +342,7 @@ class _ProgramView extends StatelessWidget {
                 ),
                 subtitle: Text(
                   week.focus,
-                  style: const TextStyle(color: AppColors.textSecondary),
+                  style: TextStyle(color: AppColors.textSecondary),
                 ),
                 children: [
                   for (final b in week.blocks)
@@ -355,7 +353,7 @@ class _ProgramView extends StatelessWidget {
                         children: [
                           Text(
                             b.title,
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: AppColors.accentAlt,
                               fontWeight: FontWeight.w700,
                             ),
@@ -363,7 +361,7 @@ class _ProgramView extends StatelessWidget {
                           if (b.note != null)
                             Text(
                               b.note!,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: AppColors.textSecondary,
                                 fontSize: 13,
                               ),
@@ -384,7 +382,7 @@ class _ProgramView extends StatelessWidget {
                                   const SizedBox(width: Space.sm),
                                   Text(
                                     e.dose,
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       color: AppColors.accent,
                                       fontWeight: FontWeight.w600,
                                     ),

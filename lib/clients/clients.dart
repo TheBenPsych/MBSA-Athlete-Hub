@@ -7,10 +7,10 @@ import '../theme/app_colors.dart';
 // ---------------- Client status ----------------
 
 const kClientStatuses = [
-  CareOption('lead', 'Lead', AppColors.accentAlt, Icons.person_search_outlined),
-  CareOption('current', 'Current', AppColors.success, Icons.verified_outlined),
-  CareOption('paused', 'Paused', AppColors.warning, Icons.pause_circle_outline),
-  CareOption('former', 'Former', AppColors.textSecondary, Icons.history),
+  CareOption('lead', 'Lead', Tone.accentAlt, Icons.person_search_outlined),
+  CareOption('current', 'Current', Tone.success, Icons.verified_outlined),
+  CareOption('paused', 'Paused', Tone.warning, Icons.pause_circle_outline),
+  CareOption('former', 'Former', Tone.textSecondary, Icons.history),
 ];
 
 CareOption clientStatusOption(String code) => kClientStatuses.firstWhere(
@@ -26,21 +26,11 @@ String clientStatusOf(Athlete a) =>
 // ---------------- Contacts ----------------
 
 const kContactRelations = [
-  CareOption('parent', 'Parent', AppColors.accentAlt, Icons.family_restroom),
-  CareOption(
-    'guardian',
-    'Guardian',
-    AppColors.accentAlt,
-    Icons.shield_outlined,
-  ),
-  CareOption('athlete', 'Athlete', AppColors.accent, Icons.person_outline),
-  CareOption('coach', 'Coach', AppColors.success, Icons.sports_outlined),
-  CareOption(
-    'other',
-    'Other',
-    AppColors.textSecondary,
-    Icons.contacts_outlined,
-  ),
+  CareOption('parent', 'Parent', Tone.accentAlt, Icons.family_restroom),
+  CareOption('guardian', 'Guardian', Tone.accentAlt, Icons.shield_outlined),
+  CareOption('athlete', 'Athlete', Tone.accent, Icons.person_outline),
+  CareOption('coach', 'Coach', Tone.success, Icons.sports_outlined),
+  CareOption('other', 'Other', Tone.textSecondary, Icons.contacts_outlined),
 ];
 
 CareOption contactRelation(String code) => kContactRelations.firstWhere(
@@ -51,16 +41,11 @@ CareOption contactRelation(String code) => kContactRelations.firstWhere(
 // ---------------- Contact log ----------------
 
 const kContactMethods = [
-  CareOption('call', 'Call', AppColors.accentAlt, Icons.call_outlined),
-  CareOption('text', 'Text', AppColors.accentAlt, Icons.sms_outlined),
-  CareOption('email', 'Email', AppColors.accentAlt, Icons.mail_outline),
-  CareOption(
-    'in_person',
-    'In person',
-    AppColors.accent,
-    Icons.handshake_outlined,
-  ),
-  CareOption('other', 'Other', AppColors.textSecondary, Icons.more_horiz),
+  CareOption('call', 'Call', Tone.accentAlt, Icons.call_outlined),
+  CareOption('text', 'Text', Tone.accentAlt, Icons.sms_outlined),
+  CareOption('email', 'Email', Tone.accentAlt, Icons.mail_outline),
+  CareOption('in_person', 'In person', Tone.accent, Icons.handshake_outlined),
+  CareOption('other', 'Other', Tone.textSecondary, Icons.more_horiz),
 ];
 
 CareOption contactMethod(String code) => kContactMethods.firstWhere(
@@ -71,15 +56,16 @@ CareOption contactMethod(String code) => kContactMethods.firstWhere(
 // ---------------- Follow-ups ----------------
 
 enum FollowUpWhen {
-  overdue('Overdue', AppColors.danger),
-  today('Today', AppColors.accent),
-  thisWeek('Next 7 days', AppColors.accentAlt),
-  later('Later', AppColors.textSecondary),
-  done('Done', AppColors.success);
+  overdue('Overdue', Tone.danger),
+  today('Today', Tone.accent),
+  thisWeek('Next 7 days', Tone.accentAlt),
+  later('Later', Tone.textSecondary),
+  done('Done', Tone.success);
 
-  const FollowUpWhen(this.label, this.color);
+  const FollowUpWhen(this.label, this.tone);
   final String label;
-  final Color color;
+  final Tone tone;
+  Color get color => tone.color;
 }
 
 DateTime _day(DateTime d) => DateTime(d.year, d.month, d.day);

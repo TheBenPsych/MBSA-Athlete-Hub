@@ -32,7 +32,7 @@ class PlaceholderView extends StatelessWidget {
               Container(
                 width: 88,
                 height: 88,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   color: AppColors.accentAltSoft,
                   shape: BoxShape.circle,
                 ),

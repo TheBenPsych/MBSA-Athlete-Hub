@@ -146,7 +146,7 @@ class _BackupCardState extends State<BackupCard> {
             ),
           ),
           if (due)
-            const Text(
+            Text(
               'Time for a backup. It takes a few seconds.',
               style: TextStyle(color: AppColors.warning),
             ),
@@ -231,7 +231,7 @@ class _PasswordDialogState extends State<_PasswordDialog> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (widget.makeNew)
-              const Text(
+              Text(
                 'Pick a password for this file. Write it down: without it '
                 'nobody, including us, can open the backup.',
                 style: TextStyle(color: AppColors.textSecondary),

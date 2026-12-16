@@ -68,7 +68,7 @@ class _TodayScreenState extends State<TodayScreen> {
           const SizedBox(height: Space.xs),
           Text(
             formatDate(now),
-            style: const TextStyle(color: AppColors.textSecondary),
+            style: TextStyle(color: AppColors.textSecondary),
           ),
           const SizedBox(height: Space.md),
           Wrap(
@@ -129,7 +129,7 @@ class _TodayScreenState extends State<TodayScreen> {
                       ),
                       subtitle: Text(
                         '${p.title} · ${recheckLabel(p.kind)}',
-                        style: const TextStyle(color: AppColors.textSecondary),
+                        style: TextStyle(color: AppColors.textSecondary),
                       ),
                       trailing: const Icon(Icons.chevron_right),
                       onTap: () => Navigator.of(context).push(
@@ -156,6 +156,7 @@ class _TodayScreenState extends State<TodayScreen> {
                       contentPadding: EdgeInsets.zero,
                       leading: AthleteAvatar(
                         initials: r.athlete.initials,
+                        athleteId: r.athlete.id,
                         size: 36,
                       ),
                       title: Text(
@@ -165,7 +166,7 @@ class _TodayScreenState extends State<TodayScreen> {
                       subtitle: Text(
                         '${r.items.map((i) => i.label).join(', ')}\n'
                         'Oldest: ${formatDate(r.oldest)}',
-                        style: const TextStyle(color: AppColors.textSecondary),
+                        style: TextStyle(color: AppColors.textSecondary),
                       ),
                       isThreeLine: true,
                       trailing: const Icon(Icons.chevron_right),
@@ -217,7 +218,7 @@ class _TodayScreenState extends State<TodayScreen> {
                       subtitle: Text(
                         '${pb.test.name} · ${formatDate(pb.result.testedOn)} '
                         '(was ${pb.test.format(pb.previous)})',
-                        style: const TextStyle(color: AppColors.textSecondary),
+                        style: TextStyle(color: AppColors.textSecondary),
                       ),
                       trailing: Text(
                         pb.test.format(pb.result.value),
@@ -261,7 +262,7 @@ class _Stat extends StatelessWidget {
         ),
         Text(
           label,
-          style: const TextStyle(color: AppColors.textSecondary, fontSize: 13),
+          style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
         ),
       ],
     ),

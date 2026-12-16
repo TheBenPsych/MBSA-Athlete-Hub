@@ -58,7 +58,7 @@ class ClientCard extends StatelessWidget {
                 onChanged: (v) => db.setClientStatus(a.id, v),
               ),
               if (a.clientStatus == null)
-                const Padding(
+                Padding(
                   padding: EdgeInsets.only(top: Space.xs),
                   child: Text(
                     'Not set yet, so it follows Archive. Tap one to set it.',
@@ -118,10 +118,7 @@ class _ContactRow extends StatelessWidget {
     contentPadding: EdgeInsets.zero,
     leading: Icon(icon, color: AppColors.accentAlt),
     title: Text(title),
-    subtitle: Text(
-      subtitle,
-      style: const TextStyle(color: AppColors.textSecondary),
-    ),
+    subtitle: Text(subtitle, style: TextStyle(color: AppColors.textSecondary)),
     trailing: onTap == null ? null : const Icon(Icons.edit_outlined, size: 18),
     onTap: onTap,
   );
@@ -282,9 +279,7 @@ class _ContactLogCardState extends State<ContactLogCard> {
                             contactMethod(l.method).label,
                             if (l.withWhom.isNotEmpty) 'with ${l.withWhom}',
                           ].join(' · '),
-                          style: const TextStyle(
-                            color: AppColors.textSecondary,
-                          ),
+                          style: TextStyle(color: AppColors.textSecondary),
                         ),
                         onTap: () => showContactLogForm(
                           context,

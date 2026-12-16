@@ -218,7 +218,7 @@ class _InjuryDialogState extends State<_InjuryDialog> {
                 ),
               ),
               const SizedBox(height: Space.md),
-              const Text(
+              Text(
                 'Can they train?',
                 style: TextStyle(color: AppColors.textSecondary),
               ),
@@ -262,7 +262,7 @@ class _InjuryDialogState extends State<_InjuryDialog> {
                 onChanged: (d) => setState(() => _expectedReturn = d),
               ),
               const SizedBox(height: Space.sm),
-              const Text(
+              Text(
                 'This is a coaching note, not medical advice. Follow the '
                 "athlete's doctor or trainer.",
                 style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
@@ -275,10 +275,7 @@ class _InjuryDialogState extends State<_InjuryDialog> {
         if (widget.injury != null)
           TextButton(
             onPressed: _delete,
-            child: const Text(
-              'Delete',
-              style: TextStyle(color: AppColors.danger),
-            ),
+            child: Text('Delete', style: TextStyle(color: AppColors.danger)),
           ),
         TextButton(
           onPressed: () => Navigator.of(context).pop(false),
@@ -402,10 +399,7 @@ class _NoteDialogState extends State<_NoteDialog> {
               await widget.db.deleteCoachNote(widget.note!.id);
               if (context.mounted) Navigator.of(context).pop(true);
             },
-            child: const Text(
-              'Delete',
-              style: TextStyle(color: AppColors.danger),
-            ),
+            child: Text('Delete', style: TextStyle(color: AppColors.danger)),
           ),
         TextButton(
           onPressed: () => Navigator.of(context).pop(false),

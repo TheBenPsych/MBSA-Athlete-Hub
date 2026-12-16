@@ -52,7 +52,7 @@ class _PinSettingsCardState extends State<PinSettingsCard> {
                   padding: const EdgeInsets.only(top: Space.sm),
                   child: Text(
                     error!,
-                    style: const TextStyle(color: AppColors.danger),
+                    style: TextStyle(color: AppColors.danger),
                   ),
                 ),
             ],

@@ -4,6 +4,7 @@ import 'data/app_scope.dart';
 import 'data/database.dart';
 import 'security/lock_gate.dart';
 import 'shell/app_shell.dart';
+import 'theme/app_look.dart';
 import 'theme/app_theme.dart';
 
 class MbsaAthleteHubApp extends StatelessWidget {
@@ -18,14 +19,17 @@ class MbsaAthleteHubApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return AppScope(
       db: db,
-      child: MaterialApp(
-        title: 'MBSA Athlete Hub',
-        debugShowCheckedModeBanner: false,
-        theme: buildDugoutDarkTheme(),
-        themeMode: ThemeMode.dark,
-        home: LockGate(
-          db: db,
-          child: AppShell(db: db, checkForUpdates: checkForUpdates),
+      child: ValueListenableBuilder(
+        valueListenable: AppLook.current,
+        builder: (context, palette, _) => MaterialApp(
+          title: 'MBSA Athlete Hub',
+          debugShowCheckedModeBanner: false,
+          theme: buildAppTheme(),
+          themeMode: palette.isDark ? ThemeMode.dark : ThemeMode.light,
+          home: LockGate(
+            db: db,
+            child: AppShell(db: db, checkForUpdates: checkForUpdates),
+          ),
         ),
       ),
     );

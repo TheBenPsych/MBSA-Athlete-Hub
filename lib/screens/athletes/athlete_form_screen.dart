@@ -387,7 +387,7 @@ class _Group extends StatelessWidget {
                   padding: const EdgeInsets.only(top: 2),
                   child: Text(
                     subtitle!,
-                    style: const TextStyle(color: AppColors.accentAlt),
+                    style: TextStyle(color: AppColors.accentAlt),
                   ),
                 ),
               const SizedBox(height: Space.md),
@@ -442,7 +442,7 @@ class _Label extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(bottom: Space.sm),
-    child: Text(text, style: const TextStyle(color: AppColors.textSecondary)),
+    child: Text(text, style: TextStyle(color: AppColors.textSecondary)),
   );
 }
 
