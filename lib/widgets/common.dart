@@ -355,3 +355,30 @@ class RiseIn extends StatelessWidget {
     );
   }
 }
+
+/// Lays [children] out in equal columns that fill the width: two on a
+/// phone, more when each can stay at least [minWidth] wide.
+class FillGrid extends StatelessWidget {
+  const FillGrid({super.key, required this.minWidth, required this.children});
+
+  final double minWidth;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, c) {
+        final fit = (c.maxWidth + Space.sm) ~/ (minWidth + Space.sm);
+        final cols = fit < 2 ? 2 : (fit > 4 ? 4 : fit);
+        final width = (c.maxWidth - (cols - 1) * Space.sm) / cols;
+        return Wrap(
+          spacing: Space.sm,
+          runSpacing: Space.sm,
+          children: [
+            for (final child in children) SizedBox(width: width, child: child),
+          ],
+        );
+      },
+    );
+  }
+}

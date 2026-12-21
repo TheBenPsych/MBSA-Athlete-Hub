@@ -56,6 +56,11 @@ Widgets read colors from `AppColors` while building, so colors are never `const`
 - Touch targets stay at least 48 × 48 px everywhere; the PIN pad keys are 72 px.
 - Main screens, in order: Athletes, Testing, Programs, Progress, Settings.
 
+## Grids and leaving a page
+
+- Tiles that repeat (stat tiles, test day cards, test boxes) use `FillGrid`: two equal columns on phones, up to four when there is room. Never leave half the phone empty.
+- Pages where the coach types results wrap their Scaffold in `UnsavedGuard`, so going back asks first.
+
 ## Motion
 
 - Screens fade forward when opened; main tabs fade and lift 2% in 220 ms; stat numbers rise 8 px in 380 ms.

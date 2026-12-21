@@ -11,6 +11,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../../util/format.dart';
 import '../../widgets/common.dart';
+import '../../widgets/unsaved_guard.dart';
 import '../../widgets/pb_celebration.dart';
 import 'typo_dialog.dart';
 
@@ -157,234 +158,243 @@ class _TestEntryScreenState extends State<TestEntryScreen> {
     Navigator.of(context).pop();
   }
 
+  bool get _dirty => _values.values.any((c) => c.text.trim().isNotEmpty);
+
   @override
   Widget build(BuildContext context) {
     final athletes = _athletes;
     final shown = athletes
         ?.where((a) => a.fullName.toLowerCase().contains(_query.toLowerCase()))
         .toList();
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(t.name),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: Space.md),
-            child: FilledButton(
-              onPressed: _saving ? null : _save,
-              child: const Text('Save'),
+    return UnsavedGuard(
+      isDirty: () => _dirty,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(t.name),
+          actions: [
+            Padding(
+              padding: const EdgeInsets.only(right: Space.md),
+              child: FilledButton(
+                onPressed: _saving ? null : _save,
+                child: const Text('Save'),
+              ),
             ),
-          ),
-        ],
-      ),
-      body: athletes == null
-          ? const Center(child: CircularProgressIndicator())
-          : athletes.isEmpty
-          ? const EmptyState(
-              icon: Icons.groups_outlined,
-              title: 'No athletes yet',
-              message: 'Add athletes on the Athletes tab, then come back.',
-            )
-          : PageBody(
-              child: ListView(
-                padding: const EdgeInsets.all(Space.lg),
-                children: [
-                  Card(
-                    child: Padding(
-                      padding: const EdgeInsets.all(Space.md),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Text(
-                            '${t.lowerIsBetter ? 'Lower' : 'Higher'} is better. '
-                            'Enter ${t.unit}. Leave blank to skip an athlete.'
-                            '${t.hint == null ? '' : '\n${t.hint}'}',
-                            style: TextStyle(color: AppColors.textSecondary),
-                          ),
-                          const SizedBox(height: Space.md),
-                          InkWell(
-                            onTap: () async {
-                              final d = await pickDay(context, _date);
-                              if (d != null) setState(() => _date = d);
-                            },
-                            child: InputDecorator(
-                              decoration: const InputDecoration(
-                                labelText: 'Test date',
-                                suffixIcon: Icon(Icons.calendar_today_outlined),
-                              ),
-                              child: Text(formatDate(_date)),
+          ],
+        ),
+        body: athletes == null
+            ? const Center(child: CircularProgressIndicator())
+            : athletes.isEmpty
+            ? const EmptyState(
+                icon: Icons.groups_outlined,
+                title: 'No athletes yet',
+                message: 'Add athletes on the Athletes tab, then come back.',
+              )
+            : PageBody(
+                child: ListView(
+                  padding: const EdgeInsets.all(Space.lg),
+                  children: [
+                    Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(Space.md),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Text(
+                              '${t.lowerIsBetter ? 'Lower' : 'Higher'} is better. '
+                              'Enter ${t.unit}. Leave blank to skip an athlete.'
+                              '${t.hint == null ? '' : '\n${t.hint}'}',
+                              style: TextStyle(color: AppColors.textSecondary),
                             ),
-                          ),
-                          const SizedBox(height: Space.md),
-                          TextField(
-                            controller: _note,
-                            decoration: const InputDecoration(
-                              labelText: 'Note (optional)',
-                              hintText: 'For example: turf, laser timed',
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  if (athletes.length > 6) ...[
-                    const SizedBox(height: Space.md),
-                    TextField(
-                      decoration: const InputDecoration(
-                        prefixIcon: Icon(Icons.search),
-                        hintText: 'Find athlete',
-                      ),
-                      onChanged: (v) => setState(() => _query = v),
-                    ),
-                  ],
-                  const SizedBox(height: Space.md),
-                  for (final a in shown!)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: Space.sm),
-                      child: Card(
-                        clipBehavior: Clip.antiAlias,
-                        child: InkWell(
-                          // Tapping anywhere on the row puts the cursor in
-                          // the result box.
-                          onTap: () => _focus[a.id]!.requestFocus(),
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: Space.md,
-                              vertical: Space.sm + 4,
-                            ),
-                            child: Row(
-                              children: [
-                                AthleteAvatar(
-                                  initials: a.initials,
-                                  athleteId: a.id,
-                                  size: 36,
-                                ),
-                                const SizedBox(width: Space.md),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        a.fullName,
-                                        style: const TextStyle(
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                      ),
-                                      Text(
-                                        _bestBefore[a.id] == null
-                                            ? 'No result yet'
-                                            : 'Best ${t.format(_bestBefore[a.id]!)}',
-                                        style: TextStyle(
-                                          color: AppColors.textSecondary,
-                                          fontSize: 13,
-                                        ),
-                                      ),
-                                    ],
+                            const SizedBox(height: Space.md),
+                            InkWell(
+                              onTap: () async {
+                                final d = await pickDay(context, _date);
+                                if (d != null) setState(() => _date = d);
+                              },
+                              child: InputDecorator(
+                                decoration: const InputDecoration(
+                                  labelText: 'Test date',
+                                  suffixIcon: Icon(
+                                    Icons.calendar_today_outlined,
                                   ),
                                 ),
-                                SizedBox(
-                                  width: 150,
-                                  child: ValueListenableBuilder(
-                                    valueListenable: _values[a.id]!,
-                                    builder: (context, v, _) => TextField(
-                                      key: ValueKey('value-${a.id}'),
-                                      controller: _values[a.id],
-                                      focusNode: _focus[a.id],
-                                      inputFormatters: [
-                                        FilteringTextInputFormatter.allow(
-                                          RegExp(r'[0-9.,\-]'),
+                                child: Text(formatDate(_date)),
+                              ),
+                            ),
+                            const SizedBox(height: Space.md),
+                            TextField(
+                              controller: _note,
+                              decoration: const InputDecoration(
+                                labelText: 'Note (optional)',
+                                hintText: 'For example: turf, laser timed',
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    if (athletes.length > 6) ...[
+                      const SizedBox(height: Space.md),
+                      TextField(
+                        decoration: const InputDecoration(
+                          prefixIcon: Icon(Icons.search),
+                          hintText: 'Find athlete',
+                        ),
+                        onChanged: (v) => setState(() => _query = v),
+                      ),
+                    ],
+                    const SizedBox(height: Space.md),
+                    for (final a in shown!)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: Space.sm),
+                        child: Card(
+                          clipBehavior: Clip.antiAlias,
+                          child: InkWell(
+                            // Tapping anywhere on the row puts the cursor in
+                            // the result box.
+                            onTap: () => _focus[a.id]!.requestFocus(),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: Space.md,
+                                vertical: Space.sm + 4,
+                              ),
+                              child: Row(
+                                children: [
+                                  AthleteAvatar(
+                                    initials: a.initials,
+                                    athleteId: a.id,
+                                    size: 36,
+                                  ),
+                                  const SizedBox(width: Space.md),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          a.fullName,
+                                          style: const TextStyle(
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                        ),
+                                        Text(
+                                          _bestBefore[a.id] == null
+                                              ? 'No result yet'
+                                              : 'Best ${t.format(_bestBefore[a.id]!)}',
+                                          style: TextStyle(
+                                            color: AppColors.textSecondary,
+                                            fontSize: 13,
+                                          ),
                                         ),
                                       ],
-                                      textAlign: TextAlign.end,
-                                      keyboardType:
-                                          const TextInputType.numberWithOptions(
-                                            decimal: true,
+                                    ),
+                                  ),
+                                  SizedBox(
+                                    width: 150,
+                                    child: ValueListenableBuilder(
+                                      valueListenable: _values[a.id]!,
+                                      builder: (context, v, _) => TextField(
+                                        key: ValueKey('value-${a.id}'),
+                                        controller: _values[a.id],
+                                        focusNode: _focus[a.id],
+                                        inputFormatters: [
+                                          FilteringTextInputFormatter.allow(
+                                            RegExp(r'[0-9.,\-]'),
                                           ),
-                                      textInputAction: TextInputAction.next,
-                                      style: TextStyle(
-                                        fontSize: 18,
-                                        fontWeight: FontWeight.w700,
-                                        color: AppColors.accent,
-                                      ),
-                                      decoration: InputDecoration(
-                                        hintText: _hint,
-                                        hintStyle: TextStyle(
-                                          fontSize: 16,
-                                          fontWeight: FontWeight.w400,
-                                          color: AppColors.textSecondary,
-                                        ),
-                                        suffixText: t.unit,
-                                        errorText: _error(v.text),
-                                        helperText: _warn(a.id, v.text),
-                                        helperMaxLines: 4,
-                                        helperStyle: TextStyle(
-                                          color: AppColors.warning,
-                                          fontSize: 11,
-                                        ),
-                                        isDense: true,
-                                        filled: true,
-                                        fillColor: AppColors.surfaceRaised,
-                                        contentPadding:
-                                            const EdgeInsets.symmetric(
-                                              horizontal: 12,
-                                              vertical: 12,
+                                        ],
+                                        textAlign: TextAlign.end,
+                                        keyboardType:
+                                            const TextInputType.numberWithOptions(
+                                              decimal: true,
                                             ),
-                                        enabledBorder: OutlineInputBorder(
-                                          borderRadius: BorderRadius.circular(
-                                            Radii.sm,
-                                          ),
-                                          borderSide: BorderSide(
-                                            color: AppColors.border,
-                                          ),
+                                        textInputAction: TextInputAction.next,
+                                        style: TextStyle(
+                                          fontSize: 18,
+                                          fontWeight: FontWeight.w700,
+                                          color: AppColors.accent,
                                         ),
-                                        focusedBorder: OutlineInputBorder(
-                                          borderRadius: BorderRadius.circular(
-                                            Radii.sm,
+                                        decoration: InputDecoration(
+                                          hintText: _hint,
+                                          hintStyle: TextStyle(
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.w400,
+                                            color: AppColors.textSecondary,
                                           ),
-                                          borderSide: BorderSide(
-                                            color: AppColors.accent,
-                                            width: 2,
+                                          suffixText: t.unit,
+                                          errorText: _error(v.text),
+                                          helperText: _warn(a.id, v.text),
+                                          helperMaxLines: 4,
+                                          helperStyle: TextStyle(
+                                            color: AppColors.warning,
+                                            fontSize: 11,
                                           ),
-                                        ),
-                                        errorBorder: OutlineInputBorder(
-                                          borderRadius: BorderRadius.circular(
-                                            Radii.sm,
+                                          isDense: true,
+                                          filled: true,
+                                          fillColor: AppColors.surfaceRaised,
+                                          contentPadding:
+                                              const EdgeInsets.symmetric(
+                                                horizontal: 12,
+                                                vertical: 12,
+                                              ),
+                                          enabledBorder: OutlineInputBorder(
+                                            borderRadius: BorderRadius.circular(
+                                              Radii.sm,
+                                            ),
+                                            borderSide: BorderSide(
+                                              color: AppColors.border,
+                                            ),
                                           ),
-                                          borderSide: BorderSide(
-                                            color: AppColors.danger,
+                                          focusedBorder: OutlineInputBorder(
+                                            borderRadius: BorderRadius.circular(
+                                              Radii.sm,
+                                            ),
+                                            borderSide: BorderSide(
+                                              color: AppColors.accent,
+                                              width: 2,
+                                            ),
                                           ),
-                                        ),
-                                        focusedErrorBorder: OutlineInputBorder(
-                                          borderRadius: BorderRadius.circular(
-                                            Radii.sm,
+                                          errorBorder: OutlineInputBorder(
+                                            borderRadius: BorderRadius.circular(
+                                              Radii.sm,
+                                            ),
+                                            borderSide: BorderSide(
+                                              color: AppColors.danger,
+                                            ),
                                           ),
-                                          borderSide: BorderSide(
-                                            color: AppColors.danger,
-                                            width: 2,
-                                          ),
+                                          focusedErrorBorder:
+                                              OutlineInputBorder(
+                                                borderRadius:
+                                                    BorderRadius.circular(
+                                                      Radii.sm,
+                                                    ),
+                                                borderSide: BorderSide(
+                                                  color: AppColors.danger,
+                                                  width: 2,
+                                                ),
+                                              ),
                                         ),
                                       ),
                                     ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
                           ),
                         ),
                       ),
+                    const SizedBox(height: Space.md),
+                    FilledButton(
+                      onPressed: _saving ? null : _save,
+                      style: FilledButton.styleFrom(
+                        minimumSize: const Size.fromHeight(52),
+                      ),
+                      child: const Text('Save results'),
                     ),
-                  const SizedBox(height: Space.md),
-                  FilledButton(
-                    onPressed: _saving ? null : _save,
-                    style: FilledButton.styleFrom(
-                      minimumSize: const Size.fromHeight(52),
-                    ),
-                    child: const Text('Save results'),
-                  ),
-                  const SizedBox(height: Space.xl),
-                ],
+                    const SizedBox(height: Space.xl),
+                  ],
+                ),
               ),
-            ),
+      ),
     );
   }
 }

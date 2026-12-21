@@ -82,6 +82,7 @@ For the owner to run the business side, built on the existing athlete records.
 - [x] Design Sheet 16: look upgrades (Ben picked all 7, 2026-12-16)
 - [x] Personal-best celebration, goal lines on charts, scoreboard numbers and motion, green/yellow/red age-group rank (v0.15.0)
 - [x] Athlete photos and light mode switch (v0.16.0)
+- [x] App review: PIN lock covers every page, unsaved-work question, phone layout fixes (v0.16.1)
 - [ ] MBSA logo (waiting for the file from Ben)
 - [ ] Optional AI program suggestions
 - [ ] Play Store (optional)

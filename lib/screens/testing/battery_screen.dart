@@ -13,6 +13,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../../util/format.dart';
 import '../../widgets/common.dart';
+import '../../widgets/unsaved_guard.dart';
 import '../../widgets/pb_celebration.dart';
 import 'typo_dialog.dart';
 
@@ -99,6 +100,7 @@ class _BatteryScreenState extends State<BatteryScreen> {
     final t = testById(key.$2)!;
     final v = parseNumber(raw);
     if (v == null) return 'Not a number';
+    if (v <= 0) return 'Must be more than 0';
     return typoWarning(t, v, best: _best[key]);
   }
 
@@ -155,9 +157,14 @@ class _BatteryScreenState extends State<BatteryScreen> {
       final v = parseNumber(raw);
       final a = _athletes!.firstWhere((a) => a.id == e.key.$1);
       final t = testById(e.key.$2)!;
-      if (v == null) {
+      if (v == null || v <= 0) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('${a.fullName}, ${t.name}: not a number.')),
+          SnackBar(
+            content: Text(
+              '${a.fullName}, ${t.name}: '
+              '${v == null ? 'not a number' : 'must be more than 0'}.',
+            ),
+          ),
         );
         return;
       }
@@ -197,6 +204,8 @@ class _BatteryScreenState extends State<BatteryScreen> {
     Navigator.of(context).pop();
   }
 
+  bool get _dirty => _filled > 0;
+
   @override
   Widget build(BuildContext context) {
     final athletes = _athletes;
@@ -213,137 +222,148 @@ class _BatteryScreenState extends State<BatteryScreen> {
         )
         .toList();
     final secs = _watch.elapsed.inMilliseconds / 1000;
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.battery.name),
-        actions: [
-          TextButton(
-            onPressed: _saving ? null : _save,
-            child: const Text('Save'),
-          ),
-        ],
-      ),
-      bottomNavigationBar: SafeArea(
-        child: Container(
-          padding: const EdgeInsets.fromLTRB(
-            Space.lg,
-            Space.sm,
-            Space.lg,
-            Space.sm,
-          ),
-          decoration: BoxDecoration(
-            color: AppColors.surface,
-            border: Border(top: BorderSide(color: AppColors.border)),
-          ),
-          child: Row(
-            children: [
-              Icon(Icons.timer_outlined, color: AppColors.accentAlt),
-              const SizedBox(width: Space.sm),
-              SizedBox(
-                width: 84,
-                child: Text(
-                  secs.toStringAsFixed(2),
-                  key: const Key('stopwatch-time'),
-                  style: kStatNumberStyle.copyWith(fontSize: 26),
+    return UnsavedGuard(
+      isDirty: () => _dirty,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(widget.battery.name),
+          actions: [
+            TextButton(
+              onPressed: _saving ? null : _save,
+              child: const Text('Save'),
+            ),
+          ],
+        ),
+        bottomNavigationBar: SafeArea(
+          child: Container(
+            padding: const EdgeInsets.fromLTRB(
+              Space.lg,
+              Space.sm,
+              Space.lg,
+              Space.sm,
+            ),
+            decoration: BoxDecoration(
+              color: AppColors.surface,
+              border: Border(top: BorderSide(color: AppColors.border)),
+            ),
+            child: Row(
+              children: [
+                Icon(Icons.timer_outlined, color: AppColors.accentAlt),
+                const SizedBox(width: Space.sm),
+                SizedBox(
+                  width: 84,
+                  child: Text(
+                    secs.toStringAsFixed(2),
+                    key: const Key('stopwatch-time'),
+                    style: kStatNumberStyle.copyWith(fontSize: 26),
+                  ),
                 ),
-              ),
-              FilledButton.tonal(
-                key: const Key('stopwatch'),
-                onPressed: _toggleWatch,
-                style: FilledButton.styleFrom(minimumSize: const Size(88, 48)),
-                child: Text(_watch.isRunning ? 'Stop' : 'Start'),
-              ),
-              const SizedBox(width: Space.sm),
-              Expanded(
-                child: Text(
-                  '$_filled entered',
-                  textAlign: TextAlign.end,
-                  style: TextStyle(color: AppColors.textSecondary),
+                FilledButton.tonal(
+                  key: const Key('stopwatch'),
+                  onPressed: _toggleWatch,
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size(88, 48),
+                  ),
+                  child: Text(_watch.isRunning ? 'Stop' : 'Start'),
                 ),
-              ),
-              const SizedBox(width: Space.sm),
-              FilledButton(
-                key: const Key('save-battery'),
-                onPressed: _saving ? null : _save,
-                style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
-                child: const Text('Save all'),
-              ),
-            ],
+                const SizedBox(width: Space.sm),
+                Expanded(
+                  child: Align(
+                    alignment: Alignment.centerRight,
+                    heightFactor: 1,
+                    child: FilledButton(
+                      key: const Key('save-battery'),
+                      onPressed: _saving ? null : _save,
+                      style: FilledButton.styleFrom(
+                        minimumSize: const Size(0, 48),
+                      ),
+                      // Shrinks instead of overflowing with large phone text.
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          _filled == 0 ? 'Save all' : 'Save all ($_filled)',
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
-      ),
-      body: athletes == null
-          ? const Center(child: CircularProgressIndicator())
-          : PageBody(
-              child: ListView(
-                padding: const EdgeInsets.all(Space.lg),
-                children: [
-                  Text(
-                    _tests.map((t) => t.name).join(' · '),
-                    style: TextStyle(color: AppColors.textSecondary),
-                  ),
-                  const SizedBox(height: Space.md),
-                  InkWell(
-                    onTap: () async {
-                      final d = await pickDay(context, _date);
-                      if (d != null) setState(() => _date = dateOnly(d));
-                    },
-                    child: InputDecorator(
-                      decoration: const InputDecoration(
-                        labelText: 'Test date',
-                        suffixIcon: Icon(Icons.calendar_today_outlined),
-                      ),
-                      child: Text(formatDate(_date)),
-                    ),
-                  ),
-                  const SizedBox(height: Space.md),
-                  TextField(
-                    decoration: const InputDecoration(
-                      prefixIcon: Icon(Icons.search),
-                      hintText: 'Find athlete',
-                    ),
-                    onChanged: (v) => setState(() => _query = v),
-                  ),
-                  if (teams.isNotEmpty) ...[
-                    const SizedBox(height: Space.sm),
-                    Wrap(
-                      spacing: Space.sm,
-                      children: [
-                        ChoiceChip(
-                          label: const Text('Everyone'),
-                          selected: _team == null,
-                          onSelected: (_) => setState(() => _team = null),
-                        ),
-                        for (final t in teams)
-                          ChoiceChip(
-                            label: Text(t),
-                            selected: _team == t,
-                            onSelected: (_) => setState(() => _team = t),
-                          ),
-                      ],
-                    ),
-                  ],
-                  const SizedBox(height: Space.sm),
-                  Text(
-                    'Leave a box empty to skip it. Press Enter or Tab to jump '
-                    'to the next box. For timed tests, tap the box, then use '
-                    'the stopwatch below.',
-                    style: TextStyle(
-                      color: AppColors.textSecondary,
-                      fontSize: 13,
-                    ),
-                  ),
-                  const SizedBox(height: Space.md),
-                  if (athletes.isEmpty)
+        body: athletes == null
+            ? const Center(child: CircularProgressIndicator())
+            : PageBody(
+                child: ListView(
+                  padding: const EdgeInsets.all(Space.lg),
+                  children: [
                     Text(
-                      'Add athletes first (Athletes tab).',
+                      _tests.map((t) => t.name).join(' · '),
                       style: TextStyle(color: AppColors.textSecondary),
                     ),
-                  for (final a in shown) _athleteCard(a),
-                  const SizedBox(height: Space.xl),
-                ],
+                    const SizedBox(height: Space.md),
+                    InkWell(
+                      onTap: () async {
+                        final d = await pickDay(context, _date);
+                        if (d != null) setState(() => _date = dateOnly(d));
+                      },
+                      child: InputDecorator(
+                        decoration: const InputDecoration(
+                          labelText: 'Test date',
+                          suffixIcon: Icon(Icons.calendar_today_outlined),
+                        ),
+                        child: Text(formatDate(_date)),
+                      ),
+                    ),
+                    const SizedBox(height: Space.md),
+                    TextField(
+                      decoration: const InputDecoration(
+                        prefixIcon: Icon(Icons.search),
+                        hintText: 'Find athlete',
+                      ),
+                      onChanged: (v) => setState(() => _query = v),
+                    ),
+                    if (teams.isNotEmpty) ...[
+                      const SizedBox(height: Space.sm),
+                      Wrap(
+                        spacing: Space.sm,
+                        children: [
+                          ChoiceChip(
+                            label: const Text('Everyone'),
+                            selected: _team == null,
+                            onSelected: (_) => setState(() => _team = null),
+                          ),
+                          for (final t in teams)
+                            ChoiceChip(
+                              label: Text(t),
+                              selected: _team == t,
+                              onSelected: (_) => setState(() => _team = t),
+                            ),
+                        ],
+                      ),
+                    ],
+                    const SizedBox(height: Space.sm),
+                    Text(
+                      'Leave a box empty to skip it. Press Enter or Tab to jump '
+                      'to the next box. For timed tests, tap the box, then use '
+                      'the stopwatch below.',
+                      style: TextStyle(
+                        color: AppColors.textSecondary,
+                        fontSize: 13,
+                      ),
+                    ),
+                    const SizedBox(height: Space.md),
+                    if (athletes.isEmpty)
+                      Text(
+                        'Add athletes first (Athletes tab).',
+                        style: TextStyle(color: AppColors.textSecondary),
+                      ),
+                    for (final a in shown) _athleteCard(a),
+                    const SizedBox(height: Space.xl),
+                  ],
+                ),
               ),
-            ),
+      ),
     );
   }
 
@@ -368,9 +388,8 @@ class _BatteryScreenState extends State<BatteryScreen> {
               ],
             ),
             const SizedBox(height: Space.sm),
-            Wrap(
-              spacing: Space.sm,
-              runSpacing: Space.sm,
+            FillGrid(
+              minWidth: 180,
               children: [for (final t in _tests) _cell(a, t)],
             ),
           ],
@@ -383,43 +402,41 @@ class _BatteryScreenState extends State<BatteryScreen> {
     final key = (a.id, t.id);
     final warning = _warning(key);
     final best = _best[key];
-    return SizedBox(
-      width: 150,
-      child: TextField(
-        key: ValueKey('cell-${a.id}-${t.id}'),
-        controller: _values[key],
-        focusNode: _focus[key],
-        textInputAction: TextInputAction.next,
-        keyboardType: const TextInputType.numberWithOptions(decimal: true),
-        inputFormatters: [
-          FilteringTextInputFormatter.allow(RegExp(r'[0-9.,\-]')),
-        ],
-        style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.accent),
-        decoration: InputDecoration(
-          labelText: t.name,
-          hintText: best == null
-              ? '0.${'0' * t.decimals}'
-              : 'Best ${t.format(best)}',
-          suffixText: t.unit,
-          isDense: true,
-          filled: true,
-          fillColor: AppColors.surfaceRaised,
-          helperText: warning,
-          helperMaxLines: 4,
-          helperStyle: TextStyle(color: AppColors.warning, fontSize: 11),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(Radii.sm),
+    return TextField(
+      key: ValueKey('cell-${a.id}-${t.id}'),
+      controller: _values[key],
+      focusNode: _focus[key],
+      textInputAction: TextInputAction.next,
+      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+      inputFormatters: [
+        FilteringTextInputFormatter.allow(RegExp(r'[0-9.,\-]')),
+      ],
+      style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.accent),
+      decoration: InputDecoration(
+        labelText: t.name,
+        labelStyle: const TextStyle(fontSize: 14),
+        hintText: best == null
+            ? '0.${'0' * t.decimals}'
+            : 'Best ${t.format(best)}',
+        suffixText: t.unit,
+        isDense: true,
+        filled: true,
+        fillColor: AppColors.surfaceRaised,
+        helperText: warning,
+        helperMaxLines: 4,
+        helperStyle: TextStyle(color: AppColors.warning, fontSize: 11),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(Radii.sm),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(Radii.sm),
+          borderSide: BorderSide(
+            color: warning == null ? AppColors.border : AppColors.warning,
           ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(Radii.sm),
-            borderSide: BorderSide(
-              color: warning == null ? AppColors.border : AppColors.warning,
-            ),
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(Radii.sm),
-            borderSide: BorderSide(color: AppColors.accent, width: 2),
-          ),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(Radii.sm),
+          borderSide: BorderSide(color: AppColors.accent, width: 2),
         ),
       ),
     );
