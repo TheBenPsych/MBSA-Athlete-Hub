@@ -5,6 +5,7 @@ import '../../data/app_scope.dart';
 import '../../testday/test_day.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
+import '../../widgets/common.dart';
 import 'battery_screen.dart';
 
 /// "Test day" card on the Testing page: presets like Fall Combine plus the
@@ -93,51 +94,47 @@ class _BatterySectionState extends State<BatterySection> {
             ],
           ),
         ),
-        Wrap(
-          spacing: Space.sm,
-          runSpacing: Space.sm,
+        FillGrid(
+          minWidth: 220,
           children: [
             for (final b in all)
-              SizedBox(
-                width: 240,
-                child: Card(
-                  margin: EdgeInsets.zero,
-                  clipBehavior: Clip.antiAlias,
-                  child: InkWell(
-                    key: Key('battery-${b.id}'),
-                    onTap: () => _open(b),
-                    onLongPress: b.builtIn ? null : () => _edit(b),
-                    child: Padding(
-                      padding: const EdgeInsets.all(Space.md),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(b.name, style: text.titleSmall),
-                                const SizedBox(height: 2),
-                                Text(
-                                  '${b.testIds.length} tests'
-                                  '${b.builtIn ? '' : ' · yours'}',
-                                  style: TextStyle(
-                                    color: AppColors.textSecondary,
-                                    fontSize: 13,
-                                  ),
+              Card(
+                margin: EdgeInsets.zero,
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  key: Key('battery-${b.id}'),
+                  onTap: () => _open(b),
+                  onLongPress: b.builtIn ? null : () => _edit(b),
+                  child: Padding(
+                    padding: const EdgeInsets.all(Space.md),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(b.name, style: text.titleSmall),
+                              const SizedBox(height: 2),
+                              Text(
+                                '${b.testIds.length} tests'
+                                '${b.builtIn ? '' : ' · yours'}',
+                                style: TextStyle(
+                                  color: AppColors.textSecondary,
+                                  fontSize: 13,
                                 ),
-                              ],
-                            ),
+                              ),
+                            ],
                           ),
-                          if (!b.builtIn)
-                            IconButton(
-                              tooltip: 'Edit',
-                              icon: const Icon(Icons.edit_outlined, size: 20),
-                              onPressed: () => _edit(b),
-                            )
-                          else
-                            Icon(Icons.chevron_right, color: AppColors.accent),
-                        ],
-                      ),
+                        ),
+                        if (!b.builtIn)
+                          IconButton(
+                            tooltip: 'Edit',
+                            icon: const Icon(Icons.edit_outlined, size: 20),
+                            onPressed: () => _edit(b),
+                          )
+                        else
+                          Icon(Icons.chevron_right, color: AppColors.accent),
+                      ],
                     ),
                   ),
                 ),

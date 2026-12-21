@@ -21,14 +21,14 @@ class MbsaAthleteHubApp extends StatelessWidget {
       db: db,
       child: ValueListenableBuilder(
         valueListenable: AppLook.current,
-        builder: (context, palette, _) => MaterialApp(
-          title: 'MBSA Athlete Hub',
-          debugShowCheckedModeBanner: false,
-          theme: buildAppTheme(),
-          themeMode: palette.isDark ? ThemeMode.dark : ThemeMode.light,
-          home: LockGate(
-            db: db,
-            child: AppShell(db: db, checkForUpdates: checkForUpdates),
+        builder: (context, palette, _) => LockGate(
+          db: db,
+          child: MaterialApp(
+            title: 'MBSA Athlete Hub',
+            debugShowCheckedModeBanner: false,
+            theme: buildAppTheme(),
+            themeMode: palette.isDark ? ThemeMode.dark : ThemeMode.light,
+            home: AppShell(db: db, checkForUpdates: checkForUpdates),
           ),
         ),
       ),

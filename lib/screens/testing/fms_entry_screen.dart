@@ -9,6 +9,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../../util/format.dart';
 import '../../widgets/common.dart';
+import '../../widgets/unsaved_guard.dart';
 import 'fms_guide_screen.dart';
 import 'fms_result_screen.dart';
 
@@ -318,240 +319,261 @@ class _FmsEntryScreenState extends State<FmsEntryScreen> {
     }
   }
 
+  bool get _dirty =>
+      _scores.values.any((s) => s.any((v) => v != null)) ||
+      [
+        ..._shoulderPain,
+        ..._anklePain,
+        _extensionPain,
+        _flexionPain,
+      ].any((p) => p) ||
+      _ankleMobility.any((m) => m != null) ||
+      [
+        ..._comments.values,
+        _tibia,
+        _hand,
+        _notes,
+      ].any((c) => c.text.trim().isNotEmpty);
+
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     final s = _build();
     final a = widget.athlete;
-    return Scaffold(
-      appBar: AppBar(title: Text('FMS · ${a.fullName}')),
-      bottomNavigationBar: SafeArea(
-        child: Container(
-          padding: const EdgeInsets.fromLTRB(
-            Space.lg,
-            Space.sm,
-            Space.lg,
-            Space.sm,
-          ),
-          decoration: BoxDecoration(
-            color: AppColors.surface,
-            border: Border(top: BorderSide(color: AppColors.border)),
-          ),
-          child: Row(
-            children: [
-              Text(
-                '${s.total}',
-                style: kStatNumberStyle,
-                key: const ValueKey('fms-total'),
-              ),
-              const SizedBox(width: Space.sm),
-              Expanded(
-                child: Text(
-                  _complete
-                      ? 'Total screen score, out of 21'
-                      : 'Total, out of 21 · not finished',
-                  style: TextStyle(color: AppColors.textSecondary),
+    return UnsavedGuard(
+      isDirty: () => _dirty,
+      child: Scaffold(
+        appBar: AppBar(title: Text('FMS · ${a.fullName}')),
+        bottomNavigationBar: SafeArea(
+          child: Container(
+            padding: const EdgeInsets.fromLTRB(
+              Space.lg,
+              Space.sm,
+              Space.lg,
+              Space.sm,
+            ),
+            decoration: BoxDecoration(
+              color: AppColors.surface,
+              border: Border(top: BorderSide(color: AppColors.border)),
+            ),
+            child: Row(
+              children: [
+                Text(
+                  '${s.total}',
+                  style: kStatNumberStyle,
+                  key: const ValueKey('fms-total'),
                 ),
-              ),
-              FilledButton(
-                onPressed: _saving ? null : _save,
-                child: const Text('Save and see program'),
-              ),
-            ],
+                const SizedBox(width: Space.sm),
+                Expanded(
+                  child: Text(
+                    _complete
+                        ? 'Total screen score, out of 21'
+                        : 'Total, out of 21 · not finished',
+                    style: TextStyle(color: AppColors.textSecondary),
+                  ),
+                ),
+                FilledButton(
+                  onPressed: _saving ? null : _save,
+                  child: const Text('Save and see program'),
+                ),
+              ],
+            ),
           ),
         ),
-      ),
-      body: PageBody(
-        child: ListView(
-          padding: const EdgeInsets.all(Space.lg),
-          children: [
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(Space.md),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(a.fullName, style: text.titleMedium),
-                    const SizedBox(height: Space.xs),
-                    Wrap(
-                      spacing: Space.md,
-                      runSpacing: Space.xs,
-                      children: [
-                        Text(
-                          'DOB: ${a.birthDate == null ? 'not set' : formatDate(a.birthDate!)}',
-                          style: TextStyle(color: AppColors.textSecondary),
+        body: PageBody(
+          child: ListView(
+            padding: const EdgeInsets.all(Space.lg),
+            children: [
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(Space.md),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(a.fullName, style: text.titleMedium),
+                      const SizedBox(height: Space.xs),
+                      Wrap(
+                        spacing: Space.md,
+                        runSpacing: Space.xs,
+                        children: [
+                          Text(
+                            'DOB: ${a.birthDate == null ? 'not set' : formatDate(a.birthDate!)}',
+                            style: TextStyle(color: AppColors.textSecondary),
+                          ),
+                          Text(
+                            'Age: ${a.age ?? '-'}',
+                            style: TextStyle(color: AppColors.textSecondary),
+                          ),
+                          Text(
+                            'Sex: ${sexLabel(a.sex)}',
+                            style: TextStyle(color: AppColors.textSecondary),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: Space.md),
+                      InkWell(
+                        onTap: () async {
+                          final d = await pickDay(context, _date);
+                          if (d != null) setState(() => _date = d);
+                        },
+                        child: InputDecorator(
+                          decoration: const InputDecoration(
+                            labelText: 'Screen date',
+                            suffixIcon: Icon(Icons.calendar_today_outlined),
+                          ),
+                          child: Text(formatDate(_date)),
                         ),
-                        Text(
-                          'Age: ${a.age ?? '-'}',
-                          style: TextStyle(color: AppColors.textSecondary),
-                        ),
-                        Text(
-                          'Sex: ${sexLabel(a.sex)}',
-                          style: TextStyle(color: AppColors.textSecondary),
-                        ),
-                      ],
+                      ),
+                      const SizedBox(height: Space.md),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: TextField(
+                              key: const ValueKey('tibia-height'),
+                              controller: _tibia,
+                              keyboardType:
+                                  const TextInputType.numberWithOptions(
+                                    decimal: true,
+                                  ),
+                              inputFormatters: [
+                                FilteringTextInputFormatter.allow(
+                                  RegExp(r'[0-9.,]'),
+                                ),
+                              ],
+                              decoration: const InputDecoration(
+                                labelText: 'Tibia height (optional)',
+                                suffixText: 'in',
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: Space.md),
+                          Expanded(
+                            child: TextField(
+                              key: const ValueKey('hand-length'),
+                              controller: _hand,
+                              keyboardType:
+                                  const TextInputType.numberWithOptions(
+                                    decimal: true,
+                                  ),
+                              inputFormatters: [
+                                FilteringTextInputFormatter.allow(
+                                  RegExp(r'[0-9.,]'),
+                                ),
+                              ],
+                              decoration: const InputDecoration(
+                                labelText: 'Hand length (optional)',
+                                suffixText: 'in',
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: Space.md),
+              Text(
+                'Raw score: 3 = perfect, 2 = with compensation, 1 = cannot do '
+                'it, 0 = pain. The final score is the lower side, or 0 if its '
+                'clearing test is painful.',
+                style: TextStyle(color: AppColors.textSecondary),
+              ),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton.icon(
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const FmsGuideScreen(),
                     ),
-                    const SizedBox(height: Space.md),
-                    InkWell(
-                      onTap: () async {
-                        final d = await pickDay(context, _date);
-                        if (d != null) setState(() => _date = d);
-                      },
-                      child: InputDecorator(
-                        decoration: const InputDecoration(
-                          labelText: 'Screen date',
-                          suffixIcon: Icon(Icons.calendar_today_outlined),
-                        ),
-                        child: Text(formatDate(_date)),
+                  ),
+                  icon: const Icon(Icons.menu_book_outlined),
+                  label: const Text('How the screen works'),
+                ),
+              ),
+              const SizedBox(height: Space.sm),
+              for (final t in FmsTest.values)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: Space.sm),
+                  child: Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(Space.md),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text(t.label, style: text.titleMedium),
+                              ),
+                              IconButton(
+                                key: ValueKey('info-${t.name}'),
+                                tooltip: 'What is this test?',
+                                icon: Icon(
+                                  Icons.info_outline,
+                                  color: AppColors.accentAlt,
+                                ),
+                                onPressed: () => showFmsInfo(context, t),
+                              ),
+                              _FinalScore(value: _final(t, s)),
+                            ],
+                          ),
+                          const SizedBox(height: Space.xs),
+                          Text(
+                            'Raw score',
+                            style: TextStyle(
+                              color: AppColors.textSecondary,
+                              fontSize: 12,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          if (t.bilateral)
+                            Wrap(
+                              spacing: Space.lg,
+                              runSpacing: Space.sm,
+                              children: [
+                                for (final (side, name) in _sides)
+                                  Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      _sideLabel(name),
+                                      _scoreButtons(t, side),
+                                    ],
+                                  ),
+                              ],
+                            )
+                          else
+                            _scoreButtons(t, 0),
+                          ..._clearingsFor(t),
+                          const SizedBox(height: Space.md),
+                          TextField(
+                            key: ValueKey('comment-${t.name}'),
+                            controller: _comments[t],
+                            minLines: 1,
+                            maxLines: 3,
+                            textCapitalization: TextCapitalization.sentences,
+                            decoration: const InputDecoration(
+                              labelText: 'Comments',
+                              isDense: true,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                    const SizedBox(height: Space.md),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: TextField(
-                            key: const ValueKey('tibia-height'),
-                            controller: _tibia,
-                            keyboardType: const TextInputType.numberWithOptions(
-                              decimal: true,
-                            ),
-                            inputFormatters: [
-                              FilteringTextInputFormatter.allow(
-                                RegExp(r'[0-9.,]'),
-                              ),
-                            ],
-                            decoration: const InputDecoration(
-                              labelText: 'Tibia height (optional)',
-                              suffixText: 'in',
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: Space.md),
-                        Expanded(
-                          child: TextField(
-                            key: const ValueKey('hand-length'),
-                            controller: _hand,
-                            keyboardType: const TextInputType.numberWithOptions(
-                              decimal: true,
-                            ),
-                            inputFormatters: [
-                              FilteringTextInputFormatter.allow(
-                                RegExp(r'[0-9.,]'),
-                              ),
-                            ],
-                            decoration: const InputDecoration(
-                              labelText: 'Hand length (optional)',
-                              suffixText: 'in',
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            const SizedBox(height: Space.md),
-            Text(
-              'Raw score: 3 = perfect, 2 = with compensation, 1 = cannot do '
-              'it, 0 = pain. The final score is the lower side, or 0 if its '
-              'clearing test is painful.',
-              style: TextStyle(color: AppColors.textSecondary),
-            ),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: TextButton.icon(
-                onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => const FmsGuideScreen(),
                   ),
                 ),
-                icon: const Icon(Icons.menu_book_outlined),
-                label: const Text('How the screen works'),
-              ),
-            ),
-            const SizedBox(height: Space.sm),
-            for (final t in FmsTest.values)
-              Padding(
-                padding: const EdgeInsets.only(bottom: Space.sm),
-                child: Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(Space.md),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Text(t.label, style: text.titleMedium),
-                            ),
-                            IconButton(
-                              key: ValueKey('info-${t.name}'),
-                              tooltip: 'What is this test?',
-                              icon: Icon(
-                                Icons.info_outline,
-                                color: AppColors.accentAlt,
-                              ),
-                              onPressed: () => showFmsInfo(context, t),
-                            ),
-                            _FinalScore(value: _final(t, s)),
-                          ],
-                        ),
-                        const SizedBox(height: Space.xs),
-                        Text(
-                          'Raw score',
-                          style: TextStyle(
-                            color: AppColors.textSecondary,
-                            fontSize: 12,
-                          ),
-                        ),
-                        const SizedBox(height: 2),
-                        if (t.bilateral)
-                          Wrap(
-                            spacing: Space.lg,
-                            runSpacing: Space.sm,
-                            children: [
-                              for (final (side, name) in _sides)
-                                Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    _sideLabel(name),
-                                    _scoreButtons(t, side),
-                                  ],
-                                ),
-                            ],
-                          )
-                        else
-                          _scoreButtons(t, 0),
-                        ..._clearingsFor(t),
-                        const SizedBox(height: Space.md),
-                        TextField(
-                          key: ValueKey('comment-${t.name}'),
-                          controller: _comments[t],
-                          minLines: 1,
-                          maxLines: 3,
-                          textCapitalization: TextCapitalization.sentences,
-                          decoration: const InputDecoration(
-                            labelText: 'Comments',
-                            isDense: true,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+              const SizedBox(height: Space.sm),
+              TextField(
+                controller: _notes,
+                decoration: const InputDecoration(
+                  labelText: 'Overall notes (optional)',
                 ),
+                minLines: 2,
+                maxLines: 5,
               ),
-            const SizedBox(height: Space.sm),
-            TextField(
-              controller: _notes,
-              decoration: const InputDecoration(
-                labelText: 'Overall notes (optional)',
-              ),
-              minLines: 2,
-              maxLines: 5,
-            ),
-            const SizedBox(height: Space.xl),
-          ],
+              const SizedBox(height: Space.xl),
+            ],
+          ),
         ),
       ),
     );

@@ -9,6 +9,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../../util/format.dart';
 import '../../widgets/common.dart';
+import '../../widgets/unsaved_guard.dart';
 import 'skill_result_screen.dart';
 
 /// Grade an athlete's skills. Areas can be skipped (for example Pitching for
@@ -106,128 +107,133 @@ class _SkillGradeScreenState extends State<SkillGradeScreen> {
     );
   }
 
+  bool get _dirty => _grades.isNotEmpty || _note.text.trim().isNotEmpty;
+
   @override
   Widget build(BuildContext context) {
     final age = _ageOn(_date);
     final suggested = scaleForAge(age);
-    return Scaffold(
-      appBar: AppBar(
-        title: Text('Grade ${widget.athlete.firstName}'),
-        actions: [
-          TextButton(
-            onPressed: _saving ? null : _save,
-            child: const Text('Save'),
-          ),
-        ],
-      ),
-      body: PageBody(
-        child: ListView(
-          padding: const EdgeInsets.all(Space.lg),
-          children: [
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(Space.md),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    InkWell(
-                      onTap: () async {
-                        final d = await pickDay(context, _date);
-                        if (d != null) setState(() => _date = dateOnly(d));
-                      },
-                      child: InputDecorator(
-                        decoration: const InputDecoration(
-                          labelText: 'Date',
-                          suffixIcon: Icon(Icons.calendar_today_outlined),
-                        ),
-                        child: Text(formatDate(_date)),
-                      ),
-                    ),
-                    const SizedBox(height: Space.md),
-                    Text(
-                      'Scale',
-                      style: TextStyle(color: AppColors.textSecondary),
-                    ),
-                    const SizedBox(height: Space.xs),
-                    SegmentedButton<GradeScale>(
-                      segments: const [
-                        ButtonSegment(
-                          value: GradeScale.five,
-                          label: Text('1 to 5'),
-                        ),
-                        ButtonSegment(
-                          value: GradeScale.scout,
-                          label: Text('20 to 80'),
-                        ),
-                      ],
-                      selected: {_scale},
-                      onSelectionChanged: (s) => _changeScale(s.first),
-                    ),
-                    const SizedBox(height: Space.xs),
-                    Text(
-                      age == null
-                          ? 'No birth date saved. Athletes 15 and older use '
-                                '20 to 80; younger use 1 to 5.'
-                          : 'Age $age: the ${suggested.label} is suggested.',
-                      style: TextStyle(
-                        color: AppColors.textSecondary,
-                        fontSize: 13,
-                      ),
-                    ),
-                    const SizedBox(height: Space.sm),
-                    _ScaleKey(scale: _scale),
-                  ],
-                ),
-              ),
-            ),
-            const SizedBox(height: Space.md),
-            for (final area in _areas) ...[
-              _AreaCard(
-                area: area,
-                scale: _scale,
-                skipped: _skipped.contains(area.id),
-                grades: _grades,
-                previous: widget.previous,
-                onSkip: (skip) => setState(() {
-                  if (skip) {
-                    _skipped.add(area.id);
-                    for (final s in area.skills) {
-                      _grades.remove(s.id);
-                    }
-                  } else {
-                    _skipped.remove(area.id);
-                  }
-                }),
-                onGrade: (id, v) => setState(() {
-                  if (_grades[id] == v) {
-                    _grades.remove(id);
-                  } else {
-                    _grades[id] = v;
-                  }
-                }),
-              ),
-              const SizedBox(height: Space.md),
-            ],
-            TextField(
-              controller: _note,
-              minLines: 1,
-              maxLines: 4,
-              textCapitalization: TextCapitalization.sentences,
-              decoration: const InputDecoration(
-                labelText: 'Note (optional)',
-                hintText: 'For example: graded at the winter showcase',
-              ),
-            ),
-            const SizedBox(height: Space.lg),
-            FilledButton(
-              key: const Key('save-grades'),
+    return UnsavedGuard(
+      isDirty: () => _dirty,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text('Grade ${widget.athlete.firstName}'),
+          actions: [
+            TextButton(
               onPressed: _saving ? null : _save,
-              style: FilledButton.styleFrom(
-                minimumSize: const Size.fromHeight(52),
-              ),
-              child: Text('Save ${_grades.length} grades and build program'),
+              child: const Text('Save'),
             ),
           ],
+        ),
+        body: PageBody(
+          child: ListView(
+            padding: const EdgeInsets.all(Space.lg),
+            children: [
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(Space.md),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      InkWell(
+                        onTap: () async {
+                          final d = await pickDay(context, _date);
+                          if (d != null) setState(() => _date = dateOnly(d));
+                        },
+                        child: InputDecorator(
+                          decoration: const InputDecoration(
+                            labelText: 'Date',
+                            suffixIcon: Icon(Icons.calendar_today_outlined),
+                          ),
+                          child: Text(formatDate(_date)),
+                        ),
+                      ),
+                      const SizedBox(height: Space.md),
+                      Text(
+                        'Scale',
+                        style: TextStyle(color: AppColors.textSecondary),
+                      ),
+                      const SizedBox(height: Space.xs),
+                      SegmentedButton<GradeScale>(
+                        segments: const [
+                          ButtonSegment(
+                            value: GradeScale.five,
+                            label: Text('1 to 5'),
+                          ),
+                          ButtonSegment(
+                            value: GradeScale.scout,
+                            label: Text('20 to 80'),
+                          ),
+                        ],
+                        selected: {_scale},
+                        onSelectionChanged: (s) => _changeScale(s.first),
+                      ),
+                      const SizedBox(height: Space.xs),
+                      Text(
+                        age == null
+                            ? 'No birth date saved. Athletes 15 and older use '
+                                  '20 to 80; younger use 1 to 5.'
+                            : 'Age $age: the ${suggested.label} is suggested.',
+                        style: TextStyle(
+                          color: AppColors.textSecondary,
+                          fontSize: 13,
+                        ),
+                      ),
+                      const SizedBox(height: Space.sm),
+                      _ScaleKey(scale: _scale),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: Space.md),
+              for (final area in _areas) ...[
+                _AreaCard(
+                  area: area,
+                  scale: _scale,
+                  skipped: _skipped.contains(area.id),
+                  grades: _grades,
+                  previous: widget.previous,
+                  onSkip: (skip) => setState(() {
+                    if (skip) {
+                      _skipped.add(area.id);
+                      for (final s in area.skills) {
+                        _grades.remove(s.id);
+                      }
+                    } else {
+                      _skipped.remove(area.id);
+                    }
+                  }),
+                  onGrade: (id, v) => setState(() {
+                    if (_grades[id] == v) {
+                      _grades.remove(id);
+                    } else {
+                      _grades[id] = v;
+                    }
+                  }),
+                ),
+                const SizedBox(height: Space.md),
+              ],
+              TextField(
+                controller: _note,
+                minLines: 1,
+                maxLines: 4,
+                textCapitalization: TextCapitalization.sentences,
+                decoration: const InputDecoration(
+                  labelText: 'Note (optional)',
+                  hintText: 'For example: graded at the winter showcase',
+                ),
+              ),
+              const SizedBox(height: Space.lg),
+              FilledButton(
+                key: const Key('save-grades'),
+                onPressed: _saving ? null : _save,
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size.fromHeight(52),
+                ),
+                child: Text('Save ${_grades.length} grades and build program'),
+              ),
+            ],
+          ),
         ),
       ),
     );

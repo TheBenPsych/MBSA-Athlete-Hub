@@ -1,4 +1,5 @@
 import 'package:drift/drift.dart' show Value;
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:material_ui/material_ui.dart';
 
 import '../../config/sports.dart';
@@ -8,6 +9,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../../util/format.dart';
 import '../../widgets/common.dart';
+import '../../widgets/unsaved_guard.dart';
 
 /// Add a new athlete, or edit one when [athlete] is given.
 class AthleteFormScreen extends StatefulWidget {
@@ -44,6 +46,7 @@ class _AthleteFormScreenState extends State<AthleteFormScreen> {
   String? _sex;
   List<String> _enabledSports = const ['baseball'];
   bool _saving = false;
+  late List<Object?> _opened;
 
   bool get _isEdit => widget.athlete != null;
 
@@ -59,16 +62,20 @@ class _AthleteFormScreenState extends State<AthleteFormScreen> {
       _throws = a.throws;
       _sex = a.sex;
     }
+    _opened = _snapshot();
     WidgetsBinding.instance.addPostFrameCallback((_) => _loadSports());
   }
 
   Future<void> _loadSports() async {
     final ids = await AppScope.of(context).getEnabledSportIds();
     if (!mounted) return;
+    final touched = _dirty;
     setState(() {
       _enabledSports = {...ids, _sportId}.toList();
       if (!_isEdit && !ids.contains(_sportId)) _sportId = ids.first;
     });
+    // The sport the app picked itself is not a change by the coach.
+    if (!touched) _opened = _snapshot();
   }
 
   @override
@@ -124,239 +131,271 @@ class _AthleteFormScreenState extends State<AthleteFormScreen> {
     if (mounted) Navigator.of(context).pop();
   }
 
+  /// Everything on the form as one list, to tell whether it was changed.
+  List<Object?> _snapshot() => [
+    for (final c in [
+      _first,
+      _last,
+      _team,
+      _school,
+      _phone,
+      _email,
+      _gName,
+      _gPhone,
+      _gEmail,
+      _notes,
+    ])
+      c.text.trim(),
+    _birth,
+    _sportId,
+    _bats,
+    _throws,
+    _sex,
+    ...(_positions.toList()..sort()),
+  ];
+
+  bool get _dirty => !listEquals(_snapshot(), _opened);
+
   @override
   Widget build(BuildContext context) {
     final sport = sportById(_sportId);
     final age = _birth == null ? null : ageOn(_birth!, DateTime.now());
     final isMinor = age != null && age < 18;
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(_isEdit ? 'Edit athlete' : 'Add athlete'),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: Space.md),
-            child: FilledButton(
-              onPressed: _saving ? null : _save,
-              child: const Text('Save'),
-            ),
-          ),
-        ],
-      ),
-      body: Form(
-        key: _form,
-        child: PageBody(
-          child: ListView(
-            padding: const EdgeInsets.all(Space.lg),
-            children: [
-              _Group(
-                title: 'Name',
-                children: [
-                  _Row(
-                    children: [
-                      TextFormField(
-                        controller: _first,
-                        decoration: const InputDecoration(
-                          labelText: 'First name *',
-                        ),
-                        textCapitalization: TextCapitalization.words,
-                        validator: (v) =>
-                            (v == null || v.trim().isEmpty) ? 'Required' : null,
-                      ),
-                      TextFormField(
-                        controller: _last,
-                        decoration: const InputDecoration(
-                          labelText: 'Last name *',
-                        ),
-                        textCapitalization: TextCapitalization.words,
-                        validator: (v) =>
-                            (v == null || v.trim().isEmpty) ? 'Required' : null,
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: Space.md),
-                  InkWell(
-                    borderRadius: BorderRadius.circular(Radii.sm),
-                    onTap: () async {
-                      final d = await pickDay(
-                        context,
-                        _birth ?? DateTime(DateTime.now().year - 12),
-                      );
-                      if (d != null) setState(() => _birth = d);
-                    },
-                    child: InputDecorator(
-                      decoration: InputDecoration(
-                        labelText: 'Birth date',
-                        suffixIcon: const Icon(Icons.calendar_today_outlined),
-                        helperText: age == null
-                            ? 'Used for age and age group'
-                            : 'Age $age · ${ageGroupFor(age)}',
-                      ),
-                      child: Text(
-                        _birth == null ? 'Not set' : formatDate(_birth!),
-                      ),
-                    ),
-                  ),
-                ],
+    return UnsavedGuard(
+      isDirty: () => _dirty,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(_isEdit ? 'Edit athlete' : 'Add athlete'),
+          actions: [
+            Padding(
+              padding: const EdgeInsets.only(right: Space.md),
+              child: FilledButton(
+                onPressed: _saving ? null : _save,
+                child: const Text('Save'),
               ),
-              _Group(
-                title: 'Player info',
-                children: [
-                  if (_enabledSports.length > 1) ...[
-                    SegmentedButton<String>(
-                      segments: [
-                        for (final id in _enabledSports)
-                          ButtonSegment(
-                            value: id,
-                            label: Text(sportById(id)?.name ?? id),
+            ),
+          ],
+        ),
+        body: Form(
+          key: _form,
+          child: PageBody(
+            child: ListView(
+              padding: const EdgeInsets.all(Space.lg),
+              children: [
+                _Group(
+                  title: 'Name',
+                  children: [
+                    _Row(
+                      children: [
+                        TextFormField(
+                          controller: _first,
+                          decoration: const InputDecoration(
+                            labelText: 'First name *',
                           ),
+                          textCapitalization: TextCapitalization.words,
+                          validator: (v) => (v == null || v.trim().isEmpty)
+                              ? 'Required'
+                              : null,
+                        ),
+                        TextFormField(
+                          controller: _last,
+                          decoration: const InputDecoration(
+                            labelText: 'Last name *',
+                          ),
+                          textCapitalization: TextCapitalization.words,
+                          validator: (v) => (v == null || v.trim().isEmpty)
+                              ? 'Required'
+                              : null,
+                        ),
                       ],
-                      selected: {_sportId},
-                      onSelectionChanged: (s) => setState(() {
-                        _sportId = s.first;
-                      }),
                     ),
                     const SizedBox(height: Space.md),
-                  ],
-                  const _Label('Positions'),
-                  Wrap(
-                    spacing: Space.sm,
-                    runSpacing: Space.sm,
-                    children: [
-                      for (final p in sport?.positions ?? const <String>[])
-                        FilterChip(
-                          label: Text(p),
-                          selected: _positions.contains(p),
-                          onSelected: (on) => setState(() {
-                            on ? _positions.add(p) : _positions.remove(p);
-                          }),
+                    InkWell(
+                      borderRadius: BorderRadius.circular(Radii.sm),
+                      onTap: () async {
+                        final d = await pickDay(
+                          context,
+                          _birth ?? DateTime(DateTime.now().year - 12),
+                        );
+                        if (d != null) setState(() => _birth = d);
+                      },
+                      child: InputDecorator(
+                        decoration: InputDecoration(
+                          labelText: 'Birth date',
+                          suffixIcon: const Icon(Icons.calendar_today_outlined),
+                          helperText: age == null
+                              ? 'Used for age and age group'
+                              : 'Age $age · ${ageGroupFor(age)}',
                         ),
-                    ],
-                  ),
-                  const SizedBox(height: Space.md),
-                  _Row(
-                    children: [
-                      _Choice(
-                        label: 'Bats',
-                        value: _bats,
-                        options: const {
-                          'R': 'Right',
-                          'L': 'Left',
-                          'S': 'Switch',
-                        },
-                        onChanged: (v) => setState(() => _bats = v),
-                      ),
-                      _Choice(
-                        label: 'Throws',
-                        value: _throws,
-                        options: const {'R': 'Right', 'L': 'Left'},
-                        onChanged: (v) => setState(() => _throws = v),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: Space.md),
-                  _Row(
-                    children: [
-                      _Choice(
-                        label: 'Sex (for the FMS sheet)',
-                        value: _sex,
-                        options: const {'F': 'Female', 'M': 'Male'},
-                        onChanged: (v) => setState(() => _sex = v),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: Space.md),
-                  _Row(
-                    children: [
-                      TextFormField(
-                        controller: _team,
-                        decoration: const InputDecoration(
-                          labelText: 'Team or group',
+                        child: Text(
+                          _birth == null ? 'Not set' : formatDate(_birth!),
                         ),
-                        textCapitalization: TextCapitalization.words,
                       ),
-                      TextFormField(
-                        controller: _school,
-                        decoration: const InputDecoration(labelText: 'School'),
-                        textCapitalization: TextCapitalization.words,
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-              _Group(
-                title: 'Contact',
-                children: [
-                  _Row(
-                    children: [
-                      TextFormField(
-                        controller: _phone,
-                        decoration: const InputDecoration(
-                          labelText: 'Athlete phone',
-                        ),
-                        keyboardType: TextInputType.phone,
-                      ),
-                      TextFormField(
-                        controller: _email,
-                        decoration: const InputDecoration(
-                          labelText: 'Athlete email',
-                        ),
-                        keyboardType: TextInputType.emailAddress,
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-              _Group(
-                title: 'Parent / guardian',
-                subtitle: isMinor
-                    ? 'Recommended: this athlete is under 18.'
-                    : null,
-                children: [
-                  TextFormField(
-                    controller: _gName,
-                    decoration: const InputDecoration(labelText: 'Name'),
-                    textCapitalization: TextCapitalization.words,
-                  ),
-                  const SizedBox(height: Space.md),
-                  _Row(
-                    children: [
-                      TextFormField(
-                        controller: _gPhone,
-                        decoration: const InputDecoration(labelText: 'Phone'),
-                        keyboardType: TextInputType.phone,
-                      ),
-                      TextFormField(
-                        controller: _gEmail,
-                        decoration: const InputDecoration(labelText: 'Email'),
-                        keyboardType: TextInputType.emailAddress,
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-              _Group(
-                title: 'Notes',
-                children: [
-                  TextFormField(
-                    controller: _notes,
-                    decoration: const InputDecoration(
-                      hintText: 'Goals, injuries, anything to remember',
                     ),
-                    minLines: 3,
-                    maxLines: 8,
-                  ),
-                ],
-              ),
-              const SizedBox(height: Space.md),
-              FilledButton(
-                onPressed: _saving ? null : _save,
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size.fromHeight(52),
+                  ],
                 ),
-                child: Text(_isEdit ? 'Save changes' : 'Add athlete'),
-              ),
-              const SizedBox(height: Space.xl),
-            ],
+                _Group(
+                  title: 'Player info',
+                  children: [
+                    if (_enabledSports.length > 1) ...[
+                      SegmentedButton<String>(
+                        segments: [
+                          for (final id in _enabledSports)
+                            ButtonSegment(
+                              value: id,
+                              label: Text(sportById(id)?.name ?? id),
+                            ),
+                        ],
+                        selected: {_sportId},
+                        onSelectionChanged: (s) => setState(() {
+                          _sportId = s.first;
+                        }),
+                      ),
+                      const SizedBox(height: Space.md),
+                    ],
+                    const _Label('Positions'),
+                    Wrap(
+                      spacing: Space.sm,
+                      runSpacing: Space.sm,
+                      children: [
+                        for (final p in sport?.positions ?? const <String>[])
+                          FilterChip(
+                            label: Text(p),
+                            selected: _positions.contains(p),
+                            onSelected: (on) => setState(() {
+                              on ? _positions.add(p) : _positions.remove(p);
+                            }),
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: Space.md),
+                    _Row(
+                      children: [
+                        _Choice(
+                          label: 'Bats',
+                          value: _bats,
+                          options: const {
+                            'R': 'Right',
+                            'L': 'Left',
+                            'S': 'Switch',
+                          },
+                          onChanged: (v) => setState(() => _bats = v),
+                        ),
+                        _Choice(
+                          label: 'Throws',
+                          value: _throws,
+                          options: const {'R': 'Right', 'L': 'Left'},
+                          onChanged: (v) => setState(() => _throws = v),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: Space.md),
+                    _Row(
+                      children: [
+                        _Choice(
+                          label: 'Sex (for the FMS sheet)',
+                          value: _sex,
+                          options: const {'F': 'Female', 'M': 'Male'},
+                          onChanged: (v) => setState(() => _sex = v),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: Space.md),
+                    _Row(
+                      children: [
+                        TextFormField(
+                          controller: _team,
+                          decoration: const InputDecoration(
+                            labelText: 'Team or group',
+                          ),
+                          textCapitalization: TextCapitalization.words,
+                        ),
+                        TextFormField(
+                          controller: _school,
+                          decoration: const InputDecoration(
+                            labelText: 'School',
+                          ),
+                          textCapitalization: TextCapitalization.words,
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+                _Group(
+                  title: 'Contact',
+                  children: [
+                    _Row(
+                      children: [
+                        TextFormField(
+                          controller: _phone,
+                          decoration: const InputDecoration(
+                            labelText: 'Athlete phone',
+                          ),
+                          keyboardType: TextInputType.phone,
+                        ),
+                        TextFormField(
+                          controller: _email,
+                          decoration: const InputDecoration(
+                            labelText: 'Athlete email',
+                          ),
+                          keyboardType: TextInputType.emailAddress,
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+                _Group(
+                  title: 'Parent / guardian',
+                  subtitle: isMinor
+                      ? 'Recommended: this athlete is under 18.'
+                      : null,
+                  children: [
+                    TextFormField(
+                      controller: _gName,
+                      decoration: const InputDecoration(labelText: 'Name'),
+                      textCapitalization: TextCapitalization.words,
+                    ),
+                    const SizedBox(height: Space.md),
+                    _Row(
+                      children: [
+                        TextFormField(
+                          controller: _gPhone,
+                          decoration: const InputDecoration(labelText: 'Phone'),
+                          keyboardType: TextInputType.phone,
+                        ),
+                        TextFormField(
+                          controller: _gEmail,
+                          decoration: const InputDecoration(labelText: 'Email'),
+                          keyboardType: TextInputType.emailAddress,
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+                _Group(
+                  title: 'Notes',
+                  children: [
+                    TextFormField(
+                      controller: _notes,
+                      decoration: const InputDecoration(
+                        hintText: 'Goals, injuries, anything to remember',
+                      ),
+                      minLines: 3,
+                      maxLines: 8,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: Space.md),
+                FilledButton(
+                  onPressed: _saving ? null : _save,
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size.fromHeight(52),
+                  ),
+                  child: Text(_isEdit ? 'Save changes' : 'Add athlete'),
+                ),
+                const SizedBox(height: Space.xl),
+              ],
+            ),
           ),
         ),
       ),

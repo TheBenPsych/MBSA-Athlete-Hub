@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/database.dart';
@@ -9,10 +10,20 @@ import 'pin_service.dart';
 
 /// Shows the PIN screen on start, and again after the app has been in the
 /// background for [PinService.relockMinutes] minutes.
+///
+/// It sits around the whole app, not inside it, so it also covers pages and
+/// pop-ups that were open when the app was left. They stay as they were
+/// (typed results included) and show again after the right PIN.
 class LockGate extends StatefulWidget {
   const LockGate({super.key, required this.db, required this.child});
 
+  /// The time now. Tests swap it to skip ahead.
+  @visibleForTesting
+  static DateTime Function() now = DateTime.now;
+
   final AppDatabase db;
+
+  /// The whole app, with its own [Navigator].
   final Widget child;
 
   @override
@@ -21,7 +32,11 @@ class LockGate extends StatefulWidget {
 
 class _LockGateState extends State<LockGate> with WidgetsBindingObserver {
   late final PinService _pin = PinService(widget.db);
+  final _pinNavigator = GlobalKey<NavigatorState>();
   bool? _locked;
+
+  /// The app is only built after the first unlock.
+  bool _opened = false;
   DateTime? _leftAt;
 
   @override
@@ -29,7 +44,12 @@ class _LockGateState extends State<LockGate> with WidgetsBindingObserver {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _pin.isEnabled().then((on) {
-      if (mounted) setState(() => _locked = on);
+      if (mounted) {
+        setState(() {
+          _locked = on;
+          _opened = !on;
+        });
+      }
     });
   }
 
@@ -43,12 +63,12 @@ class _LockGateState extends State<LockGate> with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.paused ||
         state == AppLifecycleState.hidden) {
-      _leftAt ??= DateTime.now();
+      _leftAt ??= LockGate.now();
     } else if (state == AppLifecycleState.resumed) {
       final left = _leftAt;
       _leftAt = null;
       if (left != null &&
-          DateTime.now().difference(left).inMinutes >=
+          LockGate.now().difference(left).inMinutes >=
               PinService.relockMinutes) {
         _pin.isEnabled().then((on) {
           if (on && mounted) setState(() => _locked = true);
@@ -57,19 +77,49 @@ class _LockGateState extends State<LockGate> with WidgetsBindingObserver {
     }
   }
 
+  /// While locked, Android's back button closes the "Forgot PIN" box or
+  /// leaves the app. It never reaches the pages behind the lock.
+  @override
+  Future<bool> didPopRoute() async {
+    if (_locked != true) return false;
+    final closed = await _pinNavigator.currentState?.maybePop() ?? false;
+    if (!closed) unawaited(SystemNavigator.pop());
+    return true;
+  }
+
   @override
   Widget build(BuildContext context) {
     final locked = _locked;
-    if (locked == null) {
-      return const Scaffold(body: SizedBox.shrink());
-    }
-    if (locked) {
-      return PinScreen(
-        service: _pin,
-        onUnlocked: () => setState(() => _locked = false),
-      );
-    }
-    return widget.child;
+    if (locked == null) return ColoredBox(color: AppColors.background);
+    return Stack(
+      textDirection: TextDirection.ltr,
+      fit: StackFit.expand,
+      children: [
+        if (_opened)
+          Offstage(
+            key: const ValueKey('app'),
+            offstage: locked,
+            child: ExcludeFocus(
+              excluding: locked,
+              child: TickerMode(enabled: !locked, child: widget.child),
+            ),
+          ),
+        if (locked)
+          MaterialApp(
+            key: const ValueKey('lock'),
+            navigatorKey: _pinNavigator,
+            debugShowCheckedModeBanner: false,
+            theme: buildAppTheme(),
+            home: PinScreen(
+              service: _pin,
+              onUnlocked: () => setState(() {
+                _locked = false;
+                _opened = true;
+              }),
+            ),
+          ),
+      ],
+    );
   }
 }
 

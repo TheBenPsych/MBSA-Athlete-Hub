@@ -3,13 +3,23 @@
 All notable changes to MBSA Athlete Hub. The newest version is at the top.
 The release workflow copies the section for each version into the GitHub Release "What's new".
 
+## [0.16.1] - 2026-12-21
+
+### Fixed
+- **PIN lock now covers every page.** If you left the app on an athlete's page or a test page, the PIN screen came up behind that page after 2 minutes away, so the page stayed readable without the PIN. The PIN screen now covers the whole app. After the right PIN you are back where you were, with typed results still there.
+- **No more lost results.** Going back from a test day, a test, an FMS screen, a skill grading or an athlete form with unsaved work now asks "Leave without saving?" first. Before, everything typed was gone.
+- **Test day** no longer saves a zero or a negative number.
+
+### Changed
+- **Phone layout:** test names on a test day are no longer cut off, the bottom bar no longer squeezes its text (the count is now on the button, "Save all (3)"), and the Today numbers and test day cards fill the screen.
+
 ## [0.16.0] - 2026-12-16
 
 ### Added
 - **Athlete photos:** on an athlete's page, tap the round picture to add, change or remove a photo. It shows on the athlete list, test screens, Today, programs and the printed player card. Gold initials show until a photo is added. Photos are made small and square, stay on your devices, and go with Sync and backups.
 - **Light look:** Settings, **Look**, then **Light** for a white background that is easier to read outdoors or in a bright gym. **Dark** switches back. Saved on each device.
 
- - 2026-12-16
+## [0.15.0] - 2026-12-16
 
 ### Added
 - **Personal-best celebration:** when you save a result that beats an athlete's best, a gold "New PB" card pops up with the number. Tap it or wait a few seconds and it goes away.
@@ -20,7 +30,7 @@ The release workflow copies the section for each version into the GitHub Release
 - **Scoreboard numbers:** stat numbers use a bold, tall scoreboard font that is built into the app.
 - **Smoother motion:** screens and tabs fade in gently, and numbers rise in when they appear. Turned off when the device is set to reduce motion.
 
- - 2026-12-15
+## [0.14.2] - 2026-12-15
 
 ### Fixed
 - **Google sign-in on Windows, part 2:** after choosing the Google account, some browsers showed "Unable to connect" to localhost and sign-in never finished. The app now listens for Google's answer on 127.0.0.1, which works with every browser and VPN setup, and shows a "Signed in" page when it's done.

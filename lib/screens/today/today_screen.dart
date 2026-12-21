@@ -71,9 +71,8 @@ class _TodayScreenState extends State<TodayScreen> {
             style: TextStyle(color: AppColors.textSecondary),
           ),
           const SizedBox(height: Space.md),
-          Wrap(
-            spacing: Space.sm,
-            runSpacing: Space.sm,
+          FillGrid(
+            minWidth: 180,
             children: [
               _Stat('Follow-ups due', d.followUps.length, AppColors.danger),
               _Stat('Re-tests due', d.retests.length, AppColors.accent),
@@ -244,7 +243,6 @@ class _Stat extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    width: 150,
     padding: const EdgeInsets.all(Space.md),
     decoration: BoxDecoration(
       color: AppColors.surface,
